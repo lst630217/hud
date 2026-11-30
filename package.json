@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "placeholders": "node scripts/make-placeholders.mjs",
-    "optimize-images": "node scripts/optimize-images.mjs"
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "apply-photos": "node scripts/apply-photos.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

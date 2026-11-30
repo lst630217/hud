@@ -102,29 +102,36 @@ Vercel에서는 Project → Settings → Environment Variables 에 동일하게 
 
 ## 이미지
 
-이미지 슬롯은 `src/lib/images.ts` 한 곳에 정의되어 있습니다. **10장 모두 생성 완료**
-상태이며(Codex CLI 세션에 `docs/image-prompts.md` 발주서를 넘겨 생성), 같은 파일명으로
-덮어쓰면 코드 수정 없이 교체됩니다.
+이미지 슬롯은 `src/lib/images.ts` 한 곳에 정의되어 있습니다. 현재는 **실제 업장 사진**을
+정리·보정해 넣은 상태입니다.
 
-| 파일 | 용도 | 비율 |
-| --- | --- | --- |
-| `public/images/hero.webp` | 첫 화면 배경 | 16:9 |
-| `public/images/about-space.webp` | 공간소개 | 4:5 |
-| `public/images/room-{quiet,lively,business}.webp` | 컨셉 카드 3종 | 3:2 |
-| `public/images/drinks.webp` | 주류안내 | 3:2 |
-| `public/images/pickup.webp` | 픽업 배너 | 21:9 |
-| `public/images/location.webp` | 오시는 길 | 4:3 |
-| `src/app/opengraph-image.jpg` | 공유 카드 | 1200×630 |
-| `src/app/icon.svg` | 파비콘 | 1:1 |
+| 파일 | 용도 | 비율 | 출처 |
+| --- | --- | --- | --- |
+| `public/images/hero.webp` | 첫 화면 배경 | 16:9 | 실사 (룸 복도) |
+| `public/images/about-space.webp` | 공간소개 | 4:5 | 실사 (진열장 복도) |
+| `public/images/room-quiet.webp` | 컨셉 카드 1 | 3:2 | 실사 (보라 룸) |
+| `public/images/room-lively.webp` | 컨셉 카드 2 | 3:2 | 실사 (대형 룸) |
+| `public/images/room-business.webp` | 컨셉 카드 3 | 3:2 | 실사 (기둥 룸) |
+| `public/images/location.webp` | 오시는 길 | 4:3 | 실사 (프런트) |
+| `public/images/pickup.webp` | 픽업 배너 | 21:9 | 생성 이미지 |
+| `src/app/opengraph-image.jpg` | 공유 카드 | 1200×630 | 실사 (로비) |
+| `src/app/icon.svg` | 파비콘 | 1:1 | 직접 작성한 SVG |
 
-사람·글자·실제 주류 브랜드 라벨은 발주 단계에서 전역 금지 조건으로 제외했습니다.
+### 사진 교체 절차
+
+1. 원본 사진을 `.staging/src/NN.jpg` 로 둡니다 (`.staging` 은 커밋되지 않습니다).
+2. `docs/image-prompts.md` 를 참고해 Codex 세션에서 정리합니다
+   (생수병·쓰레기통·TV 화면·안내문 등 제거). 결과는 `.staging/out/NN.png`.
+3. `npm run apply-photos` — 슬롯 비율로 크롭하고, 사진마다 제각각인 노출을
+   공통 기준으로 맞춘 뒤 따뜻한 톤과 약한 비네팅을 적용해 WebP 로 저장합니다.
+   매핑과 밝기 목표는 `scripts/apply-photos.mjs` 의 `MAP` 에 있습니다.
+4. `npm run dev` 로 확인 후 커밋.
 
 ```bash
-npm run optimize-images   # 새로 받은 PNG -> WebP/JPG 변환 (원본 PNG 삭제)
-npm run placeholders      # 슬롯을 다크 그라데이션 플레이스홀더로 채움 (없는 파일만)
+npm run apply-photos      # 보정 사진 -> 슬롯 적용
+npm run optimize-images   # 외부에서 받은 PNG -> WebP/JPG 변환
+npm run placeholders      # 슬롯을 플레이스홀더로 되돌리기 (없는 파일만)
 ```
-
-재발주·부분 교체용 프롬프트 전문은 **[docs/image-prompts.md](docs/image-prompts.md)** 에 있습니다.
 
 ## 남은 작업
 
