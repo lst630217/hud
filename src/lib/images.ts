@@ -29,25 +29,25 @@ export const images = {
     src: "/images/about-space.webp",
     width: 1400,
     height: 1750,
-    alt: "해운대 고구려 라운지 내부 — 낮은 조명과 벨벳 소파",
+    alt: "해운대 고구려 룸싸롱 내부 — 낮은 조명과 벨벳 소파",
   },
   roomQuiet: {
     src: "/images/room-quiet.webp",
     width: 1200,
     height: 800,
-    alt: "조용한 대화에 맞춘 프라이빗 룸",
+    alt: "해운대 룸싸롱 — 조용한 대화에 맞춘 소규모 프라이빗 룸",
   },
   roomLively: {
     src: "/images/room-lively.webp",
     width: 1200,
     height: 800,
-    alt: "활기찬 모임에 맞춘 프라이빗 룸",
+    alt: "해운대 룸싸롱 — 단체 모임용 넓은 프라이빗 룸",
   },
   roomBusiness: {
     src: "/images/room-business.webp",
     width: 1200,
     height: 800,
-    alt: "비즈니스 접대용 프라이빗 룸",
+    alt: "부산 룸싸롱 — 비즈니스 접대용 프라이빗 룸",
   },
   drinks: {
     src: "/images/drinks.webp",
@@ -59,13 +59,13 @@ export const images = {
     src: "/images/pickup.webp",
     width: 1600,
     height: 900,
-    alt: "야간 무료 픽업 차량",
+    alt: "부산 전 지역 무료 픽업 차량",
   },
   location: {
     src: "/images/location.webp",
     width: 1600,
     height: 1200,
-    alt: "해운대 마린시티 야경과 건물 입구",
+    alt: "해운대 고구려 룸싸롱 위치 — 마린시티 건물 입구",
   },
 } as const satisfies Record<string, ImageSlot>;
 
