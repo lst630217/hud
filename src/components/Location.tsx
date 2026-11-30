@@ -3,33 +3,30 @@ import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import { images } from "@/lib/images";
+import type { Dictionary } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
-export default function Location() {
+export default function Location({ d }: { d: Dictionary }) {
+  const t = d.location;
+
   return (
     <Section id="location" tone="soft">
-      <SectionHeading
-        eyebrow="Location"
-        title="오시는 길"
-        description="부산 전 지역 무료 픽업이 가능합니다. 출발지만 알려주시면 기사님이 모시러 갑니다."
-      />
+      <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.description} />
 
       <div className="mt-14 grid gap-8 lg:grid-cols-2">
         <Reveal>
           <div className="relative h-72 overflow-hidden rounded-2xl border border-line lg:h-full lg:min-h-80">
             <Image
               src={images.location.src}
-              alt={images.location.alt}
+              alt={`${d.brand.seoName} — ${t.title}`}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.9),rgba(7,7,10,0.25))]" />
             <div className="absolute inset-x-0 bottom-0 p-7">
-              <p className="font-serif text-lg text-cream">{site.seoName}</p>
-              <p className="mt-2 text-xs leading-6 text-cream/70">
-                {site.area}
-              </p>
+              <p className="font-serif text-lg text-cream">{d.brand.seoName}</p>
+              <p className="mt-2 text-xs leading-6 text-cream/70">{t.area}</p>
             </div>
           </div>
         </Reveal>
@@ -38,33 +35,23 @@ export default function Location() {
           <div className="rounded-2xl border border-line bg-ink-card p-7 sm:p-9">
             <dl className="space-y-6">
               <div>
-                <dt className="text-xs tracking-[0.3em] text-gold uppercase">
-                  Area
-                </dt>
+                <dt className="text-xs tracking-[0.3em] text-gold uppercase">{t.areaLabel}</dt>
                 <dd className="mt-2 text-sm leading-7 text-cream">
-                  {site.area}
-                  <span className="mt-1 block text-muted">
-                    {site.locationNote}
-                  </span>
+                  {t.area}
+                  <span className="mt-1 block text-muted">{t.areaNote}</span>
                 </dd>
               </div>
               <div>
-                <dt className="text-xs tracking-[0.3em] text-gold uppercase">
-                  Pickup
-                </dt>
+                <dt className="text-xs tracking-[0.3em] text-gold uppercase">{t.pickupLabel}</dt>
                 <dd className="mt-2 text-sm leading-7 text-cream">
-                  부산 전 지역 무료 픽업 · 예약 시 출발 위치를 알려주세요.
-                  <span className="mt-1 block text-muted">
-                    기사님이 직접 모시러 가므로 길을 찾으실 필요가 없습니다.
-                  </span>
+                  {t.pickupBody}
+                  <span className="mt-1 block text-muted">{t.pickupNote}</span>
                 </dd>
               </div>
               <div>
-                <dt className="text-xs tracking-[0.3em] text-gold uppercase">
-                  Hours
-                </dt>
+                <dt className="text-xs tracking-[0.3em] text-gold uppercase">{t.hoursLabel}</dt>
                 <dd className="mt-2 text-sm leading-7 text-cream">
-                  {site.hours} · {site.hoursNote}
+                  {site.hours} · {t.hoursNote}
                 </dd>
               </div>
             </dl>
@@ -74,7 +61,7 @@ export default function Location() {
                 href={site.phoneHref}
                 className="flex-1 rounded-full bg-gold px-5 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft"
               >
-                전화로 위치 안내받기
+                {t.ctaCall}
               </a>
               <a
                 href={site.kakaoUrl}
@@ -82,7 +69,7 @@ export default function Location() {
                 rel="noopener noreferrer"
                 className="flex-1 rounded-full bg-[#fee500] px-5 py-3.5 text-center text-sm font-bold text-[#191600] transition-opacity hover:opacity-90"
               >
-                카톡으로 문의
+                {t.ctaKakao}
               </a>
             </div>
           </div>

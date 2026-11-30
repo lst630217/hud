@@ -59,14 +59,34 @@ src/
     site.ts             # 모든 문구·연락처·메뉴 데이터 (단일 소스)
 ```
 
+## 다국어 (ko / ja / zh)
+
+| 언어 | URL | `<html lang>` |
+| --- | --- | --- |
+| 한국어 (기본) | `/` | `ko` |
+| 日本語 | `/ja` | `ja` |
+| 中文(简体) | `/zh` | `zh-Hans` |
+
+- 문구는 `src/lib/i18n/ko.ts` · `ja.ts` · `zh.ts` 세 파일에 있습니다.
+  `ko.ts` 가 기준이며 `Dictionary` 타입이 여기서 파생되므로, 키를 추가하면
+  나머지 두 파일도 **타입 에러로 누락을 바로 알려줍니다.**
+- 언어와 무관한 값(전화번호, 카카오톡 주소, 영업시간, 도메인)은 `src/lib/site.ts`.
+- 페이지 본문은 `src/components/SitePage.tsx` 하나를 세 언어가 공유합니다.
+- 언어별로 `canonical` + `hreflang`(ko / ja / zh-Hans / x-default)이 자동 출력되고,
+  `sitemap.xml` 에도 세 URL 과 상호 alternate 가 들어갑니다.
+
+언어를 추가하려면 `src/lib/i18n/` 에 사전 파일을 만들고 `index.ts` 의 `LOCALES` 에
+코드를 넣으면 라우트·메타데이터·사이트맵·언어 전환 UI 가 함께 따라옵니다.
+
 ## 문구 / 연락처 수정
 
 `src/lib/site.ts` 한 파일만 고치면 헤더·히어로·푸터·메타데이터·JSON-LD에 모두 반영됩니다.
 
-- `site` — 상호, 전화, 주소, 영업시간, 카카오톡 주소
-- `nav` — 상단/푸터 메뉴
-- `about` / `concepts` / `drinks` / `reasons` / `services` / `reviews` / `notices` — 각 섹션 카드
-- `keywords` — 메타 키워드 및 푸터 키워드 목록
+- `src/lib/site.ts` — 전화번호, 카카오톡 주소, 영업시간, 도메인 (번역 불필요)
+- `src/lib/i18n/<locale>.ts` — 그 외 모든 문구. 섹션별로 `hero` / `about` /
+  `concept` / `reasons` / `services` / `notice` / `contact` / `location` /
+  `footer` / `promo` 로 나뉘어 있습니다
+- `meta.keywords` — 언어별 검색 키워드, `footer.footerKeywords` — 화면 노출용
 
 ## 환경 변수
 

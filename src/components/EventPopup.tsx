@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { promo, site } from "@/lib/site";
+import type { Dictionary } from "@/lib/i18n";
+import { site } from "@/lib/site";
 
 /** "오늘 하루 안보기" 를 누른 시각을 저장하는 키 */
 const STORAGE_KEY = "hud:promo-hidden-until";
@@ -24,13 +25,14 @@ function hiddenForToday() {
  * 서버 HTML 에는 포함되지 않습니다(클라이언트 전용). 검색엔진이 보는 본문과
  * 첫 화면 렌더링에 영향을 주지 않기 위해서입니다.
  */
-export default function EventPopup() {
+export default function EventPopup({ d }: { d: Dictionary }) {
+  const promo = d.promo;
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const openerFocus = useRef<Element | null>(null);
 
   useEffect(() => {
-    if (!promo.enabled || hiddenForToday()) return;
+    if (hiddenForToday()) return;
 
     const timer = window.setTimeout(() => {
       openerFocus.current = document.activeElement;
@@ -125,7 +127,7 @@ export default function EventPopup() {
         <button
           type="button"
           onClick={() => close()}
-          aria-label="닫기"
+          aria-label={promo.close}
           className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full border border-line/80 text-cream/70 transition-colors hover:border-gold hover:text-gold"
         >
           <svg
@@ -212,7 +214,7 @@ export default function EventPopup() {
               >
                 <path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.6 1.7 4.8 4.3 6.1l-1 3.6c-.1.3.2.6.5.4l4.3-2.8c.4 0 .7.1 1.1.1 5.1 0 9.2-3.2 9.2-7.4S17.1 3 12 3Z" />
               </svg>
-              카톡 상담
+              {promo.kakao}
             </a>
           </div>
         </div>
@@ -223,7 +225,7 @@ export default function EventPopup() {
             onClick={() => close(true)}
             className="flex-1 py-4 text-muted transition-colors hover:text-cream"
           >
-            오늘 하루 안 보기
+            {promo.hideToday}
           </button>
           <span className="w-px bg-line/70" aria-hidden />
           <button
@@ -231,7 +233,7 @@ export default function EventPopup() {
             onClick={() => close()}
             className="flex-1 py-4 text-muted transition-colors hover:text-cream"
           >
-            닫기
+            {promo.close}
           </button>
         </div>
       </div>

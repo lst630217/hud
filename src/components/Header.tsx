@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { nav, site } from "@/lib/site";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import type { Dictionary, Locale } from "@/lib/i18n";
+import { site } from "@/lib/site";
 
-export default function Header() {
+export default function Header({ d }: { d: Dictionary }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -33,15 +35,15 @@ export default function Header() {
       <div className="container-page flex h-16 items-center justify-between sm:h-20 lg:h-24">
         <a href="#top" className="flex shrink-0 items-baseline gap-2">
           <span className="font-serif text-xl font-bold tracking-tight text-cream sm:text-2xl">
-            {site.name}
+            {d.brand.name}
           </span>
           <span className="hidden text-[11px] tracking-[0.3em] text-gold uppercase sm:inline">
-            Haeundae
+            {d.brand.latin}
           </span>
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex">
-          {nav.map((item) => (
+          {d.nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -53,32 +55,28 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
+          <LanguageSwitcher
+            current={d.locale as Locale}
+            label={d.header.language}
+            className="hidden md:flex"
+          />
+
           <a
             href={site.kakaoUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full bg-[#fee500] p-3 text-sm font-bold text-[#191600] transition-opacity hover:opacity-90 sm:px-4 sm:py-2.5 lg:gap-2 lg:px-5 lg:py-3 lg:text-base"
           >
-            <svg
-              className="size-5 shrink-0"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden
-            >
+            <svg className="size-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
               <path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.6 1.7 4.8 4.3 6.1l-1 3.6c-.1.3.2.6.5.4l4.3-2.8c.4 0 .7.1 1.1.1 5.1 0 9.2-3.2 9.2-7.4S17.1 3 12 3Z" />
             </svg>
-            <span className="sr-only sm:not-sr-only">카톡문의</span>
+            <span className="sr-only sm:not-sr-only">{d.header.kakao}</span>
           </a>
           <a
             href={site.phoneHref}
             className="inline-flex items-center gap-1.5 rounded-full border border-gold bg-gold/10 p-3 text-sm font-bold text-gold transition-colors hover:bg-gold hover:text-ink sm:px-4 sm:py-2.5 lg:gap-2 lg:px-5 lg:py-3 lg:text-base"
           >
-            <svg
-              className="size-5 shrink-0"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden
-            >
+            <svg className="size-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
               <path d="M6.6 2h3.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v3.2a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 4.6 4.2 2 2 0 0 1 6.6 2Z" />
             </svg>
             <span className="sr-only sm:not-sr-only">{site.phone}</span>
@@ -89,7 +87,7 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
+            aria-label={open ? d.header.closeMenu : d.header.openMenu}
             className="flex size-10 items-center justify-center rounded-full border border-line text-cream lg:hidden"
           >
             <span className="relative block h-3 w-4">
@@ -116,7 +114,7 @@ export default function Header() {
       {open ? (
         <div id="mobile-nav" className="border-t border-line bg-ink lg:hidden">
           <nav className="container-page flex flex-col py-2">
-            {nav.map((item) => (
+            {d.nav.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -131,7 +129,7 @@ export default function Header() {
                 href={site.phoneHref}
                 className="flex-1 rounded-full border border-gold py-3 text-center text-sm font-semibold text-gold"
               >
-                전화 예약
+                {d.header.mobileCall}
               </a>
               <a
                 href={site.kakaoUrl}
@@ -139,9 +137,14 @@ export default function Header() {
                 rel="noopener noreferrer"
                 className="flex-1 rounded-full bg-[#fee500] py-3 text-center text-sm font-bold text-[#191600]"
               >
-                카톡문의
+                {d.header.kakao}
               </a>
             </div>
+            <LanguageSwitcher
+              current={d.locale as Locale}
+              label={d.header.language}
+              className="-ml-2.5 pb-4"
+            />
           </nav>
         </div>
       ) : null}

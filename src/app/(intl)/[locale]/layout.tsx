@@ -1,0 +1,40 @@
+import type { Viewport } from "next";
+import { notFound } from "next/navigation";
+import "../../globals.css";
+import { fontClass } from "@/lib/fonts";
+import { getDictionary, isLocale, SUB_LOCALES } from "@/lib/i18n";
+import { buildMetadata } from "@/lib/i18n/metadata";
+
+/**
+ * ko 는 루트(/)가 담당하므로 여기서는 ja / zh 만 생성합니다.
+ * 목록에 없는 경로는 아래 isLocale 검사에서 notFound() 로 떨어집니다.
+ * (cacheComponents 사용 시 dynamicParams 설정은 쓸 수 없습니다)
+ */
+export function generateStaticParams() {
+  return SUB_LOCALES.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  return buildMetadata(locale);
+}
+
+export const viewport: Viewport = {
+  themeColor: "#07070a",
+  colorScheme: "dark",
+};
+
+export default async function IntlLayout({
+  children,
+  params,
+}: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+
+  return (
+    <html lang={getDictionary(locale).htmlLang} className={fontClass}>
+      <body className="min-h-dvh">{children}</body>
+    </html>
+  );
+}
