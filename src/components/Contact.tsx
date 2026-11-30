@@ -1,7 +1,9 @@
+import Image from "next/image";
 import InquiryForm from "@/components/InquiryForm";
 import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
+import { images } from "@/lib/images";
 import { site } from "@/lib/site";
 
 export default function Contact() {
@@ -16,6 +18,17 @@ export default function Contact() {
       <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
         <Reveal>
           <div className="flex h-full flex-col gap-4">
+            <div className="relative aspect-3/2 overflow-hidden rounded-2xl border border-line">
+              <Image
+                src={images.serving.src}
+                alt={images.serving.alt}
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+            </div>
+
             <a
               href={site.phoneHref}
               className="rounded-2xl border border-gold/40 bg-gold/5 p-7 transition-colors hover:bg-gold/10"

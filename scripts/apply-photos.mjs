@@ -35,11 +35,15 @@ const GAIN_RANGE = [0.55, 1.25];
 const MAP = [
   // 히어로는 큰 흰 글자가 올라가므로 더 어둡게 유지합니다.
   { src: "03", out: "public/images/hero.webp", w: 2400, h: 1350, gravity: "centre", luma: 60 },
-  { src: "04", out: "public/images/about-space.webp", w: 1400, h: 1750, gravity: "centre" },
+  // 공간소개 세로 컷은 라운지 분위기 사진. 인물이 중앙 왼쪽이라 센터 기준으로 자릅니다.
+  { src: "lounge", dir: ".staging/people", out: "public/images/about-space.webp", w: 1400, h: 1750, gravity: "centre" },
   { src: "06", out: "public/images/room-quiet.webp", w: 1200, h: 800, gravity: "centre" },
   { src: "05", out: "public/images/room-lively.webp", w: 1200, h: 800, gravity: "centre" },
   { src: "07", out: "public/images/room-business.webp", w: 1200, h: 800, gravity: "centre", luma: 64 },
   { src: "02", out: "public/images/location.webp", w: 1600, h: 1200, gravity: "centre" },
+  // 글자가 왼쪽에 올라가므로 인물이 있는 오른쪽을 남깁니다.
+  { src: "welcome", dir: ".staging/people", out: "public/images/welcome.webp", w: 2000, h: 860, gravity: "east", luma: 62 },
+  { src: "serving", dir: ".staging/people", out: "public/images/serving.webp", w: 1200, h: 800, gravity: "centre" },
   // 공유 카드는 로비 소파가 주인공이 되도록 오른쪽 기준으로 자릅니다.
   { src: "01", out: "src/app/opengraph-image.jpg", w: 1200, h: 630, gravity: "east" },
 ];
@@ -63,7 +67,7 @@ function vignette(width, height, strength = 0.3) {
 }
 
 for (const slot of MAP) {
-  const from = join(root, ".staging/out", `${slot.src}.png`);
+  const from = join(root, slot.dir ?? ".staging/out", `${slot.src}.png`);
   if (!existsSync(from)) {
     console.log(`skip    ${slot.src} (원본 없음)`);
     continue;
