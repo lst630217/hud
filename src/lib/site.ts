@@ -5,6 +5,15 @@
 
 const rawPhone = "010-4128-5381";
 
+/**
+ * 환경변수를 읽되, 비어 있거나 공백뿐이면 "설정 안 됨"으로 보고 기본값을 씁니다.
+ * `??` 만 쓰면 빈 문자열("")이 값으로 통과해 링크가 먹통이 되거나 빌드가 깨집니다.
+ */
+function envOr(value: string | undefined, fallback: string) {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : fallback;
+}
+
 export const site = {
   name: "해운대 고구려",
   shortName: "고구려",
@@ -16,13 +25,18 @@ export const site = {
     "해운대 마린시티 프리미엄 프라이빗 룸. 품격 있는 분위기와 세심한 응대로 생일 파티, 회식, 비즈니스 접대, 특별한 저녁을 함께합니다.",
   phone: rawPhone,
   phoneHref: `tel:${rawPhone.replace(/-/g, "")}`,
-  kakaoUrl:
-    process.env.NEXT_PUBLIC_KAKAO_URL ?? "https://open.kakao.com/o/goguryeo",
+  kakaoUrl: envOr(
+    process.env.NEXT_PUBLIC_KAKAO_URL,
+    "https://open.kakao.com/o/sFZQLpZi",
+  ),
   address: "부산광역시 해운대구 마린시티3로 23, 벽산e오렌지프라자 B1",
   addressShort: "해운대구 마린시티3로 23, 벽산e오렌지프라자 B1",
   hours: "PM 18:00 ~ AM 05:00",
   hoursNote: "연중무휴 / 예약 권장",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.xn--299akkm8y2iaow639b.kr",
+  url: envOr(
+    process.env.NEXT_PUBLIC_SITE_URL,
+    "https://www.xn--299akkm8y2iaow639b.kr",
+  ),
 } as const;
 
 export const nav = [
