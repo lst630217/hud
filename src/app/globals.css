@@ -38,6 +38,12 @@
   }
 }
 
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 6rem;
+  }
+}
+
 html {
   /* JS가 꺼져 있어도 앵커 이동이 부드럽도록 남겨둡니다. */
   scroll-behavior: smooth;

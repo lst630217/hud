@@ -30,8 +30,8 @@ export default function Header() {
           : "border-b border-transparent"
       }`}
     >
-      <div className="container-page flex h-16 items-center justify-between sm:h-20">
-        <a href="#top" className="flex items-baseline gap-2">
+      <div className="container-page flex h-16 items-center justify-between sm:h-20 lg:h-24">
+        <a href="#top" className="flex shrink-0 items-baseline gap-2">
           <span className="font-serif text-xl font-bold tracking-tight text-cream sm:text-2xl">
             {site.name}
           </span>
@@ -52,20 +52,36 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <a
             href={site.kakaoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-full bg-[#fee500] px-4 py-2 text-xs font-bold text-[#191600] transition-opacity hover:opacity-90 sm:inline-block"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#fee500] p-3 text-sm font-bold text-[#191600] transition-opacity hover:opacity-90 sm:px-4 sm:py-2.5 lg:gap-2 lg:px-5 lg:py-3 lg:text-base"
           >
-            카톡문의
+            <svg
+              className="size-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden
+            >
+              <path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.6 1.7 4.8 4.3 6.1l-1 3.6c-.1.3.2.6.5.4l4.3-2.8c.4 0 .7.1 1.1.1 5.1 0 9.2-3.2 9.2-7.4S17.1 3 12 3Z" />
+            </svg>
+            <span className="sr-only sm:not-sr-only">카톡문의</span>
           </a>
           <a
             href={site.phoneHref}
-            className="hidden rounded-full border border-gold px-4 py-2 text-xs font-semibold text-gold transition-colors hover:bg-gold hover:text-ink md:inline-block"
+            className="inline-flex items-center gap-1.5 rounded-full border border-gold bg-gold/10 p-3 text-sm font-bold text-gold transition-colors hover:bg-gold hover:text-ink sm:px-4 sm:py-2.5 lg:gap-2 lg:px-5 lg:py-3 lg:text-base"
           >
-            {site.phone}
+            <svg
+              className="size-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden
+            >
+              <path d="M6.6 2h3.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v3.2a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 4.6 4.2 2 2 0 0 1 6.6 2Z" />
+            </svg>
+            <span className="sr-only sm:not-sr-only">{site.phone}</span>
           </a>
 
           <button
