@@ -13,7 +13,7 @@ export default function Footer() {
               {site.tagline}
             </p>
             <p className="mt-2 text-sm leading-7 text-muted">
-              해운대 룸싸롱 · 부산 룸싸롱 · 송정 프라이빗 룸
+              해운대 룸싸롱 · 부산 룸싸롱 · 프라이빗 룸
             </p>
 
             <dl className="mt-6 space-y-1.5 text-xs leading-6 text-muted">
