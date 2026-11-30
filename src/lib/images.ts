@@ -29,19 +29,19 @@ export const images = {
     src: "/images/about-space.webp",
     width: 1400,
     height: 1750,
-    alt: "해운대 고구려 룸싸롱 라운지 — 창가 소파와 낮은 조명",
+    alt: "해운대 고구려 룸싸롱 라운지에서 손님을 맞이하는 직원",
   },
   welcome: {
     src: "/images/welcome.webp",
     width: 2000,
     height: 860,
-    alt: "룸 입구에서 손님을 맞이하는 직원",
+    alt: "룸 입구에서 손님을 안내하는 직원",
   },
   serving: {
     src: "/images/serving.webp",
     width: 1200,
     height: 800,
-    alt: "대리석 테이블에 잔을 내려놓는 직원",
+    alt: "해운대 고구려 룸싸롱 바 카운터와 직원",
   },
   roomQuiet: {
     src: "/images/room-quiet.webp",
