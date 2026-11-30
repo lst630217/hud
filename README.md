@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# hud — 해운대 고구려 랜딩 페이지
 
-## Getting Started
+Next.js(App Router) + React + TypeScript + Tailwind CSS v4 로 만든 단일 페이지 랜딩 사이트.
+Vercel 배포를 전제로 구성했습니다.
 
-First, run the development server:
+## 기술 스택
+
+| 항목 | 버전 / 선택 |
+| --- | --- |
+| Next.js | 16 (App Router, Turbopack) |
+| React | 19 |
+| 언어 | TypeScript |
+| 스타일 | Tailwind CSS v4 (`@theme` 토큰) |
+| 폰트 | Noto Sans KR / Noto Serif KR (`next/font`) |
+| 배포 | Vercel |
+
+## 로컬 실행
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # 값 채우기
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run build   # 프로덕션 빌드
+npm run start   # 빌드 결과 실행
+npm run lint    # ESLint
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 폴더 구조
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/
+    layout.tsx          # 메타데이터(SEO/OG), 폰트, 전역 스타일
+    page.tsx            # 섹션 조립 + JSON-LD 구조화 데이터
+    globals.css         # Tailwind 테마 토큰(색/폰트/애니메이션)
+    sitemap.ts          # /sitemap.xml
+    robots.ts           # /robots.txt
+    api/inquiry/route.ts# 예약 문의 접수 API
+  components/
+    Header.tsx          # 고정 헤더 + 모바일 메뉴 (client)
+    Hero.tsx            # 첫 화면
+    About.tsx           # 공간소개
+    Concept.tsx         # 자리에 맞춘 세팅
+    Menu.tsx            # 주류안내
+    Reasons.tsx         # 선택하는 이유
+    Services.tsx        # 서비스
+    Reviews.tsx         # 방문 후기
+    Notice.tsx          # 공지사항
+    Contact.tsx         # 문의 · 예약 (#contact)
+    InquiryForm.tsx     # 문의 폼 (client)
+    Location.tsx        # 오시는 길
+    Footer.tsx          # 푸터
+    FloatingCta.tsx     # 모바일 하단 고정 CTA
+    Section.tsx / SectionHeading.tsx / Reveal.tsx  # 공통 UI
+  lib/
+    site.ts             # 모든 문구·연락처·메뉴 데이터 (단일 소스)
+```
 
-## Learn More
+## 문구 / 연락처 수정
 
-To learn more about Next.js, take a look at the following resources:
+`src/lib/site.ts` 한 파일만 고치면 헤더·히어로·푸터·메타데이터·JSON-LD에 모두 반영됩니다.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `site` — 상호, 전화, 주소, 영업시간, 카카오톡 주소
+- `nav` — 상단/푸터 메뉴
+- `about` / `concepts` / `drinks` / `reasons` / `services` / `reviews` / `notices` — 각 섹션 카드
+- `keywords` — 메타 키워드 및 푸터 키워드 목록
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 환경 변수
 
-## Deploy on Vercel
+| 이름 | 용도 | 필수 |
+| --- | --- | --- |
+| `NEXT_PUBLIC_KAKAO_URL` | 카톡문의 버튼 링크 | 권장 |
+| `NEXT_PUBLIC_SITE_URL` | canonical / OG / sitemap 기준 도메인 | 권장 |
+| `INQUIRY_WEBHOOK_URL` | 문의 접수 시 슬랙·디스코드 알림 | 선택 |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Vercel에서는 Project → Settings → Environment Variables 에 동일하게 등록합니다.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 예약 문의 API
+
+`POST /api/inquiry`
+
+```json
+{ "name": "홍길동", "phone": "010-0000-0000", "visitAt": "금요일 20시", "people": "4명", "memo": "픽업 요청" }
+```
+
+- 성함·연락처 필수, 각 필드 1000자로 자름
+- 기본은 서버 로그 기록. `INQUIRY_WEBHOOK_URL` 설정 시 해당 주소로 전달
+- 메일·알림톡 연동이 필요하면 `src/app/api/inquiry/route.ts` 의 webhook 블록을 교체
+
+## Vercel 배포
+
+1. GitHub 저장소 푸시 (`main`)
+2. [vercel.com/new](https://vercel.com/new) → 저장소 Import
+3. Framework: Next.js (자동 감지), Build Command / Output 기본값 유지
+4. Environment Variables 등록 후 Deploy
+5. Settings → Domains 에서 `www.xn--299akkm8y2iaowq59b.com` 연결 (DNS: `CNAME www → cname.vercel-dns.com`)
+
+이후 `main` 브랜치 푸시마다 자동 배포됩니다.
+
+## 남은 작업
+
+- [ ] 실제 매장 사진으로 히어로 배경 및 섹션 이미지 교체 (`next/image`)
+- [ ] `public/` 에 favicon / OG 이미지 추가
+- [ ] 카카오맵 또는 네이버 지도 SDK 로 `Location.tsx` 지도 영역 교체
+- [ ] 카카오톡 오픈채팅 실제 주소 입력
