@@ -55,18 +55,22 @@ export const occasions = [
   "지인과의 특별한 저녁",
 ] as const;
 
+/** `image` 값은 src/lib/images.ts 의 슬롯 키입니다. */
 export const concepts = [
   {
     title: "조용한 자리",
     body: "대화 중심의 편안한 분위기. 음악 볼륨과 조명까지 낮춰 세팅합니다.",
+    image: "roomQuiet",
   },
   {
     title: "활기찬 자리",
     body: "분위기를 띄우고 싶은 모임에 맞춰 흥겨운 구성으로 준비합니다.",
+    image: "roomLively",
   },
   {
     title: "접대 자리",
     body: "격식이 필요한 자리는 동선과 응대를 미리 조율해 매끄럽게 진행합니다.",
+    image: "roomBusiness",
   },
 ] as const;
 

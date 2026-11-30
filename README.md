@@ -100,9 +100,28 @@ Vercel에서는 Project → Settings → Environment Variables 에 동일하게 
 
 이후 `main` 브랜치 푸시마다 자동 배포됩니다.
 
+## 이미지
+
+이미지 슬롯은 `src/lib/images.ts` 한 곳에 정의되어 있고, 현재는 같은 비율의 다크
+그라데이션 **플레이스홀더**가 들어 있습니다. 같은 파일명으로 덮어쓰면 코드 수정 없이
+반영됩니다.
+
+| 파일 | 용도 | 비율 |
+| --- | --- | --- |
+| `public/images/hero.png` | 첫 화면 배경 | 16:9 |
+| `public/images/about-space.png` | 공간소개 | 4:5 |
+| `public/images/room-{quiet,lively,business}.png` | 컨셉 카드 3종 | 3:2 |
+| `public/images/drinks.png` | 주류안내 | 3:2 |
+| `public/images/pickup.png` | 픽업 배너 | 21:9 |
+| `public/images/location.png` | 오시는 길 | 4:3 |
+| `src/app/opengraph-image.png` | 공유 카드 | 1200×630 |
+| `src/app/icon.png` | 파비콘 | 1:1 |
+
+생성용 프롬프트 전문은 **[docs/image-prompts.md](docs/image-prompts.md)** 에 있습니다.
+플레이스홀더 재생성은 `npm run placeholders` (`--force` 로 덮어쓰기).
+
 ## 남은 작업
 
-- [ ] 실제 매장 사진으로 히어로 배경 및 섹션 이미지 교체 (`next/image`)
-- [ ] `public/` 에 favicon / OG 이미지 추가
+- [ ] `docs/image-prompts.md` 로 이미지 10장 생성 후 교체
 - [ ] 카카오맵 또는 네이버 지도 SDK 로 `Location.tsx` 지도 영역 교체
-- [ ] 카카오톡 오픈채팅 실제 주소 입력
+- [ ] 카카오톡 오픈채팅 실제 주소 입력 (`NEXT_PUBLIC_KAKAO_URL`)

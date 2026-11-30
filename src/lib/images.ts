@@ -1,0 +1,72 @@
+/**
+ * 이미지 슬롯 매니페스트.
+ *
+ * 각 슬롯은 `public/images/` 아래 확정된 경로를 가집니다.
+ * 현재는 같은 비율의 다크 그라데이션 플레이스홀더가 들어 있으며,
+ * GPT로 뽑은 이미지를 같은 파일명으로 덮어쓰면 코드 수정 없이 반영됩니다.
+ *
+ * 생성 프롬프트 전문은 docs/image-prompts.md 참고.
+ */
+
+export type ImageSlot = {
+  /** public 기준 경로 */
+  src: string;
+  /** 실제 파일 픽셀 크기 (next/image 레이아웃 계산용) */
+  width: number;
+  height: number;
+  /** 스크린리더용 설명 — 장식용 슬롯은 빈 문자열 */
+  alt: string;
+};
+
+export const images = {
+  hero: {
+    src: "/images/hero.png",
+    width: 2400,
+    height: 1350,
+    alt: "",
+  },
+  aboutSpace: {
+    src: "/images/about-space.png",
+    width: 1400,
+    height: 1750,
+    alt: "해운대 고구려 라운지 내부 — 낮은 조명과 벨벳 소파",
+  },
+  roomQuiet: {
+    src: "/images/room-quiet.png",
+    width: 1200,
+    height: 800,
+    alt: "조용한 대화에 맞춘 프라이빗 룸",
+  },
+  roomLively: {
+    src: "/images/room-lively.png",
+    width: 1200,
+    height: 800,
+    alt: "활기찬 모임에 맞춘 프라이빗 룸",
+  },
+  roomBusiness: {
+    src: "/images/room-business.png",
+    width: 1200,
+    height: 800,
+    alt: "비즈니스 접대용 프라이빗 룸",
+  },
+  drinks: {
+    src: "/images/drinks.png",
+    width: 1600,
+    height: 1067,
+    alt: "대리석 테이블에 세팅된 위스키와 글라스",
+  },
+  pickup: {
+    src: "/images/pickup.png",
+    width: 1600,
+    height: 900,
+    alt: "야간 무료 픽업 차량",
+  },
+  location: {
+    src: "/images/location.png",
+    width: 1600,
+    height: 1200,
+    alt: "해운대 마린시티 야경과 건물 입구",
+  },
+} as const satisfies Record<string, ImageSlot>;
+
+export type ImageKey = keyof typeof images;

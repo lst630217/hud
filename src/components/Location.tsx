@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
+import { images } from "@/lib/images";
 import { site } from "@/lib/site";
 
 const query = encodeURIComponent(site.address);
@@ -24,14 +26,19 @@ export default function Location() {
 
       <div className="mt-14 grid gap-8 lg:grid-cols-2">
         <Reveal>
-          <div className="relative flex h-72 items-center justify-center overflow-hidden rounded-2xl border border-line bg-[radial-gradient(circle_at_50%_40%,#1d1a26_0%,#0c0b11_70%)] lg:h-full">
-            {/* 지도 자리 — 카카오/네이버 지도 SDK 또는 iframe으로 교체하세요. */}
-            <div className="text-center">
-              <span className="font-serif text-4xl text-gold/70" aria-hidden>
-                ◈
-              </span>
-              <p className="mt-4 font-serif text-lg text-cream">{site.name}</p>
-              <p className="mt-2 px-6 text-xs leading-6 text-muted">
+          {/* 지도를 붙이려면 이 블록을 카카오/네이버 지도 SDK 또는 iframe으로 교체하세요. */}
+          <div className="relative h-72 overflow-hidden rounded-2xl border border-line lg:h-full lg:min-h-80">
+            <Image
+              src={images.location.src}
+              alt={images.location.alt}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.9),rgba(7,7,10,0.25))]" />
+            <div className="absolute inset-x-0 bottom-0 p-7">
+              <p className="font-serif text-lg text-cream">{site.name}</p>
+              <p className="mt-2 text-xs leading-6 text-cream/70">
                 {site.address}
               </p>
             </div>
