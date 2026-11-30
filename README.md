@@ -96,7 +96,7 @@ Vercel에서는 Project → Settings → Environment Variables 에 동일하게 
 2. [vercel.com/new](https://vercel.com/new) → 저장소 Import
 3. Framework: Next.js (자동 감지), Build Command / Output 기본값 유지
 4. Environment Variables 등록 후 Deploy
-5. Settings → Domains 에서 `www.xn--299akkm8y2iaowq59b.com` 연결 (DNS: `CNAME www → cname.vercel-dns.com`)
+5. Settings → Domains 에서 `www.xn--299akkm8y2iaow639b.kr` (고구려룸싸롱.kr) 연결 (DNS: `CNAME www → cname.vercel-dns.com`)
 
 이후 `main` 브랜치 푸시마다 자동 배포됩니다.
 

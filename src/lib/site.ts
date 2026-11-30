@@ -22,7 +22,7 @@ export const site = {
   addressShort: "해운대구 마린시티3로 23, 벽산e오렌지프라자 B1",
   hours: "PM 18:00 ~ AM 05:00",
   hoursNote: "연중무휴 / 예약 권장",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.xn--299akkm8y2iaowq59b.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.xn--299akkm8y2iaow639b.kr",
 } as const;
 
 export const nav = [
