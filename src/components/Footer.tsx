@@ -18,8 +18,8 @@ export default function Footer() {
 
             <dl className="mt-6 space-y-1.5 text-xs leading-6 text-muted">
               <div className="flex gap-2">
-                <dt className="text-cream/60">주소</dt>
-                <dd>{site.address}</dd>
+                <dt className="text-cream/60">지역</dt>
+                <dd>{site.area}</dd>
               </div>
               <div className="flex gap-2">
                 <dt className="text-cream/60">대표</dt>

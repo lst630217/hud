@@ -65,7 +65,7 @@ export const images = {
     src: "/images/location.webp",
     width: 1600,
     height: 1200,
-    alt: "해운대 고구려 룸싸롱 위치 — 송정 건물 입구",
+    alt: "해운대 고구려 룸싸롱 프런트 데스크",
   },
 } as const satisfies Record<string, ImageSlot>;
 

@@ -32,8 +32,14 @@ export const site = {
     process.env.NEXT_PUBLIC_KAKAO_URL,
     "https://open.kakao.com/o/sFZQLpZi",
   ),
-  address: "부산광역시 해운대구 송정광어골로82번길 117-10 가동",
-  addressShort: "해운대구 송정광어골로82번길 117-10 가동",
+  /**
+   * 가게의 상세 주소는 노출하지 않습니다.
+   * (등록된 사업자 주소와 실제 영업 위치가 달라, 잘못 안내하지 않기 위함)
+   * 지역만 알리고 정확한 위치는 예약 시 안내합니다.
+   */
+  area: "부산 해운대구 송정",
+  areaShort: "해운대 송정",
+  locationNote: "정확한 위치는 예약하실 때 안내해 드립니다.",
   hours: "PM 18:00 ~ AM 05:00",
   hoursNote: "연중무휴 / 예약 권장",
   url: envOr(

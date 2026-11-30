@@ -113,10 +113,10 @@ export default function Hero() {
           </div>
           <div className="col-span-2 sm:col-span-1">
             <dt className="text-[11px] tracking-[0.2em] text-gold/80 uppercase">
-              위치
+              예약
             </dt>
             <dd className="mt-2 text-sm text-cream sm:text-base">
-              {site.addressShort}
+              전화 · 카카오톡
             </dd>
           </div>
         </dl>

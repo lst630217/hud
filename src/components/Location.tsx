@@ -5,28 +5,17 @@ import SectionHeading from "@/components/SectionHeading";
 import { images } from "@/lib/images";
 import { site } from "@/lib/site";
 
-const query = encodeURIComponent(site.address);
-const mapLinks = [
-  { label: "네이버 지도", href: `https://map.naver.com/p/search/${query}` },
-  { label: "카카오맵", href: `https://map.kakao.com/?q=${query}` },
-  {
-    label: "구글 지도",
-    href: `https://www.google.com/maps/search/?api=1&query=${query}`,
-  },
-] as const;
-
 export default function Location() {
   return (
     <Section id="location" tone="soft">
       <SectionHeading
         eyebrow="Location"
         title="오시는 길"
-        description="해운대 송정. 부산 전 지역 무료 픽업이 가능하니 출발지만 알려주세요."
+        description="해운대 송정에 있습니다. 부산 전 지역 무료 픽업이 가능하니, 출발지만 알려주시면 모시러 갑니다."
       />
 
       <div className="mt-14 grid gap-8 lg:grid-cols-2">
         <Reveal>
-          {/* 지도를 붙이려면 이 블록을 카카오/네이버 지도 SDK 또는 iframe으로 교체하세요. */}
           <div className="relative h-72 overflow-hidden rounded-2xl border border-line lg:h-full lg:min-h-80">
             <Image
               src={images.location.src}
@@ -37,9 +26,9 @@ export default function Location() {
             />
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.9),rgba(7,7,10,0.25))]" />
             <div className="absolute inset-x-0 bottom-0 p-7">
-              <p className="font-serif text-lg text-cream">{site.name}</p>
+              <p className="font-serif text-lg text-cream">{site.seoName}</p>
               <p className="mt-2 text-xs leading-6 text-cream/70">
-                {site.address}
+                {site.area}
               </p>
             </div>
           </div>
@@ -50,10 +39,13 @@ export default function Location() {
             <dl className="space-y-6">
               <div>
                 <dt className="text-xs tracking-[0.3em] text-gold uppercase">
-                  Address
+                  Area
                 </dt>
                 <dd className="mt-2 text-sm leading-7 text-cream">
-                  {site.address}
+                  {site.area}
+                  <span className="mt-1 block text-muted">
+                    {site.locationNote}
+                  </span>
                 </dd>
               </div>
               <div>
@@ -62,6 +54,9 @@ export default function Location() {
                 </dt>
                 <dd className="mt-2 text-sm leading-7 text-cream">
                   부산 전 지역 무료 픽업 · 예약 시 출발 위치를 알려주세요.
+                  <span className="mt-1 block text-muted">
+                    기사님이 직접 모시러 가므로 길을 찾으실 필요가 없습니다.
+                  </span>
                 </dd>
               </div>
               <div>
@@ -74,18 +69,21 @@ export default function Location() {
               </div>
             </dl>
 
-            <div className="mt-8 flex flex-wrap gap-2.5">
-              {mapLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-line px-4 py-2 text-xs text-cream/85 transition-colors hover:border-gold hover:text-gold"
-                >
-                  {link.label}에서 보기
-                </a>
-              ))}
+            <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
+              <a
+                href={site.phoneHref}
+                className="flex-1 rounded-full bg-gold px-5 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft"
+              >
+                전화로 위치 안내받기
+              </a>
+              <a
+                href={site.kakaoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 rounded-full bg-[#fee500] px-5 py-3.5 text-center text-sm font-bold text-[#191600] transition-opacity hover:opacity-90"
+              >
+                카톡으로 문의
+              </a>
             </div>
           </div>
         </Reveal>
