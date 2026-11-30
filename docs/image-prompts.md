@@ -1,14 +1,16 @@
 # 이미지 발주서 (GPT 이미지 생성용)
 
 사이트에 필요한 이미지 **10장**의 발주 명세입니다.
-아래 순서대로 진행하세요.
+
+> **현재 상태: 10장 모두 생성 완료.** Codex CLI 세션(`codex exec`)에 이 발주서를 넘겨
+> 내장 이미지 생성 도구로 뽑은 뒤 WebP/JPG로 변환해 적용했습니다.
+> 이 문서는 **재발주·부분 교체용 원본 명세**로 유지합니다.
+
+다시 뽑거나 일부만 교체할 때:
 
 1. 새 GPT 세션을 열고 **§1 세션 킥오프 프롬프트**를 그대로 붙여넣습니다. (스타일 고정용 — 이미지 생성 안 함)
 2. **§3 슬롯별 발주서**의 프롬프트를 하나씩 붙여넣어 생성합니다.
-3. 결과물을 지정된 파일명으로 저장해 교체합니다. (**§4 적용 방법**)
-
-현재 저장소에는 같은 비율의 다크 그라데이션 플레이스홀더가 들어 있어 레이아웃이 이미 완성된 상태입니다.
-파일만 덮어쓰면 코드 수정 없이 반영됩니다.
+3. 결과물을 저장하고 변환합니다. (**§4 적용 방법**)
 
 ---
 
@@ -53,16 +55,16 @@ in the aspect ratio I specify, and nothing else.
 
 | # | 파일 | 용도 (컴포넌트) | 목표 비율 | 생성 비율 | 권장 크기 |
 |---|---|---|---|---|---|
-| 1 | `public/images/hero.png` | 첫 화면 전체 배경 (`Hero`) | 16:9 | 3:2 → 크롭 | 2400×1350 |
-| 2 | `public/images/about-space.png` | 공간소개 세로 이미지 (`About`) | 4:5 | 2:3 → 크롭 | 1400×1750 |
-| 3 | `public/images/room-quiet.png` | 컨셉 카드 1 (`Concept`) | 3:2 | 3:2 | 1200×800 |
-| 4 | `public/images/room-lively.png` | 컨셉 카드 2 (`Concept`) | 3:2 | 3:2 | 1200×800 |
-| 5 | `public/images/room-business.png` | 컨셉 카드 3 (`Concept`) | 3:2 | 3:2 | 1200×800 |
-| 6 | `public/images/drinks.png` | 주류안내 (`Menu`) | 3:2 | 3:2 | 1600×1067 |
-| 7 | `public/images/pickup.png` | 픽업 배너 (`Services`) | 21:9 | 3:2 → 크롭 | 1600×900 |
-| 8 | `public/images/location.png` | 오시는 길 (`Location`) | 4:3 | 3:2 → 크롭 | 1600×1200 |
-| 9 | `src/app/opengraph-image.png` | 카톡/SNS 공유 카드 | 1.91:1 | 3:2 → 크롭 | 1200×630 |
-| 10 | `src/app/icon.png` | 파비콘 / 앱 아이콘 | 1:1 | 1:1 | 512×512 |
+| 1 | `public/images/hero.webp` | 첫 화면 전체 배경 (`Hero`) | 16:9 | 3:2 → 크롭 | 2400×1350 |
+| 2 | `public/images/about-space.webp` | 공간소개 세로 이미지 (`About`) | 4:5 | 2:3 → 크롭 | 1400×1750 |
+| 3 | `public/images/room-quiet.webp` | 컨셉 카드 1 (`Concept`) | 3:2 | 3:2 | 1200×800 |
+| 4 | `public/images/room-lively.webp` | 컨셉 카드 2 (`Concept`) | 3:2 | 3:2 | 1200×800 |
+| 5 | `public/images/room-business.webp` | 컨셉 카드 3 (`Concept`) | 3:2 | 3:2 | 1200×800 |
+| 6 | `public/images/drinks.webp` | 주류안내 (`Menu`) | 3:2 | 3:2 | 1600×1067 |
+| 7 | `public/images/pickup.webp` | 픽업 배너 (`Services`) | 21:9 | 3:2 → 크롭 | 1600×900 |
+| 8 | `public/images/location.webp` | 오시는 길 (`Location`) | 4:3 | 3:2 → 크롭 | 1600×1200 |
+| 9 | `src/app/opengraph-image.jpg` | 카톡/SNS 공유 카드 | 1.91:1 | 3:2 → 크롭 | 1200×630 |
+| 10 | `src/app/icon.svg` | 파비콘 / 앱 아이콘 | 1:1 | 1:1 | 512×512 |
 
 > GPT 이미지 생성은 `1536×1024`(3:2 가로), `1024×1536`(2:3 세로), `1024×1024`(1:1)를 지원합니다.
 > 목표 비율이 다르면 생성 후 크롭하세요. 모든 슬롯이 `object-cover`로 렌더되므로 **비율만 맞으면 픽셀 크기는 권장값과 달라도 됩니다.**
@@ -71,7 +73,7 @@ in the aspect ratio I specify, and nothing else.
 
 ## §3. 슬롯별 발주서
 
-### 1. `hero.png` — 첫 화면 배경 (16:9)
+### 1. `hero.webp` — 첫 화면 배경 (16:9)
 
 > **중요:** 이 이미지 위에 큰 제목과 버튼이 올라갑니다. **왼쪽 아래 40% 영역은 어둡고 단순하게** 비워져 있어야 합니다.
 
@@ -95,7 +97,7 @@ No people, no text, no logos, no brand labels, no neon.
 
 ---
 
-### 2. `about-space.png` — 공간소개 (4:5 세로)
+### 2. `about-space.webp` — 공간소개 (4:5 세로)
 
 > 하단 20%에 캡션 문구가 겹칩니다. 바닥 쪽은 어둡게.
 
@@ -118,7 +120,7 @@ No people, no text, no logos, no clutter.
 
 ---
 
-### 3. `room-quiet.png` — 컨셉: 조용한 자리 (3:2)
+### 3. `room-quiet.webp` — 컨셉: 조용한 자리 (3:2)
 
 > 3·4·5번은 **같은 업장의 서로 다른 룸**으로 읽혀야 합니다. 마감재와 조명 색온도를 동일하게 유지하세요.
 
@@ -139,7 +141,7 @@ No people, no text, no logos, no bottles with labels.
 
 ---
 
-### 4. `room-lively.png` — 컨셉: 활기찬 자리 (3:2)
+### 4. `room-lively.webp` — 컨셉: 활기찬 자리 (3:2)
 
 ```
 Aspect ratio 3:2.
@@ -158,7 +160,7 @@ No people, no text, no logos, no readable labels, no neon, no disco lights.
 
 ---
 
-### 5. `room-business.png` — 컨셉: 접대 자리 (3:2)
+### 5. `room-business.webp` — 컨셉: 접대 자리 (3:2)
 
 ```
 Aspect ratio 3:2.
@@ -179,7 +181,7 @@ No people, no text, no logos, no readable labels, no paperwork.
 
 ---
 
-### 6. `drinks.png` — 주류안내 (3:2)
+### 6. `drinks.webp` — 주류안내 (3:2)
 
 > 실제 브랜드(발렌타인·조니워커 등)를 그려 넣으면 상표권 문제가 생깁니다. **무지(無地) 병**으로 발주합니다.
 
@@ -201,7 +203,7 @@ No people, no text, no letters, no logos, no labels whatsoever.
 
 ---
 
-### 7. `pickup.png` — 픽업 배너 (21:9)
+### 7. `pickup.webp` — 픽업 배너 (21:9)
 
 > 왼쪽 절반에 흰 글씨와 버튼이 올라갑니다. **왼쪽은 어둡게, 피사체는 오른쪽**으로 배치하세요.
 
@@ -223,7 +225,7 @@ no neon signage.
 
 ---
 
-### 8. `location.png` — 오시는 길 (4:3)
+### 8. `location.webp` — 오시는 길 (4:3)
 
 > 하단에 상호·주소가 겹칩니다. 아래쪽은 어둡게.
 
@@ -247,7 +249,7 @@ No people, no text, no letters, no signage, no logos, no house numbers.
 
 ---
 
-### 9. `opengraph-image.png` — 공유 카드 (1200×630)
+### 9. `opengraph-image.jpg` — 공유 카드 (1200×630)
 
 > 카카오톡·문자로 링크를 보낼 때 뜨는 썸네일입니다. 작게 표시되므로 **단순하고 대비가 강해야** 합니다.
 
@@ -268,7 +270,7 @@ No people, no text, no letters, no logos, no labels.
 
 ---
 
-### 10. `icon.png` — 파비콘 (1:1, 512×512)
+### 10. `icon.svg` — 파비콘 (1:1, 512×512)
 
 > 브라우저 탭에 16px로 표시됩니다. 사진은 쓰지 않고 **단순 엠블럼**으로 발주합니다.
 
@@ -291,23 +293,32 @@ No text, no letters, no numbers.
 
 ## §4. 적용 방법
 
-```bash
-# 1) 받은 이미지를 지정된 파일명으로 저장 (덮어쓰기)
-#    public/images/hero.png, about-space.png, ... 
-#    src/app/opengraph-image.png, src/app/icon.png
+생성된 원본은 PNG이고, 저장소에는 **WebP**(사진) / **JPG**(공유 카드) / **SVG**(파비콘)로 들어갑니다.
 
-# 2) 확인
+```bash
+# 1) 받은 PNG 원본을 슬롯 이름 그대로 저장
+#    public/images/hero.png, about-space.png, room-*.png, drinks.png, pickup.png, location.png
+#    src/app/opengraph-image.png
+
+# 2) 배포용 포맷으로 변환 (PNG -> WebP/JPG, 원본 PNG는 삭제됨)
+npm run optimize-images
+
+# 3) 확인
 npm run dev        # http://localhost:3000
 
-# 3) 커밋
-git add public/images src/app/icon.png src/app/opengraph-image.png
-git commit -m "feat: GPT 생성 이미지 적용"
+# 4) 커밋
+git add public/images src/app/icon.svg src/app/opengraph-image.jpg
+git commit -m "feat: 이미지 교체"
 ```
+
+파비콘(`src/app/icon.svg`)은 래스터 대신 직접 작성한 SVG입니다. 16px에서도 또렷하고
+용량이 327바이트라 생성 이미지를 쓸 이유가 없습니다. 디자인을 바꾸려면 §3-10 프롬프트로
+시안을 뽑은 뒤 SVG로 옮기세요.
 
 ### 참고
 
 - **파일명과 비율만 지키면 코드 수정이 전혀 필요 없습니다.** 슬롯 정의는 `src/lib/images.ts` 한 곳에 있습니다.
-- 용량이 크면 `.webp`로 변환한 뒤 `src/lib/images.ts`의 확장자만 바꾸세요. (`next/image`가 추가 최적화를 수행하므로 PNG 그대로도 동작합니다.)
-- 플레이스홀더를 다시 만들고 싶으면 `npm run placeholders` (기존 파일 유지) 또는 `node scripts/make-placeholders.mjs --force` (전부 덮어쓰기).
+- **변환은 필수에 가깝습니다.** 생성 PNG 원본 10장이 24.5MB였고, WebP/JPG 변환 후 723KB가 되었습니다(-97%). 화질 차이는 육안으로 구분되지 않습니다.
+- 슬롯을 비워두고 레이아웃만 보고 싶으면 `npm run placeholders` (없는 파일만 생성) 또는 `node scripts/make-placeholders.mjs --force` (전부 플레이스홀더로 되돌리기). 매니페스트의 확장자를 따라 WebP/JPG/PNG로 씁니다.
 - 이미지에 **글자를 넣지 않는** 이유: 모든 문구는 HTML 텍스트로 올라가므로 SEO·반응형·접근성에 유리하고, 생성 이미지의 글자는 거의 항상 깨집니다.
 - **사람을 넣지 않는** 이유: 실존 인물로 오인될 소지와 초상권 문제가 있고, AI 생성 인물은 확대 시 이질감이 큽니다. 공간·분위기만으로 컨셉을 전달하는 편이 결과적으로 더 고급스럽게 읽힙니다.

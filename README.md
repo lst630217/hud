@@ -102,26 +102,31 @@ Vercel에서는 Project → Settings → Environment Variables 에 동일하게 
 
 ## 이미지
 
-이미지 슬롯은 `src/lib/images.ts` 한 곳에 정의되어 있고, 현재는 같은 비율의 다크
-그라데이션 **플레이스홀더**가 들어 있습니다. 같은 파일명으로 덮어쓰면 코드 수정 없이
-반영됩니다.
+이미지 슬롯은 `src/lib/images.ts` 한 곳에 정의되어 있습니다. **10장 모두 생성 완료**
+상태이며(Codex CLI 세션에 `docs/image-prompts.md` 발주서를 넘겨 생성), 같은 파일명으로
+덮어쓰면 코드 수정 없이 교체됩니다.
 
 | 파일 | 용도 | 비율 |
 | --- | --- | --- |
-| `public/images/hero.png` | 첫 화면 배경 | 16:9 |
-| `public/images/about-space.png` | 공간소개 | 4:5 |
-| `public/images/room-{quiet,lively,business}.png` | 컨셉 카드 3종 | 3:2 |
-| `public/images/drinks.png` | 주류안내 | 3:2 |
-| `public/images/pickup.png` | 픽업 배너 | 21:9 |
-| `public/images/location.png` | 오시는 길 | 4:3 |
-| `src/app/opengraph-image.png` | 공유 카드 | 1200×630 |
-| `src/app/icon.png` | 파비콘 | 1:1 |
+| `public/images/hero.webp` | 첫 화면 배경 | 16:9 |
+| `public/images/about-space.webp` | 공간소개 | 4:5 |
+| `public/images/room-{quiet,lively,business}.webp` | 컨셉 카드 3종 | 3:2 |
+| `public/images/drinks.webp` | 주류안내 | 3:2 |
+| `public/images/pickup.webp` | 픽업 배너 | 21:9 |
+| `public/images/location.webp` | 오시는 길 | 4:3 |
+| `src/app/opengraph-image.jpg` | 공유 카드 | 1200×630 |
+| `src/app/icon.svg` | 파비콘 | 1:1 |
 
-생성용 프롬프트 전문은 **[docs/image-prompts.md](docs/image-prompts.md)** 에 있습니다.
-플레이스홀더 재생성은 `npm run placeholders` (`--force` 로 덮어쓰기).
+사람·글자·실제 주류 브랜드 라벨은 발주 단계에서 전역 금지 조건으로 제외했습니다.
+
+```bash
+npm run optimize-images   # 새로 받은 PNG -> WebP/JPG 변환 (원본 PNG 삭제)
+npm run placeholders      # 슬롯을 다크 그라데이션 플레이스홀더로 채움 (없는 파일만)
+```
+
+재발주·부분 교체용 프롬프트 전문은 **[docs/image-prompts.md](docs/image-prompts.md)** 에 있습니다.
 
 ## 남은 작업
 
-- [ ] `docs/image-prompts.md` 로 이미지 10장 생성 후 교체
 - [ ] 카카오맵 또는 네이버 지도 SDK 로 `Location.tsx` 지도 영역 교체
 - [ ] 카카오톡 오픈채팅 실제 주소 입력 (`NEXT_PUBLIC_KAKAO_URL`)

@@ -20,49 +20,49 @@ export type ImageSlot = {
 
 export const images = {
   hero: {
-    src: "/images/hero.png",
+    src: "/images/hero.webp",
     width: 2400,
     height: 1350,
     alt: "",
   },
   aboutSpace: {
-    src: "/images/about-space.png",
+    src: "/images/about-space.webp",
     width: 1400,
     height: 1750,
     alt: "해운대 고구려 라운지 내부 — 낮은 조명과 벨벳 소파",
   },
   roomQuiet: {
-    src: "/images/room-quiet.png",
+    src: "/images/room-quiet.webp",
     width: 1200,
     height: 800,
     alt: "조용한 대화에 맞춘 프라이빗 룸",
   },
   roomLively: {
-    src: "/images/room-lively.png",
+    src: "/images/room-lively.webp",
     width: 1200,
     height: 800,
     alt: "활기찬 모임에 맞춘 프라이빗 룸",
   },
   roomBusiness: {
-    src: "/images/room-business.png",
+    src: "/images/room-business.webp",
     width: 1200,
     height: 800,
     alt: "비즈니스 접대용 프라이빗 룸",
   },
   drinks: {
-    src: "/images/drinks.png",
+    src: "/images/drinks.webp",
     width: 1600,
     height: 1067,
     alt: "대리석 테이블에 세팅된 위스키와 글라스",
   },
   pickup: {
-    src: "/images/pickup.png",
+    src: "/images/pickup.webp",
     width: 1600,
     height: 900,
     alt: "야간 무료 픽업 차량",
   },
   location: {
-    src: "/images/location.png",
+    src: "/images/location.webp",
     width: 1600,
     height: 1200,
     alt: "해운대 마린시티 야경과 건물 입구",
