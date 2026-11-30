@@ -31,40 +31,48 @@ export default function Reveal({ children, delay = 0, className }: RevealProps) 
     const el = ref.current;
     if (!el) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    let observer: IntersectionObserver | undefined;
+    let failsafe = 0;
 
-    if (reduceMotion || typeof IntersectionObserver === "undefined") {
-      setState("instant");
-      return;
-    }
+    /**
+     * 첫 페인트 이후에 판단합니다.
+     * 효과 본문에서 곧바로 setState 하면 렌더가 연쇄로 일어납니다.
+     */
+    const raf = requestAnimationFrame(() => {
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
 
-    // 새로고침 등으로 이미 화면 안(또는 위)에 있으면 기다릴 이유가 없습니다.
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight) {
-      setState("animate");
-      return;
-    }
+      if (reduceMotion || typeof IntersectionObserver === "undefined") {
+        setState("instant");
+        return;
+      }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setState("animate");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" },
-    );
+      // 새로고침 등으로 이미 화면 안(또는 위)에 있으면 기다릴 이유가 없습니다.
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        setState("animate");
+        return;
+      }
 
-    observer.observe(el);
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setState("animate");
+            observer?.disconnect();
+          }
+        },
+        { threshold: 0.05, rootMargin: "0px 0px -40px 0px" },
+      );
+      observer.observe(el);
 
-    const failsafe = window.setTimeout(() => {
-      setState((prev) => (prev === "hidden" ? "instant" : prev));
-    }, FAILSAFE_MS);
+      failsafe = window.setTimeout(() => {
+        setState((prev) => (prev === "hidden" ? "instant" : prev));
+      }, FAILSAFE_MS);
+    });
 
     return () => {
-      observer.disconnect();
+      cancelAnimationFrame(raf);
+      observer?.disconnect();
       window.clearTimeout(failsafe);
     };
   }, []);
