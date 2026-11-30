@@ -1,4 +1,4 @@
-import { keywords, nav, site } from "@/lib/site";
+import { footerKeywords, nav, site } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -60,7 +60,7 @@ export default function Footer() {
         </div>
 
         <ul className="mt-12 flex flex-wrap gap-x-3 gap-y-2 border-t border-line pt-8 text-[11px] text-muted/70">
-          {keywords.map((keyword) => (
+          {footerKeywords.map((keyword) => (
             <li key={keyword}>{keyword}</li>
           ))}
         </ul>
