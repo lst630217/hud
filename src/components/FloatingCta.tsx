@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 /** 모바일 하단 고정 CTA — 전화 / 카카오톡 전환 동선. */
 export default function FloatingCta() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/95 backdrop-blur lg:hidden">
+    <div className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/95 backdrop-blur lg:hidden">
       <div className="flex">
         <a
           href={site.phoneHref}

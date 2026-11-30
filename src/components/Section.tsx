@@ -17,7 +17,7 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`scroll-mt-20 py-20 sm:py-28 ${
+      className={`scroll-mt-(--header-h) py-16 sm:py-24 lg:py-28 ${
         tone === "soft" ? "bg-ink-soft" : "bg-ink"
       } ${className ?? ""}`}
     >

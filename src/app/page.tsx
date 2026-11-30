@@ -11,6 +11,7 @@ import Notice from "@/components/Notice";
 import Reasons from "@/components/Reasons";
 import Reviews from "@/components/Reviews";
 import Services from "@/components/Services";
+import SmoothScroll from "@/components/SmoothScroll";
 import { site } from "@/lib/site";
 
 /** 검색 결과에 영업정보가 노출되도록 하는 구조화 데이터. */
@@ -51,6 +52,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <SmoothScroll />
       <Header />
       <main>
         <Hero />

@@ -27,10 +27,23 @@
   }
 }
 
+:root {
+  /* 고정 헤더 높이 — 앵커 스크롤 보정과 JS 스크롤 오프셋이 같은 값을 씁니다. */
+  --header-h: 4rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-h: 5rem;
+  }
+}
+
 html {
+  /* JS가 꺼져 있어도 앵커 이동이 부드럽도록 남겨둡니다. */
   scroll-behavior: smooth;
-  /* 고정 헤더 높이만큼 앵커 위치 보정 */
-  scroll-padding-top: 5rem;
+  scroll-padding-top: var(--header-h);
+  /* iOS에서 주소창 높이 변화로 레이아웃이 튀는 것을 줄입니다. */
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -38,6 +51,11 @@ body {
   color: var(--color-cream);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  /* 가로 스크롤 유발 요소가 생겨도 화면이 밀리지 않도록 */
+  overflow-x: clip;
+  /* 한글이 단어 중간에서 끊기지 않게 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 ::selection {
@@ -50,6 +68,10 @@ body {
   width: 100%;
   max-width: 72rem;
   padding-inline: 1.25rem;
+
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
 }
 
 @utility gold-rule {
@@ -59,6 +81,16 @@ body {
     var(--color-gold),
     transparent
   );
+}
+
+/** 노치/홈바가 있는 기기에서 하단 고정 바가 가려지지 않도록 */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/** 모바일 하단 고정 CTA 높이만큼 본문 끝에 여백을 줍니다. */
+@utility pb-cta {
+  padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 @media (prefers-reduced-motion: reduce) {

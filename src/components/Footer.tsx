@@ -2,7 +2,7 @@ import { keywords, nav, site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-ink pb-24 lg:pb-0">
+    <footer className="pb-cta border-t border-line bg-ink lg:pb-0">
       <div className="container-page py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>

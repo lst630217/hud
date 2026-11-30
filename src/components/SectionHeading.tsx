@@ -18,7 +18,7 @@ export default function SectionHeading({
       <p className="text-xs font-medium tracking-[0.35em] text-gold uppercase">
         {eyebrow}
       </p>
-      <h2 className="mt-4 font-serif text-3xl leading-tight font-semibold text-cream sm:text-4xl">
+      <h2 className="mt-4 font-serif text-[clamp(1.5rem,5.5vw,2.25rem)] leading-tight font-semibold text-cream">
         {title}
       </h2>
       <div

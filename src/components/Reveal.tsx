@@ -9,34 +9,77 @@ type RevealProps = {
   className?: string;
 };
 
-/** 뷰포트에 들어올 때 한 번만 페이드업으로 등장시키는 래퍼. */
+/** 관찰이 실패하더라도 이 시간이 지나면 무조건 보여줍니다. */
+const FAILSAFE_MS = 1200;
+
+/**
+ * 뷰포트에 들어올 때 한 번만 페이드업으로 등장시키는 래퍼.
+ *
+ * 등장 전에는 opacity 0 이므로, 관찰이 동작하지 않는 상황에서 섹션이
+ * 통째로 빈 화면이 되지 않도록 세 가지 안전장치를 둡니다.
+ *  1. IntersectionObserver 미지원 → 즉시 표시
+ *  2. 동작 축소 설정(prefers-reduced-motion) → 애니메이션 없이 즉시 표시
+ *  3. 그 외 어떤 이유로든 FAILSAFE_MS 안에 안 보이면 강제 표시
+ */
 export default function Reveal({ children, delay = 0, className }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
+  const [state, setState] = useState<"hidden" | "animate" | "instant">(
+    "hidden",
+  );
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduceMotion || typeof IntersectionObserver === "undefined") {
+      setState("instant");
+      return;
+    }
+
+    // 새로고침 등으로 이미 화면 안(또는 위)에 있으면 기다릴 이유가 없습니다.
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      setState("animate");
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setShown(true);
+          setState("animate");
           observer.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" },
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    const failsafe = window.setTimeout(() => {
+      setState((prev) => (prev === "hidden" ? "instant" : prev));
+    }, FAILSAFE_MS);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(failsafe);
+    };
   }, []);
 
   return (
     <div
       ref={ref}
-      style={shown ? { animationDelay: `${delay}ms` } : undefined}
-      className={`${shown ? "animate-fade-up" : "opacity-0"} ${className ?? ""}`}
+      style={state === "animate" ? { animationDelay: `${delay}ms` } : undefined}
+      className={`${
+        state === "animate"
+          ? "animate-fade-up"
+          : state === "instant"
+            ? ""
+            : "opacity-0"
+      } ${className ?? ""}`}
     >
       {children}
     </div>
