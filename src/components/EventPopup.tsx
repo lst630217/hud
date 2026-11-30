@@ -1,0 +1,240 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { promo, site } from "@/lib/site";
+
+/** "오늘 하루 안보기" 를 누른 시각을 저장하는 키 */
+const STORAGE_KEY = "hud:promo-hidden-until";
+/** 페이지가 자리를 잡은 뒤 뜨도록 하는 지연 */
+const OPEN_DELAY = 700;
+
+function hiddenForToday() {
+  try {
+    const until = Number(localStorage.getItem(STORAGE_KEY) ?? 0);
+    return Number.isFinite(until) && Date.now() < until;
+  } catch {
+    // 시크릿 모드 등에서 localStorage 접근이 막히면 그냥 보여줍니다.
+    return false;
+  }
+}
+
+/**
+ * 첫 방문 이벤트 팝업.
+ *
+ * 서버 HTML 에는 포함되지 않습니다(클라이언트 전용). 검색엔진이 보는 본문과
+ * 첫 화면 렌더링에 영향을 주지 않기 위해서입니다.
+ */
+export default function EventPopup() {
+  const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const openerFocus = useRef<Element | null>(null);
+
+  useEffect(() => {
+    if (!promo.enabled || hiddenForToday()) return;
+
+    const timer = window.setTimeout(() => {
+      openerFocus.current = document.activeElement;
+      setOpen(true);
+    }, OPEN_DELAY);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const close = useCallback((forToday = false) => {
+    if (forToday) {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          String(Date.now() + 24 * 60 * 60 * 1000),
+        );
+      } catch {
+        // 저장 실패는 무시 — 닫히기만 하면 됩니다.
+      }
+    }
+    setOpen(false);
+  }, []);
+
+  // 열려 있는 동안 배경 스크롤 잠금 + ESC 로 닫기 + 포커스 가두기
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusables = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      );
+      if (!focusables || focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      if (openerFocus.current instanceof HTMLElement) {
+        openerFocus.current.focus();
+      }
+    };
+  }, [open, close]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto overscroll-contain bg-ink/85 p-5 backdrop-blur-sm"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) close();
+      }}
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="promo-title"
+        tabIndex={-1}
+        className="animate-fade-up relative my-auto w-full max-w-sm overflow-hidden rounded-3xl border border-gold/35 bg-ink-card shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] outline-none"
+      >
+        {/* 상단 골드 헤어라인과 은은한 광원 */}
+        <div
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 size-56 -translate-x-1/2 rounded-full bg-gold/15 blur-3xl"
+          aria-hidden
+        />
+
+        <button
+          type="button"
+          onClick={() => close()}
+          aria-label="닫기"
+          className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full border border-line/80 text-cream/70 transition-colors hover:border-gold hover:text-gold"
+        >
+          <svg
+            className="size-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            aria-hidden
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+
+        <div className="relative px-7 pt-11 pb-7 text-center sm:px-9 sm:pt-12">
+          {/* 파비콘과 같은 마름모 엠블럼 — 브랜드 일관성 */}
+          <svg
+            className="mx-auto size-11 text-gold"
+            viewBox="0 0 512 512"
+            aria-hidden
+          >
+            <path
+              d="M256 116 368 256 256 396 144 256Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="14"
+            />
+            <path d="M256 222 290 256 256 290 222 256Z" fill="currentColor" />
+          </svg>
+
+          <p className="mt-5 text-[11px] tracking-[0.45em] text-gold uppercase">
+            {promo.eyebrow}
+          </p>
+          <h2
+            id="promo-title"
+            className="mt-3 font-serif text-2xl font-bold text-cream sm:text-[1.7rem]"
+          >
+            {promo.title}
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-muted">{promo.lead}</p>
+
+          <div className="mt-7 rounded-2xl border border-gold/30 bg-gold/[0.07] px-5 py-5">
+            <p className="font-serif text-base font-semibold text-gold-soft sm:text-lg">
+              {promo.highlight}
+            </p>
+            <p className="mt-2 text-xs tracking-wider text-cream/70">
+              {promo.highlightNote}
+            </p>
+          </div>
+
+          <p className="mt-5 text-[11px] leading-5 text-muted">
+            {promo.footnote}
+          </p>
+
+          <div className="mt-7 flex flex-col gap-2.5">
+            <a
+              href={site.phoneHref}
+              onClick={() => close()}
+              className="flex items-center justify-center gap-2.5 rounded-full bg-gold px-6 py-3.5 text-base font-bold text-ink transition-colors hover:bg-gold-soft"
+            >
+              <svg
+                className="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden
+              >
+                <path d="M6.6 2h3.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v3.2a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 4.6 4.2 2 2 0 0 1 6.6 2Z" />
+              </svg>
+              {site.phone}
+            </a>
+            <a
+              href={site.kakaoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => close()}
+              className="flex items-center justify-center gap-2.5 rounded-full bg-[#fee500] px-6 py-3.5 text-base font-bold text-[#191600] transition-opacity hover:opacity-90"
+            >
+              <svg
+                className="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden
+              >
+                <path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.6 1.7 4.8 4.3 6.1l-1 3.6c-.1.3.2.6.5.4l4.3-2.8c.4 0 .7.1 1.1.1 5.1 0 9.2-3.2 9.2-7.4S17.1 3 12 3Z" />
+              </svg>
+              카톡 상담
+            </a>
+          </div>
+        </div>
+
+        <div className="relative flex border-t border-line/70 text-xs">
+          <button
+            type="button"
+            onClick={() => close(true)}
+            className="flex-1 py-4 text-muted transition-colors hover:text-cream"
+          >
+            오늘 하루 안 보기
+          </button>
+          <span className="w-px bg-line/70" aria-hidden />
+          <button
+            type="button"
+            onClick={() => close()}
+            className="flex-1 py-4 text-muted transition-colors hover:text-cream"
+          >
+            닫기
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -135,6 +135,22 @@ export const services = [
   },
 ] as const;
 
+/**
+ * 첫 방문 시 뜨는 이벤트 팝업.
+ *
+ * 내용을 바꾸려면 여기만 고치면 되고, 내리고 싶으면 enabled 를 false 로 두면 됩니다.
+ * 방문자가 "오늘 하루 안보기" 를 누르면 24시간 동안 다시 뜨지 않습니다.
+ */
+export const promo = {
+  enabled: true,
+  eyebrow: "Event",
+  title: "이른 시간 방문 혜택",
+  lead: "저녁 7시 이전에 오시는 손님께 특별 할인을 드립니다.",
+  highlight: "오후 7시 이전 방문 시 특별 할인",
+  highlightNote: "월요일 ~ 토요일",
+  footnote: "자세한 조건은 전화 또는 카카오톡으로 문의해 주세요.",
+} as const;
+
 export const notices = [
   {
     tag: "EVENT",

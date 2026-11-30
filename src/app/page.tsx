@@ -1,6 +1,7 @@
 import About from "@/components/About";
 import Concept from "@/components/Concept";
 import Contact from "@/components/Contact";
+import EventPopup from "@/components/EventPopup";
 import FloatingCta from "@/components/FloatingCta";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -65,6 +66,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SmoothScroll />
+      <EventPopup />
       <Header />
       <main>
         <Hero />
