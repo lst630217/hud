@@ -21,7 +21,7 @@ export default function Location() {
       <SectionHeading
         eyebrow="Location"
         title="오시는 길"
-        description="해운대 마린시티 중심. 부산 전 지역 무료 픽업이 가능하니 출발지만 알려주세요."
+        description="해운대 송정. 부산 전 지역 무료 픽업이 가능하니 출발지만 알려주세요."
       />
 
       <div className="mt-14 grid gap-8 lg:grid-cols-2">

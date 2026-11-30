@@ -28,7 +28,7 @@ const jsonLd = {
   keywords: [...keywords].join(", "),
   address: {
     "@type": "PostalAddress",
-    streetAddress: "마린시티3로 23, 벽산e오렌지프라자 B1",
+    streetAddress: "송정광어골로82번길 117-10 가동",
     addressLocality: "해운대구",
     addressRegion: "부산광역시",
     addressCountry: "KR",

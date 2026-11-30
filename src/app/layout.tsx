@@ -18,10 +18,10 @@ const notoSerif = Noto_Serif_KR({
 });
 
 /** 검색 결과에 그대로 노출되는 제목 — 1순위 키워드를 앞에 둡니다. */
-const pageTitle = `${site.seoName} | 마린시티 프라이빗 룸`;
+const pageTitle = `${site.seoName} | 해운대 송정 프라이빗 룸`;
 
 /** 검색 결과 본문. 지역명·업종·혜택·전화번호를 한 문장 안에 담습니다. */
-const pageDescription = `${site.seoName} — 해운대 마린시티 프라이빗 룸. 부산 전 지역 무료 픽업, 방문 전 금액 안내, 룸마다 완전히 분리된 공간. 해운대·부산 룸싸롱 예약 문의 ${site.phone}.`;
+const pageDescription = `${site.seoName} — 해운대 송정 프라이빗 룸. 부산 전 지역 무료 픽업, 방문 전 금액 안내, 룸마다 완전히 분리된 공간. 해운대·부산 룸싸롱 예약 문의 ${site.phone}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

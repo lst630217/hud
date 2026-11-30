@@ -11,7 +11,7 @@ export default function About() {
       <SectionHeading
         eyebrow="About us"
         title="공간소개"
-        description="마린시티 한가운데, 조용히 머물다 갈 수 있는 자리를 만들었습니다. 분위기와 응대, 그리고 자리의 성격까지 함께 준비합니다."
+        description="해운대 송정, 조용히 머물다 갈 수 있는 자리를 만들었습니다. 분위기와 응대, 그리고 자리의 성격까지 함께 준비합니다."
       />
 
       <div className="mt-14 grid gap-10 lg:grid-cols-[0.85fr_1fr] lg:items-start">
@@ -26,7 +26,7 @@ export default function About() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
             <p className="absolute inset-x-6 bottom-6 font-serif text-lg text-cream">
-              마린시티의 밤, 한 층 아래의 조용함
+              송정의 밤, 한 층 아래의 조용함
             </p>
           </div>
         </Reveal>

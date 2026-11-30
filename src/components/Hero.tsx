@@ -29,7 +29,7 @@ export default function Hero() {
 
       <div className="container-page relative pt-24 pb-20 sm:pt-32 sm:pb-28 [@media(max-height:560px)]:pt-20 [@media(max-height:560px)]:pb-14">
         <p className="animate-fade-up text-[11px] tracking-[0.35em] text-gold uppercase sm:text-xs sm:tracking-[0.4em]">
-          Haeundae Marine City
+          Haeundae Songjeong
         </p>
 
         {/**
