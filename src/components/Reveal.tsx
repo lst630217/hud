@@ -19,7 +19,10 @@ const FAILSAFE_MS = 1200;
  * 통째로 빈 화면이 되지 않도록 세 가지 안전장치를 둡니다.
  *  1. IntersectionObserver 미지원 → 즉시 표시
  *  2. 동작 축소 설정(prefers-reduced-motion) → 애니메이션 없이 즉시 표시
- *  3. 그 외 어떤 이유로든 FAILSAFE_MS 안에 안 보이면 강제 표시
+ *  3. 화면 안에 있는데도 FAILSAFE_MS 안에 관찰이 안 걸리면 강제 표시
+ *
+ * 3번은 "화면 안"일 때만입니다. 아직 스크롤이 닿지 않은 요소는 그대로
+ * 숨겨 두어야 내려갈 때 비로소 등장합니다.
  */
 export default function Reveal({ children, delay = 0, className }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -66,6 +69,18 @@ export default function Reveal({ children, delay = 0, className }: RevealProps) 
       observer.observe(el);
 
       failsafe = window.setTimeout(() => {
+        /**
+         * 화면 안에 있는데도 관찰이 안 먹은 경우에만 강제로 보여줍니다.
+         *
+         * 아직 아래에 있는 요소까지 켜 버리면, 보이지도 않는 자리에서
+         * 등장이 끝나 버립니다. 그 상태로 스크롤해 내려가면 관찰이 그제야
+         * 걸려 같은 요소가 한 번 더 재생되고, 화면에는 "이미 다 떠 있던
+         * 내용이 다시 나타나는" 것처럼 보입니다.
+         */
+        const r = el.getBoundingClientRect();
+        if (r.top >= window.innerHeight || r.bottom <= 0) return;
+
+        observer?.disconnect();
         setState((prev) => (prev === "hidden" ? "instant" : prev));
       }, FAILSAFE_MS);
     });
@@ -86,7 +101,7 @@ export default function Reveal({ children, delay = 0, className }: RevealProps) 
           ? "animate-fade-up"
           : state === "instant"
             ? ""
-            : "opacity-0"
+            : "reveal-hidden"
       } ${className ?? ""}`}
     >
       {children}

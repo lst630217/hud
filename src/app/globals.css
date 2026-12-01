@@ -186,6 +186,17 @@ body {
   color: var(--color-ink);
 }
 
+/**
+ * Reveal 의 등장 전 상태.
+ *
+ * opacity-0 대신 전용 클래스를 쓰는 이유는 레이아웃의 noscript 규칙이
+ * 이 클래스만 정확히 되살리기 위해서입니다. 스크립트가 꺼져 있거나
+ * 하이드레이션이 실패하면 첫 화면 아래가 통째로 빈 화면이 됩니다.
+ */
+.reveal-hidden {
+  opacity: 0;
+}
+
 @utility container-page {
   margin-inline: auto;
   width: 100%;

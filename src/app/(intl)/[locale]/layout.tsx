@@ -46,6 +46,11 @@ export default async function IntlLayout({
             crossOrigin="anonymous"
           />
         ))}
+
+        {/* 스크립트가 없으면 등장 애니메이션을 건너뛰고 바로 보여줍니다. */}
+        <noscript>
+          <style>{`.reveal-hidden{opacity:1}`}</style>
+        </noscript>
       </head>
       <body className="min-h-dvh">{children}</body>
     </html>
