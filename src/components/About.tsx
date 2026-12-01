@@ -40,11 +40,14 @@ export default function About({ d }: { d: Dictionary }) {
           eyebrow={t.eyebrow}
           title={t.title}
           description={t.description}
+          align="left"
         />
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[0.85fr_1fr] lg:items-start">
+        {/* 사진에 더 넓은 쪽을 줍니다. 업장 사진이 이 페이지에서 가장
+            설득력 있는 재료인데 화면의 27% 밖에 쓰지 않고 있었습니다. */}
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
           <Reveal>
-            <div className="relative aspect-4/5 overflow-hidden rounded-2xl border border-line">
+            <div className="relative aspect-4/5 overflow-hidden rounded-3xl">
               <Image
                 src={images.aboutSpace.src}
                 alt={`${d.brand.seoName} — ${t.caption}`}
@@ -60,21 +63,33 @@ export default function About({ d }: { d: Dictionary }) {
             </div>
           </Reveal>
 
-          <div className="grid gap-5">
+          {/**
+           * 상자 세 개를 쌓는 대신 번호를 단 목록으로 풀었습니다. 테두리와
+           * 배경을 지우면 사진이 더 또렷해지고, 같은 모양의 카드가 페이지에
+           * 스물세 개나 반복되던 것도 줄어듭니다.
+           */}
+          <ul className="divide-y divide-line/70">
             {t.items.map((item, i) => (
-              <Reveal key={item.title} delay={i * 110}>
-                <article className="rounded-2xl border border-line bg-ink-card p-7 transition-colors hover:border-gold/50">
-                  <span className="font-serif text-sm text-gold">0{i + 1}</span>
-                  <h3 className="mt-3 font-serif text-xl font-semibold text-cream">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-muted">
-                    {item.body}
-                  </p>
-                </article>
-              </Reveal>
+              <li key={item.title}>
+                <Reveal delay={i * 110}>
+                  <div className="flex gap-6 py-7 first:pt-0 sm:gap-8">
+                    {/* shrink-0 이 없으면 좁은 칸에서 "0" 과 "1" 이 두 줄로 쪼개집니다. */}
+                    <span className="shrink-0 font-serif text-2xl leading-none text-gold/60 tabular-nums sm:text-3xl">
+                      0{i + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="font-serif text-xl font-semibold text-cream sm:text-2xl">
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-7 text-muted sm:text-base sm:leading-8">
+                        {item.body}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         <Reveal delay={360}>

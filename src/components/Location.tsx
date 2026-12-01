@@ -40,6 +40,7 @@ export default function Location({ d }: { d: Dictionary }) {
         eyebrow={t.eyebrow}
         title={t.title}
         description={t.description}
+        align="left"
       />
 
       <div className="mt-14 grid gap-8 lg:grid-cols-2">

@@ -15,6 +15,7 @@ export default function Services({ d }: { d: Dictionary }) {
         eyebrow={t.eyebrow}
         title={t.title}
         description={t.description}
+        align="left"
       />
 
       <Reveal>

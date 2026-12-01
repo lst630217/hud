@@ -18,7 +18,12 @@ export default function SectionHeading({
       <p className="text-xs font-medium tracking-[0.35em] text-gold uppercase">
         {eyebrow}
       </p>
-      <h2 className="mt-4 font-serif text-[clamp(1.5rem,5.5vw,2.25rem)] leading-tight font-semibold text-cream">
+      {/**
+       * 데스크탑에서 48px 까지 키웁니다. 36px 로 고정돼 있을 때는 모든
+       * 섹션 제목이 본문 글자와 크게 다르지 않아 위계가 보이지 않았습니다.
+       * 좁은 화면 하한은 26px 라 320px 에서도 두 줄을 넘지 않습니다.
+       */}
+      <h2 className="mt-4 font-serif text-[clamp(1.625rem,5vw,3rem)] leading-[1.15] font-semibold text-cream">
         {title}
       </h2>
       <div
