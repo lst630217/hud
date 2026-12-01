@@ -6,18 +6,22 @@ export default function Footer({ d }: { d: Dictionary }) {
   const t = d.footer;
 
   return (
-    <footer className="pb-cta border-t border-line bg-ink lg:pb-0">
-      <div className="container-page py-14">
+    <footer className="border-t border-line bg-ink">
+      <div className="container-page pt-14 pb-24 sm:pb-28">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>
-            <p className="font-serif text-2xl font-bold text-cream">{d.brand.seoName}</p>
-            <p className="mt-3 text-sm leading-7 whitespace-pre-line text-muted">{t.tagline}</p>
+            <p className="font-serif text-2xl font-bold text-cream">
+              {d.brand.seoName}
+            </p>
+            <p className="mt-3 text-sm leading-7 whitespace-pre-line text-muted">
+              {t.tagline}
+            </p>
             <p className="mt-2 text-sm leading-7 text-muted">{t.keywordLine}</p>
 
             <dl className="mt-6 space-y-1.5 text-xs leading-6 text-muted">
               <div className="flex gap-2">
-                <dt className="text-cream/60">{t.areaLabel}</dt>
-                <dd>{d.location.area}</dd>
+                <dt className="shrink-0 text-cream/60">{t.areaLabel}</dt>
+                <dd>{site.address}</dd>
               </div>
               <div className="flex gap-2">
                 <dt className="text-cream/60">{t.ownerLabel}</dt>
@@ -26,7 +30,10 @@ export default function Footer({ d }: { d: Dictionary }) {
               <div className="flex gap-2">
                 <dt className="text-cream/60">{t.phoneLabel}</dt>
                 <dd>
-                  <a href={site.phoneHref} className="hover:text-gold">
+                  <a
+                    href={site.phoneHref}
+                    className="inline-flex min-h-11 items-center hover:text-gold"
+                  >
                     {site.phone}
                   </a>
                 </dd>
@@ -47,13 +54,15 @@ export default function Footer({ d }: { d: Dictionary }) {
           </div>
 
           <nav aria-label={t.menuAria}>
-            <p className="text-xs tracking-[0.3em] text-gold uppercase">{t.menuLabel}</p>
+            <p className="text-xs tracking-[0.3em] text-gold uppercase">
+              {t.menuLabel}
+            </p>
             <ul className="mt-5 space-y-3">
               {d.nav.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-sm text-cream/80 transition-colors hover:text-gold"
+                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-cream/80 transition-colors hover:text-gold"
                   >
                     {item.label}
                   </a>

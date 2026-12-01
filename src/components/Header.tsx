@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import LanguageSelect from "@/components/LanguageSelect";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -32,8 +33,13 @@ export default function Header({ d }: { d: Dictionary }) {
           : "border-b border-transparent"
       }`}
     >
-      <div className="container-page flex h-16 items-center justify-between sm:h-20 lg:h-24">
-        <a href="#top" className="flex shrink-0 items-baseline gap-2">
+      {/**
+        * 헤더는 본문 컨테이너(72rem)보다 넓게 씁니다.
+        * 일본어·중국어는 메뉴 라벨이 길어 72rem 안에서는 1~2px 차이로
+        * 버튼이 눌리며 전화번호가 두 줄로 접힙니다.
+        */}
+      <div className="container-page flex h-16 items-center justify-between sm:h-20 lg:h-24 xl:max-w-[82rem] 2xl:max-w-[90rem]">
+        <a href="#top" className="flex min-h-11 shrink-0 items-baseline gap-2 whitespace-nowrap">
           <span className="font-serif text-xl font-bold tracking-tight text-cream sm:text-2xl">
             {d.brand.name}
           </span>
@@ -42,12 +48,12 @@ export default function Header({ d }: { d: Dictionary }) {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden min-w-0 items-center gap-4 xl:flex 2xl:gap-6">
           {d.nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-cream/80 transition-colors hover:text-gold"
+              className="text-sm whitespace-nowrap text-cream/80 transition-colors hover:text-gold"
             >
               {item.label}
             </a>
@@ -55,26 +61,20 @@ export default function Header({ d }: { d: Dictionary }) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
-          <LanguageSwitcher
-            current={d.locale as Locale}
-            label={d.header.language}
-            className="hidden md:flex"
-          />
-
           <a
             href={site.kakaoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#fee500] p-3 text-sm font-bold text-[#191600] transition-opacity hover:opacity-90 sm:px-4 sm:py-2.5 lg:gap-2 lg:px-5 lg:py-3 lg:text-base"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#fee500] p-3 text-sm font-bold whitespace-nowrap text-[#191600] transition-opacity hover:opacity-90 sm:px-4 sm:py-2.5 xl:gap-2 xl:px-5 xl:py-3 xl:text-base"
           >
             <svg className="size-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
               <path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.6 1.7 4.8 4.3 6.1l-1 3.6c-.1.3.2.6.5.4l4.3-2.8c.4 0 .7.1 1.1.1 5.1 0 9.2-3.2 9.2-7.4S17.1 3 12 3Z" />
             </svg>
-            <span className="sr-only sm:not-sr-only">{d.header.kakao}</span>
+            <span className="sr-only xl:not-sr-only">{d.header.kakao}</span>
           </a>
           <a
             href={site.phoneHref}
-            className="inline-flex items-center gap-1.5 rounded-full border border-gold bg-gold/10 p-3 text-sm font-bold text-gold transition-colors hover:bg-gold hover:text-ink sm:px-4 sm:py-2.5 lg:gap-2 lg:px-5 lg:py-3 lg:text-base"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold bg-gold/10 p-3 text-sm font-bold whitespace-nowrap text-gold transition-colors hover:bg-gold hover:text-ink sm:px-4 sm:py-2.5 xl:gap-2 xl:px-5 xl:py-3 xl:text-base"
           >
             <svg className="size-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
               <path d="M6.6 2h3.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v3.2a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 4.6 4.2 2 2 0 0 1 6.6 2Z" />
@@ -82,13 +82,20 @@ export default function Header({ d }: { d: Dictionary }) {
             <span className="sr-only sm:not-sr-only">{site.phone}</span>
           </a>
 
+          {/* 최우측 — 언어 선택 */}
+          <LanguageSelect
+            current={d.locale as Locale}
+            label={d.header.language}
+            className="hidden sm:block"
+          />
+
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? d.header.closeMenu : d.header.openMenu}
-            className="flex size-10 items-center justify-center rounded-full border border-line text-cream lg:hidden"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-cream xl:hidden"
           >
             <span className="relative block h-3 w-4">
               <span
@@ -112,7 +119,7 @@ export default function Header({ d }: { d: Dictionary }) {
       </div>
 
       {open ? (
-        <div id="mobile-nav" className="border-t border-line bg-ink lg:hidden">
+        <div id="mobile-nav" className="border-t border-line bg-ink xl:hidden">
           <nav className="container-page flex flex-col py-2">
             {d.nav.map((item) => (
               <a

@@ -23,7 +23,7 @@ export default function LanguageSwitcher({
             href={localePath(locale)}
             hrefLang={getDictionary(locale).htmlLang}
             aria-current={active ? "true" : undefined}
-            className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            className={`inline-flex min-h-11 items-center rounded-full px-3 text-[11px] font-medium transition-colors ${
               active ? "bg-gold/15 text-gold" : "text-cream/55 hover:text-cream"
             }`}
           >

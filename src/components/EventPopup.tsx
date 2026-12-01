@@ -6,8 +6,10 @@ import { site } from "@/lib/site";
 
 /** "오늘 하루 안보기" 를 누른 시각을 저장하는 키 */
 const STORAGE_KEY = "hud:promo-hidden-until";
-/** 페이지가 자리를 잡은 뒤 뜨도록 하는 지연 */
-const OPEN_DELAY = 700;
+/** 첫 화면이 자리를 잡은 뒤 띄웁니다. */
+const OPEN_DELAY = 1100;
+/** 퇴장 애니메이션 길이 — globals.css 의 dialog-out 과 맞춰야 합니다. */
+const EXIT_MS = 240;
 
 function hiddenForToday() {
   try {
@@ -28,8 +30,11 @@ function hiddenForToday() {
 export default function EventPopup({ d }: { d: Dictionary }) {
   const promo = d.promo;
   const [open, setOpen] = useState(false);
+  /** 퇴장 애니메이션이 끝날 때까지 DOM 에 남겨두기 위한 상태 */
+  const [closing, setClosing] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const openerFocus = useRef<Element | null>(null);
+  const exitTimer = useRef(0);
 
   useEffect(() => {
     if (hiddenForToday()) return;
@@ -42,6 +47,10 @@ export default function EventPopup({ d }: { d: Dictionary }) {
     return () => window.clearTimeout(timer);
   }, []);
 
+  /**
+   * 닫기. 저장은 즉시 하고, 사라지는 모습만 애니메이션 뒤로 미룹니다.
+   * 바로 unmount 하면 "뚝" 끊겨 보입니다.
+   */
   const close = useCallback((forToday = false) => {
     if (forToday) {
       try {
@@ -53,8 +62,18 @@ export default function EventPopup({ d }: { d: Dictionary }) {
         // 저장 실패는 무시 — 닫히기만 하면 됩니다.
       }
     }
-    setOpen(false);
+
+    setClosing((already) => {
+      if (already) return already;
+      exitTimer.current = window.setTimeout(() => {
+        setOpen(false);
+        setClosing(false);
+      }, EXIT_MS);
+      return true;
+    });
   }, []);
+
+  useEffect(() => () => window.clearTimeout(exitTimer.current), []);
 
   // 열려 있는 동안 배경 스크롤 잠금 + ESC 로 닫기 + 포커스 가두기
   useEffect(() => {
@@ -101,7 +120,9 @@ export default function EventPopup({ d }: { d: Dictionary }) {
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto overscroll-contain bg-ink/85 p-5 backdrop-blur-sm"
+      className={`fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto overscroll-contain bg-ink/85 p-5 backdrop-blur-sm ${
+        closing ? "animate-backdrop-out" : "animate-backdrop-in"
+      }`}
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
       }}
@@ -112,7 +133,9 @@ export default function EventPopup({ d }: { d: Dictionary }) {
         aria-modal="true"
         aria-labelledby="promo-title"
         tabIndex={-1}
-        className="animate-fade-up relative my-auto w-full max-w-sm overflow-hidden rounded-3xl border border-gold/35 bg-ink-card shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] outline-none"
+        className={`relative my-auto w-full max-w-sm overflow-hidden rounded-3xl border border-gold/35 bg-ink-card shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] outline-none ${
+          closing ? "animate-dialog-out" : "animate-dialog-in"
+        }`}
       >
         {/* 상단 골드 헤어라인과 은은한 광원 */}
         <div
@@ -128,7 +151,12 @@ export default function EventPopup({ d }: { d: Dictionary }) {
           type="button"
           onClick={() => close()}
           aria-label={promo.close}
-          className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full border border-line/80 text-cream/70 transition-colors hover:border-gold hover:text-gold"
+          /**
+           * z-20 이 꼭 필요합니다. 아래 본문 컨테이너가 relative 라
+           * z-index 가 없으면 DOM 순서상 나중인 본문이 위에 깔려
+           * 이 버튼이 클릭되지 않습니다.
+           */
+          className="absolute top-4 right-4 z-20 flex size-11 items-center justify-center rounded-full border border-line/80 text-cream/70 transition-colors hover:border-gold hover:text-gold"
         >
           <svg
             className="size-4"
@@ -143,7 +171,10 @@ export default function EventPopup({ d }: { d: Dictionary }) {
           </svg>
         </button>
 
-        <div className="relative px-7 pt-11 pb-7 text-center sm:px-9 sm:pt-12">
+        <div
+          className="animate-dialog-part relative px-7 pt-11 pb-7 text-center sm:px-9 sm:pt-12"
+          style={{ animationDelay: closing ? "0ms" : "140ms" }}
+        >
           {/* 파비콘과 같은 마름모 엠블럼 — 브랜드 일관성 */}
           <svg
             className="mx-auto size-11 text-gold"
@@ -219,7 +250,10 @@ export default function EventPopup({ d }: { d: Dictionary }) {
           </div>
         </div>
 
-        <div className="relative flex border-t border-line/70 text-xs">
+        <div
+          className="animate-dialog-part relative flex border-t border-line/70 text-xs"
+          style={{ animationDelay: closing ? "0ms" : "240ms" }}
+        >
           <button
             type="button"
             onClick={() => close(true)}

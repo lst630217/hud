@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 @theme {
   --color-ink: #07070a;
@@ -10,10 +11,31 @@
   --color-cream: #f3ece1;
   --color-muted: #9a94a3;
 
-  --font-sans: var(--font-noto-sans-kr), system-ui, sans-serif;
-  --font-serif: var(--font-noto-serif-kr), serif;
+  --font-sans: "Noto Sans KR Subset", system-ui, "Apple SD Gothic Neo", sans-serif;
+  --font-serif: "Noto Serif KR Subset", "Apple SD Gothic Neo", serif;
 
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /**
+   * 첫 화면 전용 등장 — opacity 를 건드리지 않습니다.
+   * 투명한 요소는 LCP 측정에서 "아직 안 그려진 것"으로 보기 때문에,
+   * 히어로 본문에 페이드를 걸면 LCP 가 애니메이션 길이만큼 늦어집니다.
+   */
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* 히어로 좌우 인물 — 바깥에서 밀려 들어오며 서서히 나타납니다. */
+  /* expo-out 에 가까운 감속 곡선 — 끝에서 아주 천천히 멈춥니다. */
+  --animate-slide-in-left: slide-in-left 2.6s cubic-bezier(0.19, 1, 0.22, 1)
+    0.35s both;
+  --animate-slide-in-right: slide-in-right 2.6s cubic-bezier(0.19, 1, 0.22, 1)
+    0.65s both;
+
+  @keyframes rise {
+    from {
+      transform: translateY(14px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
 
   @keyframes fade-up {
     from {
@@ -23,6 +45,95 @@
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  /* 투명도는 앞쪽에서 거의 다 올라오고, 이동은 끝까지 천천히 이어집니다. */
+  /* --- 이벤트 모달 --- */
+  --animate-backdrop-in: backdrop-in 0.42s ease-out both;
+  --animate-backdrop-out: backdrop-out 0.26s ease-in both;
+  /* 들어올 때는 길고 부드럽게, 나갈 때는 짧게 — 사람이 기다린다고 느끼지 않도록 */
+  --animate-dialog-in: dialog-in 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-dialog-out: dialog-out 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+  --animate-dialog-part: dialog-part 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes backdrop-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(26px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes dialog-out {
+    from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+
+  /* 모달 안쪽 요소를 살짝 시차를 두고 올려 "한 덩어리로 뚝" 나타나는 느낌을 없앱니다. */
+  @keyframes dialog-part {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-24%);
+    }
+    45% {
+      opacity: 0.85;
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(24%);
+    }
+    45% {
+      opacity: 0.85;
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
     }
   }
 }
@@ -47,6 +158,12 @@
 html {
   /* JS가 꺼져 있어도 앵커 이동이 부드럽도록 남겨둡니다. */
   scroll-behavior: smooth;
+  /**
+   * 스크롤바 자리를 항상 비워 둡니다.
+   * 모달이 열릴 때 body overflow 를 잠그면 스크롤바가 사라지면서
+   * 화면 전체가 ~15px 밀리는데, 좌우 끝에 붙은 인물이 그때 움찔합니다.
+   */
+  scrollbar-gutter: stable;
   scroll-padding-top: var(--header-h);
   /* iOS에서 주소창 높이 변화로 레이아웃이 튀는 것을 줄입니다. */
   -webkit-text-size-adjust: 100%;
