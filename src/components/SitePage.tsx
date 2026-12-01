@@ -14,11 +14,15 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { localeUrl, type Dictionary, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
-/** 검색 결과에 영업정보가 노출되도록 하는 구조화 데이터. */
+/**
+ * 검색 결과용 구조화 데이터.
+ *
+ * WebSite 를 함께 넣는 이유: 구글이 결과 상단에 표시하는 "사이트 이름"을
+ * 도메인 대신 상호로 잡아주기 위함입니다. 넣지 않으면 주소가 그대로 노출됩니다.
+ */
 function buildJsonLd(d: Dictionary) {
   const url = localeUrl(d.locale as Locale);
-  return {
-    "@context": "https://schema.org",
+  const business = {
     "@type": "BarOrPub",
     "@id": `${site.url}#business`,
     name: d.brand.seoName,
@@ -31,8 +35,20 @@ function buildJsonLd(d: Dictionary) {
     priceRange: "₩₩₩",
     currenciesAccepted: "KRW",
     keywords: d.meta.keywords.join(", "),
+    /**
+     * 좌표 — OpenStreetMap 지오코딩으로 확인한 건물 위치입니다.
+     * 지역 검색과 지도 결과에서 업체를 정확히 묶어줍니다.
+     */
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 35.1565834,
+      longitude: 129.1469425,
+    },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`,
+    sameAs: [site.kakaoUrl],
     address: {
       "@type": "PostalAddress",
+      streetAddress: "마린시티3로 23, 벽산e오렌지프라자 B1",
       addressLocality: "해운대구",
       addressRegion: "부산광역시",
       addressCountry: "KR",
@@ -61,6 +77,18 @@ function buildJsonLd(d: Dictionary) {
       name: d.hero.ctaCall,
     },
   };
+
+  const website = {
+    "@type": "WebSite",
+    "@id": `${site.url}#website`,
+    name: d.brand.seoName,
+    alternateName: d.brand.name,
+    url,
+    inLanguage: d.htmlLang,
+    publisher: { "@id": `${site.url}#business` },
+  };
+
+  return { "@context": "https://schema.org", "@graph": [website, business] };
 }
 
 export default function SitePage({ d }: { d: Dictionary }) {

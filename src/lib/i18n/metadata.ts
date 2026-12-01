@@ -18,12 +18,27 @@ import { site } from "@/lib/site";
  */
 export function buildMetadata(locale: Locale): Metadata {
   const d = getDictionary(locale);
-  const title = `${d.brand.seoName} | ${d.meta.titleSuffix}`;
+  /** 사전의 완성된 제목을 그대로 씁니다 (키워드 배치를 언어별로 직접 통제). */
+  const title = d.meta.title;
+  const description = d.meta.description.replace("{phone}", site.phone);
+
+  /**
+   * 공유 카드 이미지.
+   *
+   * 라우트 그룹으로 루트 레이아웃을 나누면서 app/opengraph-image.jpg 규약이
+   * 자동으로 붙지 않아 og:image 가 비어 있었습니다. 명시적으로 선언합니다.
+   */
+  const ogImage = {
+    url: "/opengraph-image.jpg",
+    width: 1200,
+    height: 630,
+    alt: `${d.brand.seoName} — ${d.meta.titleSuffix}`,
+  };
 
   return {
     metadataBase: new URL(site.url),
     title: { default: title, template: `%s | ${d.brand.seoName}` },
-    description: d.meta.description,
+    description,
     keywords: [...d.meta.keywords],
     applicationName: d.brand.seoName,
     category: "nightlife",
@@ -37,16 +52,23 @@ export function buildMetadata(locale: Locale): Metadata {
       url: localeUrl(locale),
       siteName: d.brand.seoName,
       title,
-      description: d.meta.description,
+      description,
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: d.meta.description,
+      description,
+      images: [ogImage],
     },
     robots: {
       index: true,
       follow: true,
+      // 일반 robots 메타에도 넣습니다. googleBot 전용 태그만 두면
+      // 빙·네이버 등 다른 크롤러는 큰 이미지 미리보기를 쓰지 않습니다.
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
       googleBot: {
         index: true,
         follow: true,

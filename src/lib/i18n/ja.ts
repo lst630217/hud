@@ -14,9 +14,10 @@ export const ja: Dictionary = {
   },
 
   meta: {
-    titleSuffix: "海雲台のプライベートルーム予約",
+    title: "海雲台 高句麗 | 海雲台 ルームサロン | 釜山 ルームサロン",
+    titleSuffix: "海雲台マリンシティのプライベートルーム",
     description:
-      "海雲台 高句麗 ルームサロン — 海雲台のプライベートルーム。釜山全域の無料送迎、ご来店前の料金案内、完全個室。",
+      "海雲台マリンシティのプライベートルーム。釜山全域の無料送迎、ご来店前の料金案内、完全個室。PM 18:00~AM 05:00 年中無休。ご予約 {phone}",
     keywords: [
       "海雲台 ルームサロン",
       "釜山 ルームサロン",
@@ -36,6 +37,8 @@ export const ja: Dictionary = {
       "釜山 カラオケ 個室",
       "海雲台 誕生日 パーティー",
       "釜山 送迎 無料",
+      "マリンシティ ルームサロン",
+      "海雲台 マリンシティ",
     ],
   },
 
@@ -58,7 +61,7 @@ export const ja: Dictionary = {
   hero: {
     tagline: "海雲台の夜、\nいちばん静かな席。",
     subTagline:
-      "大通りから一歩入った場所にあります。騒がしさを気にせず、お連れ様との会話だけに集中していただけます。",
+      "マリンシティの中心、大通りから一歩入った場所にあります。騒がしさを気にせず、お連れ様との会話だけに集中していただけます。",
     ctaCall: "予約・お問い合わせ",
     ctaKakao: "カカオ相談",
     stats: {
@@ -239,26 +242,28 @@ export const ja: Dictionary = {
     eyebrow: "Location",
     title: "アクセス",
     description:
-      "釜山全域で無料送迎が可能です。出発地をお知らせいただければドライバーがお迎えに上がります。",
-    areaLabel: "Area",
-    area: "釜山広域市 海雲台区",
-    areaNote: "正確な場所はご予約の際にご案内いたします。",
+      "海雲台マリンシティにございます。釜山全域の無料送迎も可能ですので、出発地をお知らせください。",
+    areaLabel: "Address",
+    area: "釜山広域市 海雲台区 マリンシティ",
+    areaNote: "ピョクサン e オレンジプラザ 地下1階です。",
     pickupLabel: "Pickup",
     pickupBody: "釜山全域 無料送迎 · ご予約時に出発地をお知らせください。",
     pickupNote:
       "ドライバーが直接お迎えに上がりますので、道を探していただく必要はありません。",
     hoursLabel: "Hours",
     hoursNote: "年中無休 / ご予約をおすすめします",
+    mapTitle: "海雲台 高句麗 ルームサロン 所在地の地図",
+    mapHl: "ja",
     ctaCall: "電話で場所を聞く",
     ctaKakao: "カカオで問い合わせ",
   },
 
   footer: {
     tagline: "海雲台の夜、\nいちばん静かな席。",
-    keywordLine: "海雲台 ルームサロン · 釜山 ルームサロン · プライベートルーム",
+    keywordLine: "海雲台 ルームサロン · 釜山 ルームサロン · マリンシティ プライベートルーム",
     menuLabel: "Menu",
     menuAria: "フッターメニュー",
-    areaLabel: "エリア",
+    areaLabel: "住所",
     ownerLabel: "代表",
     phoneLabel: "連絡先",
     hoursLabel: "営業時間",
@@ -276,6 +281,7 @@ export const ja: Dictionary = {
       "海雲台 接待",
       "釜山 送迎 無料",
       "海雲台 誕生日 パーティー",
+      "マリンシティ ルームサロン",
     ],
   },
 

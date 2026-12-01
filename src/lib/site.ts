@@ -16,6 +16,12 @@ function envOr(value: string | undefined, fallback: string) {
 
 export const site = {
   owner: "차범근",
+  /**
+   * 사업장 주소. 번역하지 않습니다 — 택시 기사나 지도 앱에 그대로
+   * 보여줘야 하므로 어느 언어에서든 한국어 원문을 노출합니다.
+   */
+  address: "부산광역시 해운대구 마린시티3로 23, 벽산e오렌지프라자 B1",
+  addressShort: "해운대구 마린시티3로 23, 벽산e오렌지프라자 B1",
   phone: rawPhone,
   phoneHref: `tel:${rawPhone.replace(/-/g, "")}`,
   kakaoUrl: envOr(

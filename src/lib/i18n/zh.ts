@@ -14,9 +14,10 @@ export const zh: Dictionary = {
   },
 
   meta: {
-    titleSuffix: "海云台包厢预订",
+    title: "海云台 高句丽 | 海云台 夜店 | 釜山 夜店",
+    titleSuffix: "海云台 Marine City 包厢",
     description:
-      "海云台 高句丽 商务俱乐部 — 海云台私密包厢。釜山全域免费接送，到店前明确报价，每间包厢完全独立。",
+      "海云台 Marine City 私密包厢。釜山全域免费接送，到店前明确报价，每间包厢完全独立。PM 18:00~AM 05:00 全年无休。预订 {phone}",
     keywords: [
       "海云台 夜店",
       "釜山 夜店",
@@ -34,6 +35,8 @@ export const zh: Dictionary = {
       "海云台 生日 派对",
       "釜山 免费 接送",
       "釜山 聚会 场所",
+      "Marine City 夜店",
+      "海云台 Marine City",
     ],
   },
 
@@ -56,7 +59,7 @@ export const zh: Dictionary = {
   hero: {
     tagline: "海云台的夜晚，\n最安静的一席。",
     subTagline:
-      "位置稍稍偏离大路。没有喧闹，让您只专注于与同伴的交谈。",
+      "位于 Marine City 中心，稍稍偏离大路。没有喧闹，让您只专注于与同伴的交谈。",
     ctaCall: "预订咨询",
     ctaKakao: "KakaoTalk 咨询",
     stats: {
@@ -229,25 +232,27 @@ export const zh: Dictionary = {
     eyebrow: "Location",
     title: "位置",
     description:
-      "釜山全域均可免费接送。只需告知出发地，司机便会前往迎接。",
-    areaLabel: "Area",
-    area: "釜山广域市 海云台区",
-    areaNote: "确切位置将在预订时告知。",
+      "位于海云台 Marine City。釜山全域均可免费接送，只需告知出发地即可。",
+    areaLabel: "Address",
+    area: "釜山广域市 海云台区 Marine City",
+    areaNote: "碧山 e 橙子广场 地下一层。",
     pickupLabel: "Pickup",
     pickupBody: "釜山全域免费接送 · 预订时请告知出发地点。",
     pickupNote: "司机会直接前往迎接，您无需自行找路。",
     hoursLabel: "Hours",
     hoursNote: "全年无休 / 建议提前预订",
+    mapTitle: "海云台 高句丽 商务俱乐部 位置地图",
+    mapHl: "zh-CN",
     ctaCall: "致电询问位置",
     ctaKakao: "KakaoTalk 咨询",
   },
 
   footer: {
     tagline: "海云台的夜晚，\n最安静的一席。",
-    keywordLine: "海云台 夜店 · 釜山 夜店 · 私密包厢",
+    keywordLine: "海云台 夜店 · 釜山 夜店 · Marine City 私密包厢",
     menuLabel: "Menu",
     menuAria: "页脚菜单",
-    areaLabel: "区域",
+    areaLabel: "地址",
     ownerLabel: "负责人",
     phoneLabel: "联系方式",
     hoursLabel: "营业时间",
@@ -265,6 +270,7 @@ export const zh: Dictionary = {
       "海云台 商务招待",
       "釜山 免费 接送",
       "海云台 生日 派对",
+      "Marine City 夜店",
     ],
   },
 
