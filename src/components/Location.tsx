@@ -6,12 +6,41 @@ import { images } from "@/lib/images";
 import type { Dictionary } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
+/** 지도 서비스 링크 — 주소를 그대로 검색어로 넘깁니다. */
+const query = encodeURIComponent(site.address);
+const MAP_LINKS = [
+  { label: "네이버 지도", href: `https://map.naver.com/p/search/${query}` },
+  { label: "카카오맵", href: `https://map.kakao.com/?q=${query}` },
+  {
+    label: "Google Maps",
+    href: `https://www.google.com/maps/search/?api=1&query=${query}`,
+  },
+] as const;
+
+/**
+ * 구글맵 임베드.
+ *
+ * API 키가 필요 없는 `output=embed` 방식입니다. Maps Embed API 로 바꾸려면
+ * 키를 발급받아 `https://www.google.com/maps/embed/v1/place?key=...` 로
+ * 교체하면 되지만, 이 사이트 규모에서는 키 관리 비용이 더 큽니다.
+ *
+ * `loading="lazy"` 로 스크롤이 가까워질 때 불러옵니다. 첫 화면 성능과
+ * 구글 스크립트 로딩을 뒤로 미루기 위한 것입니다.
+ */
+function mapSrc(hl: string) {
+  return `https://maps.google.com/maps?q=${query}&z=17&hl=${hl}&output=embed`;
+}
+
 export default function Location({ d }: { d: Dictionary }) {
   const t = d.location;
 
   return (
     <Section id="location" tone="soft">
-      <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.description} />
+      <SectionHeading
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
+      />
 
       <div className="mt-14 grid gap-8 lg:grid-cols-2">
         <Reveal>
@@ -19,14 +48,17 @@ export default function Location({ d }: { d: Dictionary }) {
             <Image
               src={images.location.src}
               alt={`${d.brand.seoName} — ${t.title}`}
-              fill
+              width={images.location.width}
+              height={images.location.height}
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.9),rgba(7,7,10,0.25))]" />
             <div className="absolute inset-x-0 bottom-0 p-7">
               <p className="font-serif text-lg text-cream">{d.brand.seoName}</p>
-              <p className="mt-2 text-xs leading-6 text-cream/70">{t.area}</p>
+              <p className="mt-2 text-xs leading-6 text-cream/70">
+                {site.address}
+              </p>
             </div>
           </div>
         </Reveal>
@@ -35,21 +67,42 @@ export default function Location({ d }: { d: Dictionary }) {
           <div className="rounded-2xl border border-line bg-ink-card p-7 sm:p-9">
             <dl className="space-y-6">
               <div>
-                <dt className="text-xs tracking-[0.3em] text-gold uppercase">{t.areaLabel}</dt>
+                <dt className="text-xs tracking-[0.3em] text-gold uppercase">
+                  {t.areaLabel}
+                </dt>
                 <dd className="mt-2 text-sm leading-7 text-cream">
-                  {t.area}
+                  {site.address}
                   <span className="mt-1 block text-muted">{t.areaNote}</span>
                 </dd>
+
+                {/* 주소는 번역하지 않으므로 지도 링크도 언어 공통입니다. */}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {MAP_LINKS.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-xs whitespace-nowrap text-cream/85 transition-colors hover:border-gold hover:text-gold"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
               </div>
               <div>
-                <dt className="text-xs tracking-[0.3em] text-gold uppercase">{t.pickupLabel}</dt>
+                <dt className="text-xs tracking-[0.3em] text-gold uppercase">
+                  {t.pickupLabel}
+                </dt>
                 <dd className="mt-2 text-sm leading-7 text-cream">
                   {t.pickupBody}
                   <span className="mt-1 block text-muted">{t.pickupNote}</span>
                 </dd>
               </div>
               <div>
-                <dt className="text-xs tracking-[0.3em] text-gold uppercase">{t.hoursLabel}</dt>
+                <dt className="text-xs tracking-[0.3em] text-gold uppercase">
+                  {t.hoursLabel}
+                </dt>
                 <dd className="mt-2 text-sm leading-7 text-cream">
                   {site.hours} · {t.hoursNote}
                 </dd>
@@ -75,6 +128,19 @@ export default function Location({ d }: { d: Dictionary }) {
           </div>
         </Reveal>
       </div>
+
+      <Reveal delay={220}>
+        <div className="mt-8 overflow-hidden rounded-2xl border border-line">
+          <iframe
+            src={mapSrc(t.mapHl)}
+            title={t.mapTitle}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="block h-[20rem] w-full border-0 sm:h-[24rem] lg:h-[26rem]"
+          />
+        </div>
+      </Reveal>
     </Section>
   );
 }
