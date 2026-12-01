@@ -11,6 +11,13 @@ export const zh: Dictionary = {
     name: "海云台 高句丽",
     seoName: "海云台 高句丽 商务俱乐部",
     latin: "Haeundae",
+    aka: [
+      "海云台高句丽",
+      "海云台 高句丽 夜店",
+      "海云台高句丽夜店",
+      "高句丽 夜店",
+      "高句丽夜店",
+    ],
   },
 
   meta: {

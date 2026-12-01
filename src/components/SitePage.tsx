@@ -24,7 +24,12 @@ function buildJsonLd(d: Dictionary) {
   const url = localeUrl(d.locale as Locale);
   const business = {"@type": "BarOrPub","@id": `${site.url}#business`,
     name: d.brand.seoName,
-    alternateName: [d.brand.name, ...d.meta.keywords.slice(0, 3)],
+    /**
+     * 별칭 — 띄어쓰기를 뗀 표기와 "룸살롱" 같은 다른 적기를 담습니다.
+     * 검색어 상위 세 개를 그대로 넣고 있었는데, 거기에는 "해운대 룸싸롱"
+     * 처럼 이 업장의 이름이 아닌 업종 일반어가 섞입니다.
+     */
+    alternateName: [d.brand.name, ...d.brand.aka],
     description: d.meta.description,
     url,
     inLanguage: d.htmlLang,

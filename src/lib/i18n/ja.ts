@@ -11,6 +11,13 @@ export const ja: Dictionary = {
     name: "海雲台 高句麗",
     seoName: "海雲台 高句麗 ルームサロン",
     latin: "Haeundae",
+    aka: [
+      "海雲台高句麗",
+      "海雲台高句麗ルームサロン",
+      "高句麗 ルームサロン",
+      "高句麗ルームサロン",
+      "ヘウンデ 高句麗",
+    ],
   },
 
   meta: {
