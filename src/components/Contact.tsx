@@ -5,6 +5,7 @@ import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import { images } from "@/lib/images";
 import type { Dictionary } from "@/lib/i18n";
+import { smsHref } from "@/lib/sms";
 import { site } from "@/lib/site";
 
 export default function Contact({ d }: { d: Dictionary }) {
@@ -59,6 +60,27 @@ export default function Contact({ d }: { d: Dictionary }) {
                 {t.kakaoTitle}
               </p>
               <p className="mt-2 text-xs text-muted">{t.kakaoNote}</p>
+            </a>
+
+            {/**
+             * 문자 문의.
+             *
+             * 사이트가 문자를 보내는 것이 아니라 손님 기기의 문자 앱이
+             * 받는 번호와 양식이 채워진 채로 열립니다. 보내기는 손님이
+             * 누릅니다. 데스크탑에는 문자 앱이 없어 눌러도 아무 일이
+             * 일어나지 않으므로 좁은 화면에서만 보여줍니다.
+             */}
+            <a
+              href={smsHref(t.smsBody)}
+              className="rounded-2xl border border-line bg-ink-card p-7 transition-colors hover:border-gold/50 lg:hidden"
+            >
+              <p className="text-xs tracking-[0.3em] text-gold uppercase">
+                SMS
+              </p>
+              <p className="mt-3 font-serif text-xl font-semibold text-cream">
+                {t.smsTitle}
+              </p>
+              <p className="mt-2 text-xs text-muted">{t.smsNote}</p>
             </a>
 
             <div className="rounded-2xl border border-line bg-ink-card p-7">

@@ -207,6 +207,11 @@ export const zh: Dictionary = {
       "一通电话最快。若不方便通话，请通过下方表单或 KakaoTalk 留言。",
     callNote: "营业时间内 24 小时可咨询",
     kakaoTitle: "KakaoTalk 开放聊天咨询",
+    smsCta: "发短信咨询",
+    smsTitle: "通过短信咨询",
+    smsNote: "不方便通话时 — 内容已为您填好",
+    smsBody:
+      "[海云台 高句丽 预订咨询]\n姓名:\n期望时间:\n人数:\n接送出发地:\n其他要求:",
     kakaoNote: "可匿名、无压力地咨询",
     hoursLabel: "Hours",
     form: {

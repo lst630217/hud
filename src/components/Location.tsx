@@ -4,6 +4,7 @@ import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import { images } from "@/lib/images";
 import type { Dictionary } from "@/lib/i18n";
+import { smsHref } from "@/lib/sms";
 import { site } from "@/lib/site";
 
 /** 지도 서비스 링크 — 주소를 그대로 검색어로 넘깁니다. */
@@ -126,6 +127,18 @@ export default function Location({ d }: { d: Dictionary }) {
                 {t.ctaKakao}
               </a>
             </div>
+
+            {/**
+             * 문자 버튼은 아래 한 줄을 통째로 씁니다. 전화·카톡과 셋이
+             * 나란히 서면 일본어 라벨에서 320px 가로넘침이 납니다.
+             * 문자 앱이 없는 데스크탑에서는 숨깁니다.
+             */}
+            <a
+              href={smsHref(d.contact.smsBody)}
+              className="mt-2.5 block rounded-full border border-line px-5 py-3.5 text-center text-sm font-bold text-cream/85 transition-colors hover:border-gold hover:text-gold lg:hidden"
+            >
+              {d.contact.smsCta}
+            </a>
           </div>
         </Reveal>
       </div>

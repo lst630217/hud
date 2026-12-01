@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { images } from "@/lib/images";
 import type { Dictionary } from "@/lib/i18n";
+import { smsHref } from "@/lib/sms";
 import { site } from "@/lib/site";
 
 export default function Hero({ d }: { d: Dictionary }) {
@@ -89,6 +90,25 @@ export default function Hero({ d }: { d: Dictionary }) {
               <path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.6 1.7 4.8 4.3 6.1l-1 3.6c-.1.3.2.6.5.4l4.3-2.8c.4 0 .7.1 1.1.1 5.1 0 9.2-3.2 9.2-7.4S17.1 3 12 3Z" />
             </svg>
             {t.ctaKakao}
+          </a>
+          {/**
+           * 문자 문의. 손님 기기의 문자 앱이 양식이 채워진 채로 열립니다.
+           * 데스크탑에는 문자 앱이 없어 눌러도 반응이 없으므로 좁은
+           * 화면에서만 보여줍니다.
+           */}
+          <a
+            href={smsHref(d.contact.smsBody)}
+            className="flex items-center justify-center gap-2.5 rounded-full border border-cream/30 px-8 py-4 text-base font-bold whitespace-nowrap text-cream transition-colors hover:border-gold hover:text-gold sm:text-lg lg:hidden"
+          >
+            <svg
+              className="size-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden
+            >
+              <path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1Z" />
+            </svg>
+            {d.contact.smsCta}
           </a>
         </div>
 
