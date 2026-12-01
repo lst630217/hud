@@ -36,7 +36,7 @@ const MAP = [
   // 히어로는 큰 흰 글자가 올라가므로 더 어둡게 유지합니다.
   { src: "03", out: "public/images/hero.webp", w: 2400, h: 1350, gravity: "centre", luma: 60 },
   // 공간소개 세로 컷 — 인물 얼굴이 위쪽이라 북쪽 기준으로 자릅니다.
-  { src: "portrait-a", dir: ".staging/people2", out: "public/images/about-space.webp", w: 1400, h: 1750, gravity: "north" },
+  { src: "about", dir: ".staging/people3", out: "public/images/about-space.webp", w: 1400, h: 1750, gravity: "north" },
   { src: "06", out: "public/images/room-quiet.webp", w: 1200, h: 800, gravity: "centre" },
   { src: "05", out: "public/images/room-lively.webp", w: 1200, h: 800, gravity: "centre" },
   { src: "07", out: "public/images/room-business.webp", w: 1200, h: 800, gravity: "centre", luma: 64 },
