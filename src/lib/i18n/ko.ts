@@ -282,6 +282,13 @@ export const ko = {
     areaLabel: "Address",
     area: "부산 해운대구 마린시티",
     areaNote: "벽산e오렌지프라자 지하 1층입니다.",
+    /**
+     * 구조화 데이터의 areaServed — 픽업이 닿는 범위입니다.
+     * 화면에는 나오지 않습니다. 언어마다 지명 표기가 달라 사전에 둡니다.
+     * 실제로 가는 곳만 적습니다. 넓게 적어 둔다고 검색에 유리하지 않고,
+     * 사실과 다른 정보를 구조화 데이터에 넣는 일이 됩니다.
+     */
+    areaServed: { city: "부산광역시", district: "해운대구" },
     pickupLabel: "Pickup",
     pickupBody: "부산 전 지역 무료 픽업 · 예약 시 출발 위치를 알려주세요.",
     pickupNote: "기사님이 직접 모시러 가므로 길을 찾으실 필요가 없습니다.",

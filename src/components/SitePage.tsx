@@ -20,9 +20,25 @@ import { site } from "@/lib/site";
  * WebSite 를 함께 넣는 이유: 구글이 결과 상단에 표시하는 "사이트 이름"을
  * 도메인 대신 상호로 잡아주기 위함입니다. 넣지 않으면 주소가 그대로 노출됩니다.
  */
+/** 연중무휴 — 영업시간과 응대 시간 두 곳이 같은 값을 보게 합니다. */
+const DAYS = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+] as const;
+
+/** 국가번호를 붙인 표기. 010-9360-9911 → +82-10-9360-9911 */
+const intlPhone = `+82-${site.phone.replace(/^0/, "")}`;
+
 function buildJsonLd(d: Dictionary) {
   const url = localeUrl(d.locale as Locale);
-  const business = {"@type": "BarOrPub","@id": `${site.url}#business`,
+  const business = {
+    "@type": "BarOrPub",
+    "@id": `${site.url}#business`,
     name: d.brand.seoName,
     /**
      * 별칭 — 띄어쓰기를 뗀 표기와 "룸살롱" 같은 다른 적기를 담습니다.
@@ -33,7 +49,9 @@ function buildJsonLd(d: Dictionary) {
     description: d.meta.description,
     url,
     inLanguage: d.htmlLang,
-    telephone: site.phone,
+    // 구조화 데이터에는 국가번호를 붙인 표기를 넣습니다. 화면에 보이는
+    // 번호는 그대로 010-… 입니다.
+    telephone: intlPhone,
     image: `${site.url}/opengraph-image.jpg`,
     priceRange: "₩₩₩",
     currenciesAccepted: "KRW",
@@ -42,35 +60,60 @@ function buildJsonLd(d: Dictionary) {
      * 좌표 — OpenStreetMap 지오코딩으로 확인한 건물 위치입니다.
      * 지역 검색과 지도 결과에서 업체를 정확히 묶어줍니다.
      */
-    geo: {"@type": "GeoCoordinates",
+    geo: {
+      "@type": "GeoCoordinates",
       latitude: 35.1565834,
       longitude: 129.1469425,
     },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`,
     sameAs: [site.kakaoUrl],
-    address: {"@type": "PostalAddress",
+    address: {
+      "@type": "PostalAddress",
       streetAddress: "마린시티3로 23, 벽산e오렌지프라자 B1",
       addressLocality: "해운대구",
       addressRegion: "부산광역시",
       addressCountry: "KR",
     },
+    /**
+     * 픽업이 닿는 범위. 일본어·중국어 페이지에서도 한국어 지명이
+     * 나가고 있어 사전의 표기를 쓰도록 바꿨습니다.
+     */
     areaServed: [
-      { "@type": "City", name: "부산광역시" },
-      { "@type": "AdministrativeArea", name: "해운대구" },
+      { "@type": "City", name: d.location.areaServed.city },
+      { "@type": "AdministrativeArea", name: d.location.areaServed.district },
     ],
-    openingHoursSpecification: {"@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday",
-      ],
+    /**
+     * 연락 수단. 전화 한 통이 예약 경로의 전부라 그 사실을 그대로
+     * 적습니다. 응대 시간은 영업시간과 같습니다.
+     */
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "reservations",
+      telephone: intlPhone,
+      availableLanguage: ["ko", "ja", "zh"],
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: DAYS,
+        opens: "18:00",
+        closes: "05:00",
+      },
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: DAYS,
       opens: "18:00",
       closes: "05:00",
     },
-    potentialAction: {"@type": "ReserveAction",
+    potentialAction: {
+      "@type": "ReserveAction",
       target: site.phoneHref,
       name: d.hero.ctaCall,
     },
   };
 
-  const website = {"@type": "WebSite","@id": `${site.url}#website`,
+  const website = {
+    "@type": "WebSite",
+    "@id": `${site.url}#website`,
     name: d.brand.seoName,
     alternateName: d.brand.name,
     url,

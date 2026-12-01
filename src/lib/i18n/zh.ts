@@ -249,6 +249,7 @@ export const zh: Dictionary = {
     areaLabel: "Address",
     area: "釜山广域市 海云台区 Marine City",
     areaNote: "碧山 e 橙子广场 地下一层。",
+    areaServed: { city: "釜山广域市", district: "海云台区" },
     pickupLabel: "Pickup",
     pickupBody: "釜山全域免费接送 · 预订时请告知出发地点。",
     pickupNote: "司机会直接前往迎接，您无需自行找路。",
