@@ -72,11 +72,9 @@ export default function Footer({ d }: { d: Dictionary }) {
           </nav>
         </div>
 
-        <ul className="mt-12 flex flex-wrap gap-x-3 gap-y-2 border-t border-line pt-8 text-[11px] text-muted/70">
-          {t.footerKeywords.map((keyword) => (
-            <li key={keyword}>{keyword}</li>
-          ))}
-        </ul>
+        <p className="mt-12 max-w-3xl border-t border-line pt-8 text-xs leading-6 text-muted">
+          {t.summary}
+        </p>
 
         <div className="mt-8 flex flex-col gap-2 text-[11px] text-muted/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
