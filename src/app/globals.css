@@ -50,12 +50,12 @@
 
   /* 투명도는 앞쪽에서 거의 다 올라오고, 이동은 끝까지 천천히 이어집니다. */
   /* --- 이벤트 모달 --- */
-  --animate-backdrop-in: backdrop-in 0.42s ease-out both;
+  --animate-backdrop-in: backdrop-in 0.3s ease-out both;
   --animate-backdrop-out: backdrop-out 0.26s ease-in both;
   /* 들어올 때는 길고 부드럽게, 나갈 때는 짧게 — 사람이 기다린다고 느끼지 않도록 */
-  --animate-dialog-in: dialog-in 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-dialog-in: dialog-in 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-dialog-out: dialog-out 0.24s cubic-bezier(0.4, 0, 1, 1) both;
-  --animate-dialog-part: dialog-part 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-dialog-part: dialog-part 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes backdrop-in {
     from {

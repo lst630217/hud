@@ -6,8 +6,16 @@ import { site } from "@/lib/site";
 
 /** "오늘 하루 안보기" 를 누른 시각을 저장하는 키 */
 const STORAGE_KEY = "hud:promo-hidden-until";
-/** 첫 화면이 자리를 잡은 뒤 띄웁니다. */
-const OPEN_DELAY = 1100;
+/**
+ * 첫 화면이 자리를 잡은 뒤 띄웁니다. **페이지를 연 시점** 기준입니다.
+ *
+ * 이전에는 이 값을 하이드레이션이 끝난 뒤부터 셌습니다. 보급형 단말에서
+ * 하이드레이션에만 1.5~2초가 걸리니 팝업은 3초가 넘어서야 떴습니다.
+ * 이미 흘러간 시간을 빼고 기다립니다.
+ */
+const OPEN_DELAY = 1200;
+/** 다만 하이드레이션 직후 "툭" 튀어나오지 않도록 최소한은 띄웁니다. */
+const MIN_WAIT = 260;
 /** 퇴장 애니메이션 길이 — globals.css 의 dialog-out 과 맞춰야 합니다. */
 const EXIT_MS = 240;
 
@@ -39,10 +47,13 @@ export default function EventPopup({ d }: { d: Dictionary }) {
   useEffect(() => {
     if (hiddenForToday()) return;
 
+    const elapsed = performance.now();
+    const wait = Math.max(MIN_WAIT, OPEN_DELAY - elapsed);
+
     const timer = window.setTimeout(() => {
       openerFocus.current = document.activeElement;
       setOpen(true);
-    }, OPEN_DELAY);
+    }, wait);
 
     return () => window.clearTimeout(timer);
   }, []);
@@ -80,7 +91,14 @@ export default function EventPopup({ d }: { d: Dictionary }) {
     if (!open) return;
 
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    /**
+     * 스크롤 잠금은 한 프레임 미룹니다. body 의 overflow 를 바꾸면 레이아웃을
+     * 다시 계산하는데, 그게 등장 애니메이션 첫 프레임과 겹치면 그 프레임만
+     * 통째로 밀려 "턱" 걸린 것처럼 보입니다.
+     */
+    const lock = requestAnimationFrame(() => {
+      document.body.style.overflow = "hidden";
+    });
     dialogRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -108,6 +126,7 @@ export default function EventPopup({ d }: { d: Dictionary }) {
 
     document.addEventListener("keydown", onKeyDown);
     return () => {
+      cancelAnimationFrame(lock);
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
       if (openerFocus.current instanceof HTMLElement) {
@@ -120,7 +139,13 @@ export default function EventPopup({ d }: { d: Dictionary }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto overscroll-contain bg-ink/85 p-5 backdrop-blur-sm ${
+      /**
+       * backdrop-blur 를 쓰지 않습니다. 화면 전체를 덮는 레이어의 투명도를
+       * 움직이면서 블러까지 걸면 매 프레임 전체를 다시 흐리게 그려야 해서,
+       * 등장 구간 프레임이 절반 아래로 떨어집니다. 어둡기를 조금 올려
+       * 가리는 효과만 대신합니다.
+       */
+      className={`fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto overscroll-contain bg-ink/92 p-5 ${
         closing ? "animate-backdrop-out" : "animate-backdrop-in"
       }`}
       onClick={(event) => {
@@ -142,8 +167,14 @@ export default function EventPopup({ d }: { d: Dictionary }) {
           className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent"
           aria-hidden
         />
+        {/**
+         * 광원을 blur 가 아니라 그라디언트로 그립니다. blur 는 그 부분만
+         * 따로 떼어 흐리게 만든 뒤 합치는 작업이라 별도 레이어가 생기는데,
+         * 모달이 열리는 순간 다른 레이어들과 한꺼번에 만들어지면서
+         * GPU 메모리를 몰아서 잡아먹습니다. 보이는 결과는 거의 같습니다.
+         */}
         <div
-          className="pointer-events-none absolute -top-24 left-1/2 size-56 -translate-x-1/2 rounded-full bg-gold/15 blur-3xl"
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(201,162,92,0.16),transparent_70%)]"
           aria-hidden
         />
 
@@ -173,7 +204,7 @@ export default function EventPopup({ d }: { d: Dictionary }) {
 
         <div
           className="animate-dialog-part relative px-7 pt-11 pb-7 text-center sm:px-9 sm:pt-12"
-          style={{ animationDelay: closing ? "0ms" : "140ms" }}
+          style={{ animationDelay: closing ? "0ms" : "90ms" }}
         >
           {/* 파비콘과 같은 마름모 엠블럼 — 브랜드 일관성 */}
           <svg
@@ -252,7 +283,7 @@ export default function EventPopup({ d }: { d: Dictionary }) {
 
         <div
           className="animate-dialog-part relative flex border-t border-line/70 text-xs"
-          style={{ animationDelay: closing ? "0ms" : "240ms" }}
+          style={{ animationDelay: closing ? "0ms" : "170ms" }}
         >
           <button
             type="button"
