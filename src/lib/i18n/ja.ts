@@ -14,10 +14,10 @@ export const ja: Dictionary = {
   },
 
   meta: {
-    title: "海雲台 高句麗 | 海雲台 ルームサロン | 釜山 ルームサロン",
+    title: "海雲台 高句麗 ルームサロン | 海雲台・釜山 ルームサロン",
     titleSuffix: "海雲台マリンシティのプライベートルーム",
     description:
-      "海雲台マリンシティのプライベートルーム。釜山全域の無料送迎、ご来店前の料金案内、完全個室。PM 18:00~AM 05:00 年中無休。ご予約 {phone}",
+      "海雲台 高句麗 ルームサロン — マリンシティのプライベートルーム。釜山全域の無料送迎、ご来店前の料金案内、完全個室。PM 18:00~AM 05:00 年中無休。ご予約 {phone}",
     keywords: [
       "海雲台 ルームサロン",
       "釜山 ルームサロン",
@@ -75,7 +75,7 @@ export const ja: Dictionary = {
 
   about: {
     eyebrow: "About us",
-    title: "店舗紹介",
+    title: "海雲台 高句麗 ルームサロン 店舗紹介",
     description:
       "静かに過ごしていただける席をご用意しました。雰囲気と接客、そしてお席の性格まで合わせて整えます。",
     caption: "海雲台の夜、一階下の静けさ",
@@ -105,7 +105,7 @@ export const ja: Dictionary = {
 
   concept: {
     eyebrow: "Room concept",
-    title: "お席に合わせたセッティング",
+    title: "海雲台 ルームサロン、お席に合わせたセッティング",
     description:
       "ご予約の際にお集まりの性格をお知らせいただければ、ルーム・照明・音量・接客の仕方まで合わせてご用意します。",
     items: [
@@ -156,9 +156,9 @@ export const ja: Dictionary = {
 
   services: {
     eyebrow: "Service",
-    title: "サービス",
+    title: "釜山全域の送迎とご利用案内",
     description:
-      "ご来店からお見送りまで、不便のないよう整えているものです。",
+      "釜山 ルームサロンをお探しで遠方からお越しになる方も多く、ご来店からお見送りまで、不便のないよう整えています。",
     banner: {
       eyebrow: "Free pickup",
       title: "釜山全域 無料送迎",
@@ -210,7 +210,7 @@ export const ja: Dictionary = {
 
   contact: {
     eyebrow: "Contact",
-    title: "お問い合わせ · ご予約",
+    title: "海雲台 高句麗 ご予約・お問い合わせ",
     description:
       "お電話が最も早くご案内できます。お電話が難しいお時間は、下のフォームかカカオトークへお寄せください。",
     callNote: "営業時間内は24時間ご相談いただけます",
@@ -240,7 +240,7 @@ export const ja: Dictionary = {
 
   location: {
     eyebrow: "Location",
-    title: "アクセス",
+    title: "アクセス · 海雲台 マリンシティ",
     description:
       "海雲台マリンシティにございます。釜山全域の無料送迎も可能ですので、出発地をお知らせください。",
     areaLabel: "Address",

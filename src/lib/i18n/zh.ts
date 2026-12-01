@@ -14,10 +14,10 @@ export const zh: Dictionary = {
   },
 
   meta: {
-    title: "海云台 高句丽 | 海云台 夜店 | 釜山 夜店",
+    title: "海云台 高句丽 夜店 | 海云台·釜山 夜店",
     titleSuffix: "海云台 Marine City 包厢",
     description:
-      "海云台 Marine City 私密包厢。釜山全域免费接送，到店前明确报价，每间包厢完全独立。PM 18:00~AM 05:00 全年无休。预订 {phone}",
+      "海云台 高句丽 夜店 — Marine City 私密包厢。釜山全域免费接送，到店前明确报价，每间包厢完全独立。PM 18:00~AM 05:00 全年无休。预订 {phone}",
     keywords: [
       "海云台 夜店",
       "釜山 夜店",
@@ -73,7 +73,7 @@ export const zh: Dictionary = {
 
   about: {
     eyebrow: "About us",
-    title: "场所介绍",
+    title: "海云台 高句丽 夜店 场所介绍",
     description:
       "我们准备了可以安静停留的位置。从氛围、接待到聚会的性质，都为您一并安排。",
     caption: "海云台的夜，楼下一层的安静",
@@ -98,7 +98,7 @@ export const zh: Dictionary = {
 
   concept: {
     eyebrow: "Room concept",
-    title: "按场合定制的摆台",
+    title: "海云台 夜店，按场合定制的摆台",
     description:
       "预订时只需告知聚会性质，我们会提前调整好包厢、灯光、音量与接待方式。",
     items: [
@@ -148,8 +148,9 @@ export const zh: Dictionary = {
 
   services: {
     eyebrow: "Service",
-    title: "服务",
-    description: "从进门到离开，我们都已提前安排妥当。",
+    title: "釜山全域接送与使用说明",
+    description:
+      "不少客人是从釜山各处特地赶来的夜店常客，从进门到离开，我们都已提前安排妥当。",
     banner: {
       eyebrow: "Free pickup",
       title: "釜山全域免费接送",
@@ -201,7 +202,7 @@ export const zh: Dictionary = {
 
   contact: {
     eyebrow: "Contact",
-    title: "咨询 · 预订",
+    title: "海云台 高句丽 预订咨询",
     description:
       "一通电话最快。若不方便通话，请通过下方表单或 KakaoTalk 留言。",
     callNote: "营业时间内 24 小时可咨询",
@@ -230,7 +231,7 @@ export const zh: Dictionary = {
 
   location: {
     eyebrow: "Location",
-    title: "位置",
+    title: "位置 · 海云台 Marine City",
     description:
       "位于海云台 Marine City。釜山全域均可免费接送，只需告知出发地即可。",
     areaLabel: "Address",
