@@ -1,0 +1,29 @@
+/**
+ * 자동 생성 파일 — 직접 고치지 마세요.
+ * `node scripts/build-fonts.mjs` 가 public/fonts 의 서브셋을 보고 만듭니다.
+ *
+ * next/font 대신 이 방식을 쓰는 이유는 scripts/build-fonts.mjs 주석 참고.
+ */
+@font-face {
+  font-family: "Noto Sans KR Subset";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-sans-kr-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans KR Subset";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/noto-sans-kr-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Serif KR Subset";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/noto-serif-kr-700.woff2") format("woff2");
+}

@@ -1,7 +1,7 @@
 import type { Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../../globals.css";
-import { fontClass } from "@/lib/fonts";
+import { PRELOAD_FONTS } from "@/lib/fonts";
 import { getDictionary, isLocale, SUB_LOCALES } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/i18n/metadata";
 
@@ -33,7 +33,20 @@ export default async function IntlLayout({
   if (!isLocale(locale)) notFound();
 
   return (
-    <html lang={getDictionary(locale).htmlLang} className={fontClass}>
+    <html lang={getDictionary(locale).htmlLang}>
+      <head>
+        {/* 첫 화면 글자에 바로 필요한 두 개만 미리 받습니다. */}
+        {PRELOAD_FONTS.map((href) => (
+          <link
+            key={href}
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href={href}
+            crossOrigin="anonymous"
+          />
+        ))}
+      </head>
       <body className="min-h-dvh">{children}</body>
     </html>
   );
