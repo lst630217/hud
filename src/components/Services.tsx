@@ -11,7 +11,11 @@ export default function Services({ d }: { d: Dictionary }) {
 
   return (
     <Section id="service" tone="soft">
-      <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.description} />
+      <SectionHeading
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
+      />
 
       <Reveal>
         {/* 모바일에서는 이미지 위에 글자를 얹지 않고 세로로 쌓습니다. */}
@@ -20,22 +24,27 @@ export default function Services({ d }: { d: Dictionary }) {
             <Image
               src={images.pickup.src}
               alt={`${d.brand.seoName} — ${t.banner.title}`}
-              fill
+              width={images.pickup.width}
+              height={images.pickup.height}
               sizes="(min-width: 1024px) 70vw, 100vw"
-              className="object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.95),rgba(7,7,10,0.2))] sm:bg-[linear-gradient(to_right,rgba(7,7,10,0.92),rgba(7,7,10,0.45))]" />
           </div>
 
           <div className="flex flex-col gap-3 bg-ink-card p-6 sm:absolute sm:inset-0 sm:justify-center sm:bg-transparent sm:p-10">
-            <p className="text-xs tracking-[0.3em] text-gold uppercase">{t.banner.eyebrow}</p>
+            <p className="text-xs tracking-[0.3em] text-gold uppercase">
+              {t.banner.eyebrow}
+            </p>
             <p className="max-w-md font-serif text-xl leading-snug font-semibold text-cream sm:text-2xl">
               {t.banner.title}
             </p>
-            <p className="max-w-md text-sm leading-7 text-cream/75">{t.banner.body}</p>
+            <p className="max-w-md text-sm leading-7 text-cream/75">
+              {t.banner.body}
+            </p>
             <a
               href={site.phoneHref}
-              className="mt-2 w-full rounded-full border border-gold px-5 py-3 text-center text-xs font-semibold text-gold transition-colors hover:bg-gold hover:text-ink sm:w-fit sm:py-2.5"
+              className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-gold px-5 text-xs font-semibold text-gold transition-colors hover:bg-gold hover:text-ink sm:w-fit"
             >
               {t.banner.cta}
             </a>
@@ -50,8 +59,12 @@ export default function Services({ d }: { d: Dictionary }) {
               <span className="font-serif text-2xl text-gold/60">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 font-serif text-lg font-semibold text-cream">{service.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-muted">{service.body}</p>
+              <h3 className="mt-4 font-serif text-lg font-semibold text-cream">
+                {service.title}
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-muted">
+                {service.body}
+              </p>
             </article>
           </Reveal>
         ))}
