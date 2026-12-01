@@ -24,7 +24,7 @@ export default function Notice({ d }: { d: Dictionary }) {
               </span>
               <div className="flex-1">
                 <h3 className="font-serif text-lg font-semibold text-cream">{notice.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-muted">{notice.body}</p>
+                <p className="mt-2 text-sm leading-8 text-muted">{notice.body}</p>
               </div>
             </article>
           </Reveal>

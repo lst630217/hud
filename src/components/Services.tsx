@@ -40,7 +40,7 @@ export default function Services({ d }: { d: Dictionary }) {
             <p className="max-w-md font-serif text-xl leading-snug font-semibold text-cream sm:text-2xl">
               {t.banner.title}
             </p>
-            <p className="max-w-md text-sm leading-7 text-cream/75">
+            <p className="max-w-md text-sm leading-8 text-cream/75">
               {t.banner.body}
             </p>
             <a
@@ -63,7 +63,7 @@ export default function Services({ d }: { d: Dictionary }) {
               <h3 className="mt-4 font-serif text-lg font-semibold text-cream">
                 {service.title}
               </h3>
-              <p className="mt-3 text-sm leading-7 text-muted">
+              <p className="mt-3 text-sm leading-8 text-muted">
                 {service.body}
               </p>
             </article>

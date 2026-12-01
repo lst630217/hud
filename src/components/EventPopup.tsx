@@ -230,7 +230,7 @@ export default function EventPopup({ d }: { d: Dictionary }) {
           >
             {promo.title}
           </h2>
-          <p className="mt-3 text-sm leading-7 text-muted">{promo.lead}</p>
+          <p className="mt-3 text-sm leading-8 text-muted">{promo.lead}</p>
 
           <div className="mt-7 rounded-2xl border border-gold/30 bg-gold/[0.07] px-5 py-5">
             <p className="font-serif text-base font-semibold text-gold-soft sm:text-lg">
@@ -241,7 +241,7 @@ export default function EventPopup({ d }: { d: Dictionary }) {
             </p>
           </div>
 
-          <p className="mt-5 text-[11px] leading-5 text-muted">
+          <p className="mt-5 text-xs leading-6 text-muted">
             {promo.footnote}
           </p>
 

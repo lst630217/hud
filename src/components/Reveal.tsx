@@ -26,8 +26,7 @@ const FAILSAFE_MS = 1200;
  */
 export default function Reveal({ children, delay = 0, className }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<"hidden" | "animate" | "instant">(
-    "hidden",
+  const [state, setState] = useState<"hidden" | "animate" | "instant">("hidden",
   );
 
   useEffect(() => {
@@ -42,8 +41,7 @@ export default function Reveal({ children, delay = 0, className }: RevealProps) 
      * 효과 본문에서 곧바로 setState 하면 렌더가 연쇄로 일어납니다.
      */
     const raf = requestAnimationFrame(() => {
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)",
       ).matches;
 
       if (reduceMotion || typeof IntersectionObserver === "undefined") {

@@ -38,7 +38,7 @@ export default function Reasons({ d }: { d: Dictionary }) {
             <p className="font-serif text-xl leading-snug font-semibold text-cream sm:text-2xl">
               {t.banner.title}
             </p>
-            <p className="text-sm leading-7 text-cream/75">{t.banner.body}</p>
+            <p className="text-sm leading-8 text-cream/75">{t.banner.body}</p>
           </div>
         </div>
       </Reveal>
@@ -56,7 +56,7 @@ export default function Reasons({ d }: { d: Dictionary }) {
                   <h3 className="font-serif text-lg font-semibold text-cream sm:text-xl">
                     {reason.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-7 text-muted">
+                  <p className="mt-3 text-sm leading-8 text-muted">
                     {reason.body}
                   </p>
                 </div>

@@ -13,12 +13,12 @@ export default function Footer({ d }: { d: Dictionary }) {
             <p className="font-serif text-2xl font-bold text-cream">
               {d.brand.seoName}
             </p>
-            <p className="mt-3 text-sm leading-7 whitespace-pre-line text-muted">
+            <p className="mt-3 text-sm leading-8 whitespace-pre-line text-muted">
               {t.tagline}
             </p>
-            <p className="mt-2 text-sm leading-7 text-muted">{t.keywordLine}</p>
+            <p className="mt-2 text-sm leading-8 text-muted">{t.keywordLine}</p>
 
-            <dl className="mt-6 space-y-1.5 text-xs leading-6 text-muted">
+            <dl className="mt-6 space-y-1.5 text-xs leading-7 text-muted">
               <div className="flex gap-2">
                 <dt className="shrink-0 text-cream/60">{t.areaLabel}</dt>
                 <dd>{site.address}</dd>
@@ -72,11 +72,11 @@ export default function Footer({ d }: { d: Dictionary }) {
           </nav>
         </div>
 
-        <p className="mt-12 max-w-3xl border-t border-line pt-8 text-xs leading-6 text-muted">
+        <p className="mt-12 max-w-3xl border-t border-line pt-8 text-xs leading-7 text-muted">
           {t.summary}
         </p>
 
-        <div className="mt-8 flex flex-col gap-2 text-[11px] text-muted/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2 text-xs text-muted/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {d.brand.seoName}. {t.rights}
           </p>

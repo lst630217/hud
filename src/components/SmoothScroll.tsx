@@ -24,8 +24,7 @@ function headerOffset() {
  */
 export default function SmoothScroll() {
   useEffect(() => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)",
     ).matches;
 
     let frame = 0;

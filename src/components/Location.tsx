@@ -57,7 +57,7 @@ export default function Location({ d }: { d: Dictionary }) {
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.9),rgba(7,7,10,0.25))]" />
             <div className="absolute inset-x-0 bottom-0 p-7">
               <p className="font-serif text-lg text-cream">{d.brand.seoName}</p>
-              <p className="mt-2 text-xs leading-6 text-cream/70">
+              <p className="mt-2 text-xs leading-7 text-cream/70">
                 {site.address}
               </p>
             </div>
@@ -71,7 +71,7 @@ export default function Location({ d }: { d: Dictionary }) {
                 <dt className="text-xs tracking-[0.3em] text-gold uppercase">
                   {t.areaLabel}
                 </dt>
-                <dd className="mt-2 text-sm leading-7 text-cream">
+                <dd className="mt-2 text-sm leading-8 text-cream">
                   {site.address}
                   <span className="mt-1 block text-muted">{t.areaNote}</span>
                 </dd>
@@ -95,7 +95,7 @@ export default function Location({ d }: { d: Dictionary }) {
                 <dt className="text-xs tracking-[0.3em] text-gold uppercase">
                   {t.pickupLabel}
                 </dt>
-                <dd className="mt-2 text-sm leading-7 text-cream">
+                <dd className="mt-2 text-sm leading-8 text-cream">
                   {t.pickupBody}
                   <span className="mt-1 block text-muted">{t.pickupNote}</span>
                 </dd>
@@ -104,7 +104,7 @@ export default function Location({ d }: { d: Dictionary }) {
                 <dt className="text-xs tracking-[0.3em] text-gold uppercase">
                   {t.hoursLabel}
                 </dt>
-                <dd className="mt-2 text-sm leading-7 text-cream">
+                <dd className="mt-2 text-sm leading-8 text-cream">
                   {site.hours} · {t.hoursNote}
                 </dd>
               </div>

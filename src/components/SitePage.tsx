@@ -22,9 +22,7 @@ import { site } from "@/lib/site";
  */
 function buildJsonLd(d: Dictionary) {
   const url = localeUrl(d.locale as Locale);
-  const business = {
-    "@type": "BarOrPub",
-    "@id": `${site.url}#business`,
+  const business = {"@type": "BarOrPub","@id": `${site.url}#business`,
     name: d.brand.seoName,
     alternateName: [d.brand.name, ...d.meta.keywords.slice(0, 3)],
     description: d.meta.description,
@@ -39,15 +37,13 @@ function buildJsonLd(d: Dictionary) {
      * 좌표 — OpenStreetMap 지오코딩으로 확인한 건물 위치입니다.
      * 지역 검색과 지도 결과에서 업체를 정확히 묶어줍니다.
      */
-    geo: {
-      "@type": "GeoCoordinates",
+    geo: {"@type": "GeoCoordinates",
       latitude: 35.1565834,
       longitude: 129.1469425,
     },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`,
     sameAs: [site.kakaoUrl],
-    address: {
-      "@type": "PostalAddress",
+    address: {"@type": "PostalAddress",
       streetAddress: "마린시티3로 23, 벽산e오렌지프라자 B1",
       addressLocality: "해운대구",
       addressRegion: "부산광역시",
@@ -57,30 +53,19 @@ function buildJsonLd(d: Dictionary) {
       { "@type": "City", name: "부산광역시" },
       { "@type": "AdministrativeArea", name: "해운대구" },
     ],
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
+    openingHoursSpecification: {"@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday",
       ],
       opens: "18:00",
       closes: "05:00",
     },
-    potentialAction: {
-      "@type": "ReserveAction",
+    potentialAction: {"@type": "ReserveAction",
       target: site.phoneHref,
       name: d.hero.ctaCall,
     },
   };
 
-  const website = {
-    "@type": "WebSite",
-    "@id": `${site.url}#website`,
+  const website = {"@type": "WebSite","@id": `${site.url}#website`,
     name: d.brand.seoName,
     alternateName: d.brand.name,
     url,

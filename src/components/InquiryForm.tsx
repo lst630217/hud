@@ -40,8 +40,7 @@ export default function InquiryForm({ d }: { d: Dictionary }) {
     }
   }
 
-  const inputClass =
-    "w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none";
+  const inputClass ="w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none";
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
@@ -112,13 +111,13 @@ export default function InquiryForm({ d }: { d: Dictionary }) {
       {message ? (
         <p
           role="status"
-          className={`text-xs leading-6 ${status === "error" ? "text-red-400" : "text-gold"}`}
+          className={`text-xs leading-7 ${status === "error" ? "text-red-400" : "text-gold"}`}
         >
           {message}
         </p>
       ) : null}
 
-      <p className="text-[11px] leading-5 text-muted">{t.privacy}</p>
+      <p className="text-xs leading-6 text-muted">{t.privacy}</p>
     </form>
   );
 }

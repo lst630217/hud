@@ -32,7 +32,7 @@ export default function SectionHeading({
       />
       {description ? (
         <p
-          className={`mt-6 text-sm leading-7 text-muted sm:text-base ${
+          className={`mt-6 text-sm leading-8 text-muted sm:text-base ${
             centered ? "mx-auto max-w-2xl" : "max-w-2xl"
           }`}
         >

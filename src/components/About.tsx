@@ -81,7 +81,7 @@ export default function About({ d }: { d: Dictionary }) {
                       <h3 className="font-serif text-xl font-semibold text-cream sm:text-2xl">
                         {item.title}
                       </h3>
-                      <p className="mt-3 text-sm leading-7 text-muted sm:text-base sm:leading-8">
+                      <p className="mt-3 text-sm leading-8 text-muted sm:text-base ">
                         {item.body}
                       </p>
                     </div>
@@ -97,7 +97,7 @@ export default function About({ d }: { d: Dictionary }) {
             <p className="text-xs tracking-[0.3em] text-gold uppercase">
               {t.occasionsLabel}
             </p>
-            <p className="mt-4 text-sm leading-7 text-cream/80">
+            <p className="mt-4 text-sm leading-8 text-cream/80">
               {t.occasionsLead}
             </p>
             <ul className="mt-6 flex flex-wrap gap-2.5">

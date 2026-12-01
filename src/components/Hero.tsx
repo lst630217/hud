@@ -97,7 +97,7 @@ export default function Hero({ d }: { d: Dictionary }) {
           style={{ animationDelay: "480ms" }}
         >
           <div>
-            <dt className="text-[11px] tracking-[0.2em] text-gold/80 uppercase">
+            <dt className="text-xs tracking-[0.2em] text-gold/80 uppercase">
               {t.stats.hours}
             </dt>
             <dd className="mt-2 text-sm text-cream sm:text-base">
@@ -105,7 +105,7 @@ export default function Hero({ d }: { d: Dictionary }) {
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] tracking-[0.2em] text-gold/80 uppercase">
+            <dt className="text-xs tracking-[0.2em] text-gold/80 uppercase">
               {t.stats.pickup}
             </dt>
             <dd className="mt-2 text-sm text-cream sm:text-base">
@@ -113,7 +113,7 @@ export default function Hero({ d }: { d: Dictionary }) {
             </dd>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <dt className="text-[11px] tracking-[0.2em] text-gold/80 uppercase">
+            <dt className="text-xs tracking-[0.2em] text-gold/80 uppercase">
               {t.stats.reserve}
             </dt>
             <dd className="mt-2 text-sm text-cream sm:text-base">

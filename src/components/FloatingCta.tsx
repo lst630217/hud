@@ -9,10 +9,8 @@ import { site } from "@/lib/site";
  * 유지되어 화면을 가리지 않습니다.
  */
 export default function FloatingCta({ d }: { d: Dictionary }) {
-  const base =
-    "group pointer-events-auto flex items-center rounded-full p-4 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.85)] transition-all duration-300 sm:p-5 lg:hover:gap-3 lg:hover:pr-7";
-  const labelClass =
-    "max-w-0 overflow-hidden text-base font-bold whitespace-nowrap opacity-0 transition-all duration-300 lg:group-hover:max-w-[10rem] lg:group-hover:opacity-100";
+  const base ="group pointer-events-auto flex items-center rounded-full p-4 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.85)] transition-all duration-300 sm:p-5 lg:hover:gap-3 lg:hover:pr-7";
+  const labelClass ="max-w-0 overflow-hidden text-base font-bold whitespace-nowrap opacity-0 transition-all duration-300 lg:group-hover:max-w-[10rem] lg:group-hover:opacity-100";
 
   return (
     <div className="pb-safe pointer-events-none fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3.5 sm:right-6 sm:bottom-6">

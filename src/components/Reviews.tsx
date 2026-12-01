@@ -36,7 +36,7 @@ export default function Reviews() {
           <Reveal key={review.author} delay={i * 80}>
             <figure className="flex h-full flex-col rounded-2xl border border-line bg-ink-card p-7">
               <Stars />
-              <blockquote className="mt-4 flex-1 text-sm leading-7 text-cream/85">
+              <blockquote className="mt-4 flex-1 text-sm leading-8 text-cream/85">
                 {review.body}
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3 border-t border-line/70 pt-4">

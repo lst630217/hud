@@ -22,10 +22,8 @@ const SRC = {
 
 /** 발밑을 배경에 자연스럽게 묻히게 합니다. */
 const fadeBottom = {
-  maskImage:
-    "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.6) 10%, #000 30%)",
-  WebkitMaskImage:
-    "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.6) 10%, #000 30%)",
+  maskImage:"linear-gradient(to top, transparent 0%, rgba(0,0,0,0.6) 10%, #000 30%)",
+  WebkitMaskImage:"linear-gradient(to top, transparent 0%, rgba(0,0,0,0.6) 10%, #000 30%)",
 } as const;
 
 export default function SideFigures({
@@ -68,8 +66,7 @@ export default function SideFigures({
 
   if (!hasLeft && !hasRight) return null;
 
-  const common =
-    "absolute bottom-0 hidden h-auto brightness-[0.78] saturate-[0.9] xl:block";
+  const common ="absolute bottom-0 hidden h-auto brightness-[0.78] saturate-[0.9] xl:block";
 
   return (
     <div
