@@ -63,12 +63,42 @@ async function collectFromSite() {
   const browser = await chromium.launch({ executablePath: CHROME });
   const text = [];
 
-  for (const path of ["/", "/ja", "/zh"]) {
+  /**
+   * 홈 세 언어 + 문의 게시판.
+   *
+   * 게시판 글은 손님이 쓴 것이라 미리 알 수 없습니다. 목록에서 글
+   * 주소를 긁어 본문까지 훑습니다. **글을 올린 뒤 이 스크립트를 다시
+   * 돌려야** 그 글자가 서브셋에 들어갑니다. 빠진 글자는 시스템 폰트로
+   * 떨어지며 깨지지는 않습니다.
+   */
+  const paths = ["/", "/ja", "/zh", "/qna"];
+
+  {
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    try {
+      await page.goto(BASE + "/qna", { waitUntil: "networkidle" });
+      const links = await page.evaluate(() =>
+        [...document.querySelectorAll('a[href^="/qna/"]')]
+          .map((a) => a.getAttribute("href"))
+          .filter((h) => /^\/qna\/\d+$/.test(h ?? "")),
+      );
+      // 너무 많으면 최근 40개만 — 긴 게시판에서 수집이 끝나지 않는 것을 막습니다.
+      for (const href of [...new Set(links)].slice(0, 40)) paths.push(href);
+      if (links.length > 40)
+        console.log(`  게시판 글 ${links.length}개 중 최근 40개만 수집합니다`);
+    } catch {
+      console.log("  게시판을 읽지 못했습니다 — 건너뜁니다");
+    }
+    await ctx.close();
+  }
+
+  for (const path of paths) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(BASE + path, { waitUntil: "networkidle" });
-    // 모달까지 떠 있는 상태로 수집합니다.
-    await page.waitForTimeout(2000);
+    // 홈에서만 모달이 뜹니다. 게시판 글마다 2초씩 기다릴 이유가 없습니다.
+    await page.waitForTimeout(path.startsWith("/qna/") ? 200 : 2000);
     text.push(
       await page.evaluate(() => {
         const out = [document.body.innerText, document.title];

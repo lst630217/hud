@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { LOCALES, languageAlternates, localeUrl } from "@/lib/i18n";
 import { images } from "@/lib/images";
+import { listQna } from "@/lib/qna";
 import { site } from "@/lib/site";
 
 /**
@@ -33,12 +34,12 @@ const PAGE_IMAGES = [
 
 const imageUrls = PAGE_IMAGES.map((slot) => `${site.url}${images[slot].src}`);
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const languages = languageAlternates();
   /** 빌드 시각 — 배포할 때마다 갱신되어 크롤러에 변경을 알립니다. */
   const lastModified = new Date();
 
-  return LOCALES.map((locale) => ({
+  const home = LOCALES.map((locale) => ({
     url: localeUrl(locale),
     lastModified,
     changeFrequency: "weekly" as const,
@@ -46,4 +47,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages },
     images: imageUrls,
   }));
+
+  /**
+   * 문의 게시판.
+   *
+   * 공개된 글만 담깁니다. Supabase 가 꺼져 있으면 빈 배열이 와서 홈
+   * 세 개만 남습니다 — 사이트맵이 깨지지 않습니다.
+   *
+   * 게시판은 한국어 전용이라 hreflang 대체 주소를 달지 않습니다.
+   * 번역본이 없는데 alternate 를 선언하면 거짓말이 됩니다.
+   */
+  const qna = await listQna(1000);
+  const board = qna.length
+    ? [
+        {
+          url: `${site.url}/qna`,
+          lastModified: new Date(qna[0].createdAt),
+          changeFrequency: "daily" as const,
+          priority: 0.7,
+        },
+        ...qna.map((item) => ({
+          url: `${site.url}/qna/${item.id}`,
+          lastModified: new Date(item.answeredAt ?? item.createdAt),
+          changeFrequency: "monthly" as const,
+          priority: 0.6,
+        })),
+      ]
+    : [];
+
+  return [...home, ...board];
 }

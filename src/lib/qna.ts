@@ -1,0 +1,105 @@
+import { getSupabase } from "@/lib/supabase";
+
+/**
+ * 공개 문의 게시판.
+ *
+ * 한국어 전용입니다. 손님이 한국어로 남긴 글과 그 답변이라 번역본을
+ * 따로 두는 것이 의미가 없고, 번역 페이지를 만들면 같은 내용이 세 벌로
+ * 늘어 중복 문서가 됩니다.
+ *
+ * Supabase 가 설정되지 않았거나 조회에 실패하면 빈 배열을 돌려줍니다.
+ * 게시판이 비어 보일 뿐 사이트는 그대로 동작합니다.
+ */
+export type QnaItem = {
+  id: number;
+  question: string;
+  answer: string | null;
+  createdAt: string;
+  answeredAt: string | null;
+  askedBy: string;
+};
+
+type Row = {
+  id: number;
+  question: string;
+  answer: string | null;
+  created_at: string;
+  answered_at: string | null;
+  asked_by: string | null;
+};
+
+const toItem = (r: Row): QnaItem => ({
+  id: r.id,
+  question: r.question,
+  answer: r.answer,
+  createdAt: r.created_at,
+  answeredAt: r.answered_at,
+  askedBy: r.asked_by || "익명",
+});
+
+const COLUMNS = "id, question, answer, created_at, answered_at, asked_by";
+
+/** 공개된 글 목록 — 최신순. */
+export async function listQna(limit = 100): Promise<QnaItem[]> {
+  const supabase = getSupabase();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase
+    .from("qna")
+    .select(COLUMNS)
+    .eq("published", true)
+    .order("created_at", { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    console.error("[qna] 목록 조회 실패", error);
+    return [];
+  }
+  return (data as Row[]).map(toItem);
+}
+
+/** 글 하나. 없거나 비공개면 null. */
+export async function getQna(id: number): Promise<QnaItem | null> {
+  const supabase = getSupabase();
+  if (!supabase || !Number.isSafeInteger(id)) return null;
+
+  const { data, error } = await supabase
+    .from("qna")
+    .select(COLUMNS)
+    .eq("published", true)
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("[qna] 조회 실패", error);
+    return null;
+  }
+  return data ? toItem(data as Row) : null;
+}
+
+/** 날짜를 2026-11-22 형태로. 스키마 데이터와 화면 표기를 같이 씁니다. */
+export function qnaDate(value: string | null) {
+  return value ? value.slice(0, 10) : "";
+}
+
+/**
+ * 목록·상세에서 쓰는 문구.
+ *
+ * 게시판이 한국어 전용이라 사전(Dictionary)에 넣지 않습니다. 사전에
+ * 넣으면 ja/zh 에도 같은 키를 만들어야 하는데, 쓰지도 않을 번역을
+ * 세 벌 두게 됩니다.
+ */
+export const QNA_COPY = {
+  eyebrow: "Q&A",
+  title: "문의 게시판",
+  description:
+    "손님들이 자주 물어보시는 내용과 답변입니다. 급하신 일은 전화나 카카오톡이 가장 빠릅니다.",
+  empty: "아직 공개된 문의가 없습니다. 전화나 카카오톡으로 편하게 문의해 주세요.",
+  back: "문의 목록으로 돌아가기",
+  waiting: "답변 준비 중입니다.",
+  answerLabel: "답변",
+  questionLabel: "문의 내용",
+  listCta: "문의 게시판 보기",
+  answered: "답변완료",
+  pending: "답변대기",
+} as const;

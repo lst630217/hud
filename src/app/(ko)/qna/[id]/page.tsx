@@ -1,0 +1,234 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import QnaShell from "@/components/QnaShell";
+import Section from "@/components/Section";
+import { getDictionary } from "@/lib/i18n";
+import { getQna, qnaDate, QNA_COPY as c, type QnaItem } from "@/lib/qna";
+import { site } from "@/lib/site";
+
+const d = getDictionary("ko");
+
+/** "/qna/12" 처럼 숫자만 받습니다. 그 외에는 404. */
+function parseId(raw: string) {
+  return /^\d+$/.test(raw) ? Number(raw) : NaN;
+}
+
+/** 설명문은 답변을 우선 쓰고, 아직 없으면 질문으로 채웁니다. */
+function snippet(item: QnaItem) {
+  const text = `${item.question} ${item.answer ?? ""}`
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length > 155 ? `${text.slice(0, 154)}…` : text;
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/qna/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const item = await getQna(parseId(id));
+
+  /**
+   * 없는 글은 색인하지 않습니다.
+   *
+   * cacheComponents 를 켜면 동적 경로가 바깥 틀을 먼저 내보내므로
+   * 응답 코드가 200 으로 확정됩니다. 즉 없는 주소에 진짜 404 를
+   * 돌려줄 수가 없습니다(dynamic·dynamicParams 설정도 이 옵션과
+   * 함께 쓸 수 없습니다). 대신 noindex 를 달아 검색엔진이 빈 페이지를
+   * 결과에 올리지 않게 합니다. 사람에게는 "없는 글" 화면이 보입니다.
+   */
+  if (!item) {
+    return {
+      title: c.title,
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const url = `${site.url}/qna/${item.id}`;
+  /** 상호는 레이아웃의 title.template 이 붙입니다. 여기서 넣으면 두 번 나옵니다. */
+  const title = `${item.question} - ${c.title}`;
+
+  return {
+    metadataBase: new URL(site.url),
+    title,
+    description: snippet(item),
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      siteName: d.brand.seoName,
+      locale: "ko_KR",
+      title: `${title} | ${d.brand.seoName}`,
+      description: snippet(item),
+    },
+    robots: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    },
+  };
+}
+
+/**
+ * 구조화 데이터.
+ *
+ * FAQPage 는 질문 하나와 그 답변을 그대로 옮긴 것입니다. 구글은 2023년
+ * 8월부터 FAQ 리치 결과를 정부·보건 기관 위주로만 노출하므로 별표 같은
+ * 표시를 기대할 자리는 아니고, 페이지가 무엇인지 정확히 알려 주는 용도로
+ * 둡니다. BreadcrumbList 는 검색 결과의 경로 표시에 실제로 쓰입니다.
+ */
+function jsonLd(item: QnaItem) {
+  const url = `${site.url}/qna/${item.id}`;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: d.brand.seoName,
+          item: site.url,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: c.title,
+          item: `${site.url}/qna`,
+        },
+        { "@type": "ListItem", position: 3, name: item.question, item: url },
+      ],
+    },
+  ];
+
+  if (item.answer) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: item.question,
+          text: item.question,
+          dateCreated: qnaDate(item.createdAt),
+          answerCount: 1,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+            url,
+            dateCreated: qnaDate(item.answeredAt ?? item.createdAt),
+            author: { "@type": "Organization", name: d.brand.seoName },
+          },
+        },
+      ],
+    });
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+/**
+ * 일부러 Suspense 로 감싸지 않습니다.
+ *
+ * 바깥 틀을 미리 내보내면 그 순간 응답 코드가 200 으로 확정됩니다.
+ * 그러면 없는 글 주소도 200 을 돌려주는 소프트 404 가 되고, 구글은
+ * 이것을 품질 문제로 봅니다. 여기서는 글을 먼저 찾고 없으면 notFound()
+ * 로 진짜 404 를 내보냅니다. 그 대가로 이 경로는 매 요청 렌더됩니다.
+ */
+async function QnaArticle({
+  params,
+}: {
+  params: PageProps<"/qna/[id]">["params"];
+}) {
+  const { id } = await params;
+  const item = await getQna(parseId(id));
+  if (!item) notFound();
+
+  return (
+    <Section id="qna-detail">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(item)) }}
+      />
+
+      <Link
+        href="/qna"
+        className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-gold"
+      >
+        ← {c.back}
+      </Link>
+
+      <article className="mt-8">
+        <p className="text-xs tracking-[0.35em] text-gold uppercase">
+          {c.eyebrow}
+        </p>
+        <h1 className="mt-4 font-serif text-[clamp(1.5rem,4.5vw,2.5rem)] leading-tight font-semibold text-cream">
+          {item.question}
+        </h1>
+        <p className="mt-5 text-sm text-muted">
+          {item.askedBy} · {qnaDate(item.createdAt)} ·{" "}
+          {item.answer ? c.answered : c.pending}
+        </p>
+
+        <div className="mt-12 border-t border-line/70 pt-8">
+          <p className="text-xs tracking-[0.3em] text-gold uppercase">
+            {c.questionLabel}
+          </p>
+          <p className="mt-4 text-base leading-8 whitespace-pre-line text-cream/85">
+            {item.question}
+          </p>
+        </div>
+
+        <div className="mt-10 rounded-3xl border border-gold/30 bg-gold/[0.05] p-7 sm:p-9">
+          <p className="text-xs tracking-[0.3em] text-gold uppercase">
+            {c.answerLabel}
+            {item.answeredAt ? ` · ${qnaDate(item.answeredAt)}` : ""}
+          </p>
+          <p className="mt-4 text-base leading-8 whitespace-pre-line text-cream/90">
+            {item.answer ?? c.waiting}
+          </p>
+        </div>
+      </article>
+
+      <div className="mt-14 flex flex-col gap-2.5 border-t border-line/70 pt-8 sm:flex-row">
+        <a
+          href={site.phoneHref}
+          className="rounded-full bg-gold px-6 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft"
+        >
+          {site.phone}
+        </a>
+        <a
+          href={site.kakaoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-full bg-[#fee500] px-6 py-3.5 text-center text-sm font-bold text-[#191600] transition-opacity hover:opacity-90"
+        >
+          {d.header.kakao}
+        </a>
+        <Link
+          href="/qna"
+          className="rounded-full border border-line px-6 py-3.5 text-center text-sm font-bold text-cream/85 transition-colors hover:border-gold hover:text-gold"
+        >
+          {c.back}
+        </Link>
+      </div>
+    </Section>
+  );
+}
+
+export default function QnaDetailPage({ params }: PageProps<"/qna/[id]">) {
+  return (
+    <QnaShell>
+      <Suspense
+        fallback={
+          <Section id="qna-detail">
+            <p className="text-base leading-8 text-muted">불러오는 중…</p>
+          </Section>
+        }
+      >
+        <QnaArticle params={params} />
+      </Suspense>
+    </QnaShell>
+  );
+}

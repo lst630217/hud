@@ -1,3 +1,4 @@
+import Link from "next/link";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -68,6 +69,20 @@ export default function Footer({ d }: { d: Dictionary }) {
                   </a>
                 </li>
               ))}
+              {/**
+               * 문의 게시판은 한국어 전용입니다. 일본어·중국어 페이지에서
+               * 링크를 걸면 눌렀을 때 읽을 수 없는 글만 나옵니다.
+               */}
+              {d.locale === "ko" ? (
+                <li>
+                  <Link
+                    href="/qna"
+                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-cream/80 transition-colors hover:text-gold"
+                  >
+                    문의 게시판
+                  </Link>
+                </li>
+              ) : null}
             </ul>
           </nav>
         </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import InquiryForm from "@/components/InquiryForm";
 import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
@@ -18,6 +19,17 @@ export default function Contact({ d }: { d: Dictionary }) {
         title={t.title}
         description={t.description}
       />
+
+      {/* 게시판으로 가는 본문 링크. 크롤러가 목록을 찾는 통로이기도 합니다. */}
+      {d.locale === "ko" ? (
+        <Link
+          href="/qna"
+          className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold transition-colors hover:text-gold-soft"
+        >
+          자주 묻는 질문과 답변 보기
+          <span aria-hidden>→</span>
+        </Link>
+      ) : null}
 
       <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
         <Reveal>
