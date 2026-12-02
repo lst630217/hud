@@ -24,7 +24,7 @@ export const zh: Dictionary = {
     title: "海云台 高句丽 夜店 | 海云台·釜山 夜店",
     titleSuffix: "海云台 Marine City 包厢",
     description:
-      "海云台 高句丽 夜店 — Marine City 私密包厢。釜山全域免费接送，到店前明确报价，每间包厢完全独立。PM 18:00~AM 05:00 全年无休。预订 {phone}",
+      "海云台 高句丽 夜店 — Marine City 私密包厢。釜山全域免费接送，到店前明确报价，每间包厢完全独立。全年无休。预订 {phone}",
     keywords: [
       "海云台 夜店",
       "釜山 夜店",

@@ -34,3 +34,8 @@ create policy "anon can insert inquiries"
   for insert
   to anon, authenticated
   with check (true);
+
+-- GRANT 가 없으면 정책이 열려 있어도 "permission denied for table" 이
+-- 납니다. RLS 는 어떤 행까지인지만 정하고, 테이블에 손댈 수 있는지는
+-- GRANT 가 정합니다.
+grant insert on table public.inquiries to anon, authenticated;

@@ -5,7 +5,7 @@ import QnaShell from "@/components/QnaShell";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import { getDictionary } from "@/lib/i18n";
-import { listQna, qnaDate, QNA_COPY as c } from "@/lib/qna";
+import { listQna, qnaDate, qnaPath, QNA_COPY as c } from "@/lib/qna";
 import { site } from "@/lib/site";
 
 const d = getDictionary("ko");
@@ -57,7 +57,7 @@ async function QnaList() {
       {items.map((item) => (
         <li key={item.id}>
           <Link
-            href={`/qna/${item.id}`}
+            href={qnaPath(item)}
             className="group flex flex-col gap-3 py-7 transition-colors sm:flex-row sm:items-baseline sm:gap-8"
           >
             <span className="shrink-0 font-serif text-sm text-gold/70 tabular-nums">

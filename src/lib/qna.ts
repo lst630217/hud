@@ -85,6 +85,24 @@ export async function getQna(id: number): Promise<QnaItem | null> {
   return data ? toItem(data as Row) : null;
 }
 
+/**
+ * 글 주소. `/qna/3-오늘-영업하나요` 처럼 주제가 드러나게 만듭니다.
+ *
+ * 숫자만 있는 주소는 사람도 검색엔진도 무슨 글인지 알 수 없습니다.
+ * 앞의 번호로 글을 찾으므로 질문 문구가 바뀌어도 주소가 깨지지 않고,
+ * `/qna/3` 처럼 뒤를 떼고 들어와도 같은 글이 열립니다. 다만 색인되는
+ * 주소는 canonical 로 지정한 이 형태 하나뿐입니다.
+ */
+export function qnaPath(item: Pick<QnaItem, "id" | "question">) {
+  const slug = item.question
+    .replace(/[^\p{Script=Hangul}\p{L}\p{N}\s-]/gu, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .slice(0, 30)
+    .replace(/-+$/, "");
+  return slug ? `/qna/${item.id}-${slug}` : `/qna/${item.id}`;
+}
+
 /** 날짜를 2026-11-22 형태로. 스키마 데이터와 화면 표기를 같이 씁니다. */
 export function qnaDate(value: string | null) {
   return value ? value.slice(0, 10) : "";
@@ -102,7 +120,8 @@ export const QNA_COPY = {
   title: "문의 게시판",
   description:
     "손님들이 자주 물어보시는 내용과 답변입니다. 급하신 일은 전화나 카카오톡이 가장 빠릅니다.",
-  empty: "아직 공개된 문의가 없습니다. 전화나 카카오톡으로 편하게 문의해 주세요.",
+  empty:
+    "아직 공개된 문의가 없습니다. 전화나 카카오톡으로 편하게 문의해 주세요.",
   back: "문의 목록으로 돌아가기",
   waiting: "답변 준비 중입니다.",
   answerLabel: "답변",

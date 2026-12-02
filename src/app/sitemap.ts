@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { MetadataRoute } from "next";
 import { LOCALES, languageAlternates, localeUrl } from "@/lib/i18n";
 import { images } from "@/lib/images";
-import { listQna } from "@/lib/qna";
+import { listQna, qnaPath } from "@/lib/qna";
 import { site } from "@/lib/site";
 
 /**
@@ -84,7 +84,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: 0.7,
         },
         ...qna.map((item) => ({
-          url: `${site.url}/qna/${item.id}`,
+          // 사이트맵의 주소는 퍼센트 인코딩합니다. 한글을 그대로 적으면
+          // 사이트맵 규격(RFC 3986)에 맞지 않습니다. 구글은 받아주지만
+          // 네이버·빙까지 생각하면 규격대로 두는 편이 안전합니다.
+          url: `${site.url}${encodeURI(qnaPath(item))}`,
           lastModified: new Date(item.answeredAt ?? item.createdAt),
           changeFrequency: "monthly" as const,
           priority: 0.6,

@@ -5,14 +5,23 @@ import { Suspense } from "react";
 import QnaShell from "@/components/QnaShell";
 import Section from "@/components/Section";
 import { getDictionary } from "@/lib/i18n";
-import { getQna, qnaDate, QNA_COPY as c, type QnaItem } from "@/lib/qna";
+import {
+  getQna,
+  qnaDate,
+  qnaPath,
+  QNA_COPY as c,
+  type QnaItem,
+} from "@/lib/qna";
 import { site } from "@/lib/site";
 
 const d = getDictionary("ko");
 
-/** "/qna/12" 처럼 숫자만 받습니다. 그 외에는 404. */
+/** "/qna/12" 와 "/qna/12-질문-내용" 둘 다 받습니다. 그 외에는 없는 글. */
 function parseId(raw: string) {
-  return /^\d+$/.test(raw) ? Number(raw) : NaN;
+  // 앞의 숫자로만 글을 찾습니다. 뒤 슬러그는 읽는 사람을 위한 것이라
+  // 질문 문구가 바뀌어도 예전 주소가 깨지지 않습니다.
+  const m = /^(\d+)(?:-.*)?$/.exec(decodeURIComponent(raw));
+  return m ? Number(m[1]) : NaN;
 }
 
 /** 설명문은 답변을 우선 쓰고, 아직 없으면 질문으로 채웁니다. */
@@ -45,7 +54,7 @@ export async function generateMetadata({
     };
   }
 
-  const url = `${site.url}/qna/${item.id}`;
+  const url = `${site.url}${qnaPath(item)}`;
   /** 상호는 레이아웃의 title.template 이 붙입니다. 여기서 넣으면 두 번 나옵니다. */
   const title = `${item.question} - ${c.title}`;
 
@@ -81,7 +90,7 @@ export async function generateMetadata({
  * 둡니다. BreadcrumbList 는 검색 결과의 경로 표시에 실제로 쓰입니다.
  */
 function jsonLd(item: QnaItem) {
-  const url = `${site.url}/qna/${item.id}`;
+  const url = `${site.url}${qnaPath(item)}`;
   const graph: Record<string, unknown>[] = [
     {
       "@type": "BreadcrumbList",
