@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { MetadataRoute } from "next";
 import { LOCALES, languageAlternates, localeUrl } from "@/lib/i18n";
 import { images } from "@/lib/images";
@@ -30,9 +32,24 @@ const PAGE_IMAGES = [
   "pickup",
   "serving",
   "location",
+  // "선택하는 이유" 카드 네 장 — 아직 파일이 없습니다. 아래에서
+  // 실제로 있는 것만 걸러내므로, 넣는 순간 사이트맵에 따라 들어옵니다.
+  "reasonPrice",
+  "reasonRoom",
+  "reasonBottle",
+  "reasonReady",
 ] as const satisfies readonly (keyof typeof images)[];
 
-const imageUrls = PAGE_IMAGES.map((slot) => `${site.url}${images[slot].src}`);
+/**
+ * 파일이 실제로 있는 것만 남깁니다.
+ *
+ * 사이트맵에 없는 이미지 주소를 적으면 크롤러가 404 를 받습니다.
+ * 목록에 미리 적어 두고 존재 여부로 거르면, 사진을 넣기만 해도
+ * 사이트맵이 따라옵니다.
+ */
+const imageUrls = PAGE_IMAGES.filter((slot) =>
+  existsSync(join(process.cwd(), "public", images[slot].src)),
+).map((slot) => `${site.url}${images[slot].src}`);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const languages = languageAlternates();

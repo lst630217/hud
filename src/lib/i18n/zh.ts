@@ -126,7 +126,7 @@ export const zh: Dictionary = {
 
   reasons: {
     eyebrow: "Why choose us",
-    title: "选择高句丽的理由",
+    title: "选择 海云台 高句丽 的理由",
     description: "来过一次的客人再次光临，原因终究在于基本功。",
     banner: {
       eyebrow: "Welcome",

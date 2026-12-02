@@ -79,6 +79,38 @@ export const images = {
     height: 1200,
     alt: "해운대 고구려 룸싸롱 프런트 데스크",
   },
+
+  /**
+   * "선택하는 이유" 카드 네 장.
+   *
+   * 아직 파일이 없어도 됩니다. Reasons 가 파일 존재를 확인해서 없으면
+   * 사진 자리를 비우고 글만 보여줍니다. 아래 경로에 3:2 비율(권장
+   * 1200×800) 로 넣으면 코드를 고치지 않아도 바로 반영됩니다.
+   */
+  reasonPrice: {
+    src: "/images/reason-price.webp",
+    width: 1200,
+    height: 800,
+    alt: "방문 전 통화로 세팅 금액을 안내하는 모습",
+  },
+  reasonRoom: {
+    src: "/images/reason-room.webp",
+    width: 1200,
+    height: 800,
+    alt: "완전히 분리된 프라이빗 룸 입구",
+  },
+  reasonBottle: {
+    src: "/images/reason-bottle.webp",
+    width: 1200,
+    height: 800,
+    alt: "손님 앞에서 정품 주류를 개봉하는 모습",
+  },
+  reasonReady: {
+    src: "/images/reason-ready.webp",
+    width: 1200,
+    height: 800,
+    alt: "예약한 인원에 맞춰 미리 세팅해 둔 룸",
+  },
 } as const satisfies Record<string, ImageSlot>;
 
 export type ImageKey = keyof typeof images;

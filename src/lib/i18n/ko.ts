@@ -158,7 +158,7 @@ export const ko = {
 
   reasons: {
     eyebrow: "Why choose us",
-    title: "고구려를 선택하는 이유",
+    title: "해운대 고구려를 선택하는 이유",
     description: "한 번 오신 분이 다시 찾아주시는 이유는 결국 기본에 있습니다.",
     banner: {
       eyebrow: "Welcome",

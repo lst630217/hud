@@ -133,7 +133,7 @@ export const ja: Dictionary = {
 
   reasons: {
     eyebrow: "Why choose us",
-    title: "高句麗が選ばれる理由",
+    title: "海雲台 高句麗が選ばれる理由",
     description:
       "一度お越しになった方が再び訪ねてくださる理由は、結局のところ基本にあります。",
     banner: {
