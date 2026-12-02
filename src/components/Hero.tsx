@@ -23,9 +23,22 @@ export default function Hero({ d }: { d: Dictionary }) {
         height={images.hero.height}
         priority
         sizes="100vw"
+        /**
+         * 기본값 75 로 내보내면 대리석과 금속망의 결이 뭉개집니다.
+         * 첫 화면 사진이라 조금 더 주고, 대신 원본을 3200px 로 키워
+         * 큰 화면에서 늘려 쓰지 않게 했습니다.
+         */
+        quality={82}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.96)_0%,rgba(7,7,10,0.72)_45%,rgba(7,7,10,0.5)_100%)]" />
+      {/**
+       * 사진을 눌러 글자를 띄우는 겹.
+       *
+       * 아래쪽은 그대로 두고 가운데와 위를 옅게 했습니다. 사진의 금빛을
+       * 올려도 이 겹이 진하면 다 가라앉습니다. 제목 자리의 대비는
+       * 사진 쪽에서 왼쪽을 한 겹 더 눌러 지키고 있습니다.
+       */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.93)_0%,rgba(7,7,10,0.54)_45%,rgba(7,7,10,0.32)_100%)]" />
       <div
         className="absolute -top-32 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl"
         aria-hidden

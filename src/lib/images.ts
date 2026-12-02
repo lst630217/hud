@@ -20,9 +20,9 @@ export type ImageSlot = {
 
 export const images = {
   hero: {
-    src: "/images/hero.webp",
-    width: 2400,
-    height: 1350,
+    src: "/images/hero-corridor.webp",
+    width: 3200,
+    height: 1800,
     alt: "",
   },
   aboutSpace: {

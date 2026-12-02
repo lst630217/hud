@@ -33,8 +33,11 @@ const GAIN_RANGE = [0.55, 1.25];
  * gravity 는 크롭 기준점이며, 글자가 올라가는 쪽을 남기려고 조정합니다.
  */
 const MAP = [
-  // 히어로는 큰 흰 글자가 올라가므로 더 어둡게 유지합니다.
-  { src: "03", out: "public/images/hero.webp", w: 2400, h: 1350, gravity: "centre", luma: 60 },
+  // 히어로는 여기서 만들지 않습니다.
+  //
+  // 수평(소실점 위치)을 잡고 금빛을 올리는 공정이 따로 있어
+  // .staging/hero-regrade.mjs 가 public/images/hero-gold.webp 를
+  // 만듭니다. 이 표에 다시 넣으면 그 결과를 덮어씁니다.
   // 공간소개 세로 컷 — 인물 얼굴이 위쪽이라 북쪽 기준으로 자릅니다.
   { src: "about", dir: ".staging/people3", out: "public/images/about-space.webp", w: 1400, h: 1750, gravity: "north" },
   { src: "06", out: "public/images/room-quiet.webp", w: 1200, h: 800, gravity: "centre" },
