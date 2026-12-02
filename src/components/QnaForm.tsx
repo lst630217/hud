@@ -85,9 +85,9 @@ export default function QnaForm({ compact = false }: { compact?: boolean }) {
        * 그리드 칸이 그 폭(485px)까지 벌어집니다. 320px 화면에서 문의
        * 섹션 전체가 밀려 나갔습니다.
        */}
-      <div
-        className={`grid min-w-0 gap-4 sm:grid-cols-[14rem_1fr] ${compact ? "" : "mt-7"}`}
-      >
+      {/* 이름 칸도 문의 내용과 같은 폭으로. 한 줄에 나란히 두면 이름만
+          짧아 보기 어수선합니다. */}
+      <div className={`grid min-w-0 gap-4 ${compact ? "" : "mt-7"}`}>
         <label className="block min-w-0">
           <span className="text-xs tracking-[0.2em] text-gold uppercase">
             {c.writeName}
@@ -112,7 +112,7 @@ export default function QnaForm({ compact = false }: { compact?: boolean }) {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </div>
 
-        <label className="block min-w-0 sm:col-span-2">
+        <label className="block min-w-0">
           <span className="text-xs tracking-[0.2em] text-gold uppercase">
             {c.writeBody}
           </span>
