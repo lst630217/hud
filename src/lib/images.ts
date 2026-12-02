@@ -120,21 +120,26 @@ export const images = {
    *
    * 세로 사진이면 비율은 상관없습니다. object-cover 로 잘라 쓰고, 아래
    * width/height 는 자리만 잡는 값입니다.
+   *
+   * **사진을 갈아끼울 때는 파일명도 바꾸세요.** 같은 이름으로 덮어쓰면
+   * next/image 가 최적화해 둔 옛 사진을 계속 내보냅니다. 서버 캐시는
+   * 지울 수 있어도 손님 브라우저에 남은 것은 지울 수 없습니다.
+   * (room-figure-* 에서 room-side-* 로 바꾼 것이 이 때문입니다.)
    */
   roomFigure1: {
-    src: "/images/room-figure-1.webp",
+    src: "/images/room-side-1.webp",
     width: 700,
     height: 581,
     alt: "",
   },
   roomFigure2: {
-    src: "/images/room-figure-2.webp",
+    src: "/images/room-side-2.webp",
     width: 700,
     height: 647,
     alt: "",
   },
   roomFigure3: {
-    src: "/images/room-figure-3.webp",
+    src: "/images/room-side-3.webp",
     width: 700,
     height: 651,
     alt: "",
