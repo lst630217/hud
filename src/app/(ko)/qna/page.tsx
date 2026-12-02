@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import QnaForm from "@/components/QnaForm";
 import QnaShell from "@/components/QnaShell";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import { getDictionary } from "@/lib/i18n";
-import { listQna, qnaDate, qnaPath, QNA_COPY as c } from "@/lib/qna";
+import {
+  listQnaPage,
+  qnaDate,
+  qnaPath,
+  QNA_PAGE_SIZE,
+  QNA_COPY as c,
+} from "@/lib/qna";
 import { site } from "@/lib/site";
 
 const d = getDictionary("ko");
@@ -39,66 +46,149 @@ export const metadata: Metadata = {
   },
 };
 
+/** 쪽 번호 — 양 끝과 현재 주변만 보여주고 나머지는 생략합니다. */
+function pageNumbers(current: number, last: number) {
+  const out: (number | "...")[] = [];
+  for (let n = 1; n <= last; n++) {
+    if (n === 1 || n === last || Math.abs(n - current) <= 2) out.push(n);
+    else if (out.at(-1) !== "...") out.push("...");
+  }
+  return out;
+}
+
 /**
  * 목록 본문.
  *
  * cacheComponents 가 켜져 있어 DB 조회는 Suspense 안에서만 할 수
  * 있습니다. 바깥 틀은 미리 만들어 두고 목록만 나중에 채웁니다.
  */
-async function QnaList() {
-  const items = await listQna();
+async function QnaList({
+  searchParams,
+}: {
+  searchParams: PageProps<"/qna">["searchParams"];
+}) {
+  /**
+   * 쪽 번호를 여기서 읽습니다.
+   *
+   * 바깥 컴포넌트에서 읽으면 "요청마다 달라지는 값" 이라 프리렌더가
+   * 멈춥니다(cacheComponents). Suspense 안에서 읽어야 바깥 틀은 미리
+   * 만들고 목록만 요청 때 채웁니다.
+   */
+  const sp = await searchParams;
+  const raw = Array.isArray(sp.page) ? sp.page[0] : sp.page;
+  const page = Math.max(1, Number(raw) || 1);
+
+  const { items, total } = await listQnaPage(page);
 
   if (!items.length) {
-    return <p className="mt-14 text-base leading-8 text-muted">{c.empty}</p>;
+    return <p className="mt-10 text-base leading-8 text-muted">{c.empty}</p>;
   }
 
+  const last = Math.max(1, Math.ceil(total / QNA_PAGE_SIZE));
+
   return (
-    <ul className="mt-14 divide-y divide-line/70 border-t border-line/70">
-      {items.map((item) => (
-        <li key={item.id}>
-          <Link
-            href={qnaPath(item)}
-            className="group flex flex-col gap-3 py-7 transition-colors sm:flex-row sm:items-baseline sm:gap-8"
-          >
-            <span className="shrink-0 font-serif text-sm text-gold/70 tabular-nums">
-              {qnaDate(item.createdAt)}
-            </span>
-            {/* 하루마다 한 건씩 바뀝니다. 글 수를 주기로 순환합니다. */}
-            {item.isToday ? (
-              <span className="shrink-0 rounded-full bg-gold/15 px-3 py-1 text-xs whitespace-nowrap text-gold">
-                {c.today}
-              </span>
-            ) : null}
-            <span className="min-w-0 flex-1">
-              <span className="block font-serif text-xl leading-snug font-semibold text-cream transition-colors group-hover:text-gold sm:text-2xl">
-                {item.question}
-              </span>
-              {/* 가게가 정리한 질문은 작성자가 비어 있습니다. 비어 있으면
-                  줄을 만들지 않습니다 — "익명" 을 넣으면 실제 손님이 쓴
-                  글처럼 보입니다. */}
-              {item.askedBy ? (
-                <span className="mt-2 block text-sm text-muted">
-                  {item.askedBy}
-                </span>
-              ) : null}
-            </span>
-            <span
-              className={`shrink-0 rounded-full border px-3 py-1 text-xs whitespace-nowrap ${
-                item.answer
-                  ? "border-gold/40 text-gold"
-                  : "border-line text-muted"
-              }`}
+    <>
+      <p className="mt-10 text-sm text-muted">
+        총 <span className="font-bold text-cream">{total}</span>
+        {c.countSuffix}
+      </p>
+
+      <ul className="mt-5 space-y-3">
+        {items.map((item) => (
+          <li key={item.id}>
+            <Link
+              href={qnaPath(item)}
+              className="group block rounded-2xl border border-line bg-ink-card px-6 py-5 transition-colors hover:border-gold/50 sm:px-7"
             >
-              {item.answer ? c.answered : c.pending}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+              <p className="font-serif text-lg leading-snug font-semibold text-cream transition-colors group-hover:text-gold sm:text-xl">
+                {item.question}
+              </p>
+              <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+                {/* 가게가 정리한 질문은 작성자를 비워 둡니다. "익명" 을
+                    넣으면 실제 손님이 쓴 글처럼 보입니다. */}
+                {item.askedBy ? (
+                  <>
+                    <span>{item.askedBy}</span>
+                    <span aria-hidden>·</span>
+                  </>
+                ) : null}
+                <span>{qnaDate(item.createdAt)}</span>
+                {item.answer ? (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span className="text-gold">{c.answered}</span>
+                  </>
+                ) : null}
+                {item.isToday ? (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span className="text-gold/80">{c.today}</span>
+                  </>
+                ) : null}
+                <span aria-hidden>·</span>
+                <span className="text-cream/70 group-hover:text-gold">
+                  {c.detail}
+                </span>
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      {last > 1 ? (
+        <nav
+          className="mt-10 flex flex-wrap items-center justify-center gap-2"
+          aria-label={c.title}
+        >
+          {page > 1 ? (
+            <Link
+              href={page - 1 === 1 ? "/qna" : `/qna?page=${page - 1}`}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-4 text-sm text-cream/85 transition-colors hover:border-gold hover:text-gold"
+            >
+              {c.prev}
+            </Link>
+          ) : null}
+
+          {pageNumbers(page, last).map((n, i) =>
+            n === "..." ? (
+              <span
+                key={`gap-${i}`}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-muted"
+                aria-hidden
+              >
+                …
+              </span>
+            ) : (
+              <Link
+                key={n}
+                href={n === 1 ? "/qna" : `/qna?page=${n}`}
+                aria-current={n === page ? "page" : undefined}
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-sm transition-colors ${
+                  n === page
+                    ? "bg-gold font-bold text-ink"
+                    : "border border-line text-cream/85 hover:border-gold hover:text-gold"
+                }`}
+              >
+                {n}
+              </Link>
+            ),
+          )}
+
+          {page < last ? (
+            <Link
+              href={`/qna?page=${page + 1}`}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-4 text-sm text-cream/85 transition-colors hover:border-gold hover:text-gold"
+            >
+              {c.next}
+            </Link>
+          ) : null}
+        </nav>
+      ) : null}
+    </>
   );
 }
 
-export default function QnaListPage() {
+export default function QnaListPage({ searchParams }: PageProps<"/qna">) {
   return (
     <QnaShell>
       <Section id="qna">
@@ -111,13 +201,17 @@ export default function QnaListPage() {
 
         <Suspense
           fallback={
-            <p className="mt-14 text-base leading-8 text-muted">불러오는 중…</p>
+            <p className="mt-10 text-base leading-8 text-muted">불러오는 중…</p>
           }
         >
-          <QnaList />
+          <QnaList searchParams={searchParams} />
         </Suspense>
 
-        <div className="mt-14 flex flex-col gap-2.5 border-t border-line/70 pt-8 sm:flex-row">
+        <div className="mt-14">
+          <QnaForm />
+        </div>
+
+        <div className="mt-10 flex flex-col gap-2.5 border-t border-line/70 pt-8 sm:flex-row">
           <a
             href={site.phoneHref}
             className="rounded-full bg-gold px-6 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft"
@@ -132,12 +226,6 @@ export default function QnaListPage() {
           >
             {d.header.kakao}
           </a>
-          <Link
-            href="/#contact"
-            className="rounded-full border border-line px-6 py-3.5 text-center text-sm font-bold text-cream/85 transition-colors hover:border-gold hover:text-gold"
-          >
-            {d.contact.title}
-          </Link>
         </div>
       </Section>
     </QnaShell>

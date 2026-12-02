@@ -123,20 +123,20 @@ export const images = {
    */
   roomFigure1: {
     src: "/images/room-figure-1.webp",
-    width: 1200,
-    height: 1700,
+    width: 700,
+    height: 581,
     alt: "",
   },
   roomFigure2: {
     src: "/images/room-figure-2.webp",
-    width: 1200,
-    height: 1700,
+    width: 700,
+    height: 647,
     alt: "",
   },
   roomFigure3: {
     src: "/images/room-figure-3.webp",
-    width: 1200,
-    height: 1700,
+    width: 700,
+    height: 651,
     alt: "",
   },
 } as const satisfies Record<string, ImageSlot>;

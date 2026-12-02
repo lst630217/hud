@@ -25,6 +25,8 @@ export type QnaItem = {
   askedBy: string;
   /** 오늘의 질문. 하루마다 한 건씩 바뀌며 글 수를 주기로 순환합니다. */
   isToday: boolean;
+  /** 가게가 정리한 질문이면 true, 손님이 직접 올린 글이면 false. */
+  isFaq: boolean;
 };
 
 type Row = {
@@ -36,6 +38,7 @@ type Row = {
   answered_at: string | null;
   asked_by: string | null;
   is_today: boolean | null;
+  is_faq: boolean | null;
 };
 
 const toItem = (r: Row): QnaItem => ({
@@ -46,10 +49,11 @@ const toItem = (r: Row): QnaItem => ({
   answeredAt: r.answered_at,
   askedBy: r.asked_by ?? "",
   isToday: Boolean(r.is_today),
+  isFaq: Boolean(r.is_faq),
 });
 
 const COLUMNS =
-  "id, question, answer, created_at, answered_at, asked_by, publish_at, is_today";
+  "id, question, answer, created_at, answered_at, asked_by, publish_at, is_today, is_faq";
 
 /**
  * 조회는 qna_live 뷰를 씁니다.
@@ -59,15 +63,45 @@ const COLUMNS =
  */
 const TABLE = "qna_live";
 
-/** 공개된 글 목록 — 최신순. */
-export async function listQna(limit = 100): Promise<QnaItem[]> {
+/** 한 쪽에 보여줄 글 수. */
+export const QNA_PAGE_SIZE = 10;
+
+/**
+ * 공개된 글 한 쪽.
+ *
+ * 전체 개수를 함께 돌려줍니다. 글이 수백 개가 되면 한 번에 내려받는
+ * 것이 느리고, 쪽 번호를 그리려면 총 개수가 필요합니다.
+ */
+export async function listQnaPage(page = 1): Promise<{
+  items: QnaItem[];
+  total: number;
+}> {
+  const supabase = getSupabase();
+  if (!supabase) return { items: [], total: 0 };
+
+  const from = (Math.max(1, page) - 1) * QNA_PAGE_SIZE;
+  const { data, error, count } = await supabase
+    .from(TABLE)
+    .select(COLUMNS, { count: "exact" })
+    .order("is_today", { ascending: false })
+    .order("publish_at", { ascending: false })
+    .range(from, from + QNA_PAGE_SIZE - 1);
+
+  if (error) {
+    console.error("[qna] 목록 조회 실패", error);
+    return { items: [], total: 0 };
+  }
+  return { items: (data as Row[]).map(toItem), total: count ?? 0 };
+}
+
+/** 사이트맵처럼 전체가 필요할 때. */
+export async function listQna(limit = 1000): Promise<QnaItem[]> {
   const supabase = getSupabase();
   if (!supabase) return [];
 
   const { data, error } = await supabase
     .from(TABLE)
     .select(COLUMNS)
-    .order("is_today", { ascending: false })
     .order("publish_at", { ascending: false })
     .limit(limit);
 
@@ -140,5 +174,21 @@ export const QNA_COPY = {
   listCta: "문의 게시판 보기",
   answered: "답변완료",
   today: "오늘의 질문",
+  detail: "상세보기",
+  countSuffix: "개의 문의",
+  writeTitle: "문의 남기기",
+  writeLead:
+    "공개 게시판입니다. 전화번호나 주소 같은 개인정보는 적지 마시고, 예약처럼 개인적인 내용은 전화나 카카오톡으로 주세요.",
+  writeName: "이름",
+  writeNamePlaceholder: "비워 두시면 익명으로 올라갑니다",
+  writeBody: "문의 내용",
+  writeBodyPlaceholder: "예) 금요일 저녁에 여섯 명 가능할까요?",
+  writeSubmit: "올리기",
+  writeSending: "올리는 중...",
+  writeDone: "문의가 올라갔습니다. 확인하고 답변 드리겠습니다.",
+  writeError: "올리지 못했습니다. 잠시 뒤 다시 시도하거나 전화로 문의해 주세요.",
+  writeTooShort: "문의 내용을 적어 주세요.",
+  prev: "이전",
+  next: "다음",
   pending: "답변대기",
 } as const;

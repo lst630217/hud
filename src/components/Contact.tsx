@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import InquiryForm from "@/components/InquiryForm";
+import QnaPreview from "@/components/QnaPreview";
 import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
@@ -105,11 +107,35 @@ export default function Contact({ d }: { d: Dictionary }) {
           </div>
         </Reveal>
 
-        <Reveal delay={140}>
-          <div className="rounded-2xl border border-line bg-ink-card p-7 sm:p-9">
-            <InquiryForm d={d} />
-          </div>
-        </Reveal>
+        {/**
+         * 비공개 예약 폼 대신 실제 게시판을 보여줍니다.
+         *
+         * 공개 글이라 전화번호를 받지 않습니다. 받으면 그대로 검색에
+         * 색인됩니다. 예약처럼 연락처가 필요한 내용은 전화·카카오톡·
+         * 문자로 가도록 위쪽에 버튼을 두었습니다.
+         *
+         * 한국어에서만 보여줍니다. 게시판 글이 한국어라 일본어·중국어
+         * 손님에게는 읽을 수 없는 목록만 나옵니다.
+         */}
+        {d.locale === "ko" ? (
+          <Reveal delay={140}>
+            <Suspense
+              fallback={
+                <div className="rounded-3xl border border-line bg-ink-card p-7 sm:p-9">
+                  <p className="text-sm text-muted">불러오는 중…</p>
+                </div>
+              }
+            >
+              <QnaPreview />
+            </Suspense>
+          </Reveal>
+        ) : (
+          <Reveal delay={140}>
+            <div className="rounded-2xl border border-line bg-ink-card p-7 sm:p-9">
+              <InquiryForm d={d} />
+            </div>
+          </Reveal>
+        )}
       </div>
     </Section>
   );

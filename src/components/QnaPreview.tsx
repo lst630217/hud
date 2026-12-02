@@ -1,0 +1,64 @@
+import Link from "next/link";
+import { listQnaPage, qnaDate, qnaPath, QNA_COPY as c } from "@/lib/qna";
+
+/**
+ * 홈 문의 섹션에 들어가는 게시판 미리보기.
+ *
+ * 비공개 예약 폼 대신 실제 게시판을 보여줍니다. 공개 글이라 연락처는
+ * 받지 않고, 예약처럼 개인적인 내용은 전화와 카카오톡으로 갑니다.
+ *
+ * DB 조회가 들어 있어 부르는 쪽에서 Suspense 로 감싸야 합니다.
+ * cacheComponents 가 켜져 있어 그래야 첫 화면이 먼저 나갑니다.
+ */
+export default async function QnaPreview() {
+  const { items, total } = await listQnaPage(1);
+  const shown = items.slice(0, 5);
+
+  return (
+    <div className="rounded-3xl border border-line bg-ink-card p-7 sm:p-9">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <p className="font-serif text-xl font-semibold text-cream sm:text-2xl">
+          {c.title}
+        </p>
+        <p className="text-sm text-muted">
+          총 <span className="font-bold text-cream">{total}</span>
+          {c.countSuffix}
+        </p>
+      </div>
+
+      {shown.length ? (
+        <ul className="mt-6 divide-y divide-line/70 border-t border-line/70">
+          {shown.map((item) => (
+            <li key={item.id}>
+              <Link
+                href={qnaPath(item)}
+                className="group flex flex-col gap-2 py-4 transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              >
+                <span className="min-w-0 flex-1 truncate text-sm text-cream transition-colors group-hover:text-gold sm:text-base">
+                  {item.question}
+                </span>
+                <span className="flex shrink-0 items-center gap-2 text-xs text-muted">
+                  {item.askedBy ? <span>{item.askedBy}</span> : null}
+                  <span>{qnaDate(item.createdAt)}</span>
+                  {item.answer ? (
+                    <span className="text-gold">{c.answered}</span>
+                  ) : null}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-6 text-sm leading-7 text-muted">{c.empty}</p>
+      )}
+
+      <Link
+        href="/qna"
+        className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-6 text-sm font-bold text-ink transition-colors hover:bg-gold-soft"
+      >
+        {c.writeTitle}
+        <span aria-hidden>→</span>
+      </Link>
+    </div>
+  );
+}
