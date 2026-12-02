@@ -121,7 +121,8 @@ export default function QnaForm({ compact = false }: { compact?: boolean }) {
             rows={4}
             maxLength={500}
             placeholder={c.writeBodyPlaceholder}
-            className="mt-2 w-full min-w-0 rounded-xl border border-line bg-ink px-4 py-3 text-sm leading-7 text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none"
+            /* resize-none — 손잡이를 끌어 칸을 늘리면 옆 칸과 폭이 어긋납니다. */
+            className="mt-2 w-full min-w-0 resize-none rounded-xl border border-line bg-ink px-4 py-3 text-sm leading-7 text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none"
           />
         </label>
       </div>
