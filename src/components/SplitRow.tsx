@@ -10,6 +10,8 @@ type SplitRowProps = {
   label: string;
   title: string;
   body: string;
+  /** 번호 뒤에 흐리게 깔 인물 사진. 없으면 깔지 않습니다. */
+  figure?: ImageSlot;
 };
 
 /**
@@ -28,6 +30,7 @@ export default function SplitRow({
   label,
   title,
   body,
+  figure,
 }: SplitRowProps) {
   const imageRight = index % 2 === 1;
 
@@ -56,15 +59,47 @@ export default function SplitRow({
           />
         </div>
 
-        <div className={`lg:col-span-5 ${imageRight ? "lg:order-1" : ""}`}>
-          <p className="font-serif text-4xl leading-none text-gold/70 sm:text-5xl">
+        <div
+          className={`relative lg:col-span-5 ${imageRight ? "lg:order-1" : ""}`}
+        >
+          {figure ? (
+            /**
+             * 번호 뒤에 깔리는 인물.
+             *
+             * 글을 해치지 않는 것이 먼저입니다. 투명도를 많이 낮추고
+             * 가장자리를 원형으로 지워서(mask) 네모난 사진 덩어리가
+             * 보이지 않게 합니다. 세로 위치는 22% — 전신 사진에서 얼굴과
+             * 상체가 번호 뒤에 오도록 잡은 값입니다.
+             */
+            <div
+              className="pointer-events-none absolute -top-10 -left-6 z-0 h-56 w-44 overflow-hidden opacity-[0.17] sm:-top-14 sm:h-72 sm:w-56"
+              style={{
+                maskImage:
+                  "radial-gradient(closest-side, #000 35%, rgba(0,0,0,0.35) 65%, transparent 100%)",
+                WebkitMaskImage:
+                  "radial-gradient(closest-side, #000 35%, rgba(0,0,0,0.35) 65%, transparent 100%)",
+              }}
+              aria-hidden
+            >
+              <Image
+                src={figure.src}
+                alt=""
+                width={figure.width}
+                height={figure.height}
+                sizes="14rem"
+                className="h-full w-full object-cover object-[center_22%] grayscale-[0.25]"
+              />
+            </div>
+          ) : null}
+
+          <p className="relative z-10 font-serif text-4xl leading-none text-gold/70 sm:text-5xl">
             {label}
           </p>
-          <h3 className="mt-5 font-serif text-[clamp(1.375rem,4vw,2rem)] leading-tight font-semibold text-cream">
+          <h3 className="relative z-10 mt-5 font-serif text-[clamp(1.375rem,4vw,2rem)] leading-tight font-semibold text-cream">
             {title}
           </h3>
-          <div className="gold-rule mt-5 h-px w-16" aria-hidden />
-          <p className="mt-5 text-sm leading-8 text-muted sm:text-base">
+          <div className="gold-rule relative z-10 mt-5 h-px w-16" aria-hidden />
+          <p className="relative z-10 mt-5 text-sm leading-8 text-muted sm:text-base">
             {body}
           </p>
         </div>

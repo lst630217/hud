@@ -111,6 +111,34 @@ export const images = {
     height: 800,
     alt: "예약한 인원에 맞춰 미리 세팅해 둔 룸",
   },
+
+  /**
+   * 룸 안내 번호(01·02·03) 뒤에 아주 흐리게 깔리는 인물 사진.
+   *
+   * 장식입니다. 글을 읽는 데 방해가 되지 않도록 투명도를 낮추고 가장자리를
+   * 둥글게 지워서 깝니다. 파일이 없으면 아무것도 깔리지 않습니다.
+   *
+   * 세로 사진이면 비율은 상관없습니다. object-cover 로 잘라 쓰고, 아래
+   * width/height 는 자리만 잡는 값입니다.
+   */
+  roomFigure1: {
+    src: "/images/room-figure-1.webp",
+    width: 1200,
+    height: 1700,
+    alt: "",
+  },
+  roomFigure2: {
+    src: "/images/room-figure-2.webp",
+    width: 1200,
+    height: 1700,
+    alt: "",
+  },
+  roomFigure3: {
+    src: "/images/room-figure-3.webp",
+    width: 1200,
+    height: 1700,
+    alt: "",
+  },
 } as const satisfies Record<string, ImageSlot>;
 
 export type ImageKey = keyof typeof images;
