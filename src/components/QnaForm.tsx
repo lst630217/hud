@@ -11,7 +11,7 @@ import { QNA_COPY as c } from "@/lib/qna";
  * 색인되므로, 연락처가 필요한 이야기는 전화와 카카오톡으로 가야 합니다.
  * 서버에서도 전화번호 꼴이 섞여 있으면 돌려보냅니다.
  */
-export default function QnaForm() {
+export default function QnaForm({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
@@ -59,16 +59,28 @@ export default function QnaForm() {
   }
 
   return (
+    /**
+     * compact 는 이미 카드 안에 들어가 있을 때 씁니다. 바깥 테두리와
+     * 큰 제목을 빼 카드가 겹쳐 보이지 않게 합니다.
+     */
     <form
       onSubmit={onSubmit}
-      className="rounded-3xl border border-line bg-ink-card p-7 sm:p-9"
+      className={
+        compact ? "" : "rounded-3xl border border-line bg-ink-card p-7 sm:p-9"
+      }
     >
-      <p className="font-serif text-xl font-semibold text-cream sm:text-2xl">
-        {c.writeTitle}
-      </p>
-      <p className="mt-3 text-sm leading-7 text-muted">{c.writeLead}</p>
+      {compact ? null : (
+        <>
+          <p className="font-serif text-xl font-semibold text-cream sm:text-2xl">
+            {c.writeTitle}
+          </p>
+          <p className="mt-3 text-sm leading-7 text-muted">{c.writeLead}</p>
+        </>
+      )}
 
-      <div className="mt-7 grid gap-4 sm:grid-cols-[14rem_1fr]">
+      <div
+        className={`grid gap-4 sm:grid-cols-[14rem_1fr] ${compact ? "" : "mt-7"}`}
+      >
         <label className="block">
           <span className="text-xs tracking-[0.2em] text-gold uppercase">
             {c.writeName}
@@ -106,7 +118,11 @@ export default function QnaForm() {
         </label>
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+      {compact ? (
+        <p className="mt-4 text-xs leading-6 text-muted">{c.writeLead}</p>
+      ) : null}
+
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <button
           type="submit"
           disabled={state === "sending"}

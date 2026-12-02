@@ -1,4 +1,5 @@
 import Link from "next/link";
+import QnaForm from "@/components/QnaForm";
 import { listQnaPage, qnaDate, qnaPath, QNA_COPY as c } from "@/lib/qna";
 
 /**
@@ -64,13 +65,16 @@ export default async function QnaPreview() {
         <p className="mt-6 text-sm leading-7 text-muted">{c.empty}</p>
       )}
 
-      <Link
-        href="/qna"
-        className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-6 text-sm font-bold text-ink transition-colors hover:bg-gold-soft"
-      >
-        {c.writeTitle}
-        <span aria-hidden>→</span>
-      </Link>
+      {/* 버튼으로 게시판에 보내지 않고 여기서 바로 남길 수 있게 합니다.
+          한 번 더 눌러야 하는 만큼 남기는 사람이 줄어듭니다. */}
+      <div className="mt-7 border-t border-line/70 pt-7">
+        <p className="font-serif text-lg font-semibold text-cream">
+          {c.writeTitle}
+        </p>
+        <div className="mt-5">
+          <QnaForm compact />
+        </div>
+      </div>
     </div>
   );
 }
