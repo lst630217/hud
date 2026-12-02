@@ -17,12 +17,24 @@ export default async function QnaPreview() {
   return (
     <div className="rounded-3xl border border-line bg-ink-card p-7 sm:p-9">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <p className="font-serif text-xl font-semibold text-cream sm:text-2xl">
+        <Link
+          href="/qna"
+          className="font-serif text-xl font-semibold text-cream transition-colors hover:text-gold sm:text-2xl"
+        >
           {c.title}
-        </p>
-        <p className="text-sm text-muted">
-          총 <span className="font-bold text-cream">{total}</span>
-          {c.countSuffix}
+        </Link>
+        <p className="flex items-baseline gap-3 text-sm text-muted">
+          <span>
+            총 <span className="font-bold text-cream">{total}</span>
+            {c.countSuffix}
+          </span>
+          {/* 글 수 옆에 바로가기 — 목록을 다 보고 싶은 분이 찾는 자리입니다. */}
+          <Link
+            href="/qna"
+            className="whitespace-nowrap text-gold transition-colors hover:text-gold-soft"
+          >
+            {c.viewAll}
+          </Link>
         </p>
       </div>
 

@@ -25,8 +25,6 @@ export type QnaItem = {
   askedBy: string;
   /** 오늘의 질문. 하루마다 한 건씩 바뀌며 글 수를 주기로 순환합니다. */
   isToday: boolean;
-  /** 가게가 정리한 질문이면 true, 손님이 직접 올린 글이면 false. */
-  isFaq: boolean;
 };
 
 type Row = {
@@ -38,7 +36,6 @@ type Row = {
   answered_at: string | null;
   asked_by: string | null;
   is_today: boolean | null;
-  is_faq: boolean | null;
 };
 
 const toItem = (r: Row): QnaItem => ({
@@ -49,11 +46,19 @@ const toItem = (r: Row): QnaItem => ({
   answeredAt: r.answered_at,
   askedBy: r.asked_by ?? "",
   isToday: Boolean(r.is_today),
-  isFaq: Boolean(r.is_faq),
 });
 
 const COLUMNS =
-  "id, question, answer, created_at, answered_at, asked_by, publish_at, is_today, is_faq";
+  "id, question, answer, created_at, answered_at, asked_by, publish_at, is_today";
+
+/**
+ * is_faq 는 일부러 읽지 않습니다.
+ *
+ * 화면에서는 쓰지 않는 칸인데(작성자가 비었는지로 이미 구분합니다),
+ * 목록에 넣어 두면 그 칸을 만드는 마이그레이션이 아직 안 돌아간
+ * 데이터베이스에서 질의 전체가 실패해 게시판이 통째로 비어 보입니다.
+ * 쓰지 않는 값 때문에 화면이 죽는 일은 없어야 합니다.
+ */
 
 /**
  * 조회는 qna_live 뷰를 씁니다.
@@ -175,6 +180,7 @@ export const QNA_COPY = {
   answered: "답변완료",
   today: "오늘의 질문",
   detail: "상세보기",
+  viewAll: "전체보기 →",
   countSuffix: "개의 문의",
   writeTitle: "문의 남기기",
   writeLead:
@@ -186,7 +192,8 @@ export const QNA_COPY = {
   writeSubmit: "올리기",
   writeSending: "올리는 중...",
   writeDone: "문의가 올라갔습니다. 확인하고 답변 드리겠습니다.",
-  writeError: "올리지 못했습니다. 잠시 뒤 다시 시도하거나 전화로 문의해 주세요.",
+  writeError:
+    "올리지 못했습니다. 잠시 뒤 다시 시도하거나 전화로 문의해 주세요.",
   writeTooShort: "문의 내용을 적어 주세요.",
   prev: "이전",
   next: "다음",
