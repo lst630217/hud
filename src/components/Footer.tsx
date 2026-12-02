@@ -91,7 +91,18 @@ export default function Footer({ d }: { d: Dictionary }) {
           {t.summary}
         </p>
 
-        <div className="mt-8 flex flex-col gap-2 text-xs text-muted/70 sm:flex-row sm:items-center sm:justify-between">
+        <div /* 투명도를 빼고 제 색을 씁니다. muted/70 은 13px 에서 명암비가
+             3.81:1 이라 WCAG AA 기준(4.5:1)에 못 미칩니다. */
+          /**
+           * 오른쪽 여백은 플로팅 버튼 자리입니다.
+           *
+           * 문서 맨 아래에서는 스크롤이 더 내려가지 않아 이 두 줄이
+           * 버튼에 영구히 가립니다. 특히 19세 고지는 가려지면 안 되는
+           * 문구입니다. 버튼이 차지하는 폭(오른쪽 80px)만큼 글을 비켜
+           * 놓습니다. 버튼이 없는 넓은 화면에서는 되돌립니다.
+           */
+          className="mt-8 flex flex-col gap-2 pr-20 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:pr-0"
+        >
           <p>
             &copy; {d.brand.seoName}. {t.rights}
           </p>
