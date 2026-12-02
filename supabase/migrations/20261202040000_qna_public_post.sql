@@ -36,7 +36,13 @@ create policy "anon can post question"
 grant insert on table public.qna to anon, authenticated;
 
 -- 뷰도 새 칸을 같이 내보냅니다.
-create or replace view public.qna_live
+--
+-- create or replace 로는 안 됩니다. 이미 있는 뷰의 칸 순서를 바꿀 수
+-- 없어서 "cannot change name of view column" 이 납니다. 지웠다 다시
+-- 만듭니다. 뷰에 딸린 데이터가 없으니 안전합니다.
+drop view if exists public.qna_live;
+
+create view public.qna_live
 with (security_invoker = true) as
 with live as (
   select

@@ -11,7 +11,11 @@
 -- 계산은 Postgres 가 합니다. 앱에서 new Date() 로 오늘을 알아내면
 -- cacheComponents 가 프리렌더를 거부합니다(시각은 렌더마다 달라지는 값).
 
-create or replace view public.qna_live
+-- create or replace 는 칸 순서를 바꿀 수 없어 나중에 칸을 끼워 넣을 때
+-- "cannot change name of view column" 이 납니다. 지웠다 다시 만듭니다.
+drop view if exists public.qna_live;
+
+create view public.qna_live
 with (security_invoker = true) as
 with live as (
   select
