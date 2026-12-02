@@ -38,10 +38,10 @@ export const images = {
     alt: "룸 입구에서 손님을 맞이하고 안내하는 직원들",
   },
   serving: {
-    src: "/images/serving.webp",
-    width: 1200,
-    height: 800,
-    alt: "해운대 고구려 룸싸롱 바 카운터와 직원",
+    src: "/images/reception.webp",
+    width: 1400,
+    height: 933,
+    alt: "해운대 고구려 룸싸롱 프런트에서 손님을 맞이하는 접수 직원",
   },
   roomQuiet: {
     src: "/images/room-quiet.webp",
