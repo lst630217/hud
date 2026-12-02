@@ -127,9 +127,8 @@ export default function QnaForm({ compact = false }: { compact?: boolean }) {
         </label>
       </div>
 
-      {compact ? (
-        <p className="mt-4 text-xs leading-6 text-muted">{c.writeLead}</p>
-      ) : null}
+      {/* 칸 아래 안내 문구는 뺐습니다. 전화번호가 섞여 들어오면 서버가
+          돌려보내면서 왜 안 되는지 그때 알려 줍니다. */}
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <button
