@@ -23,6 +23,8 @@ export type QnaItem = {
   createdAt: string;
   answeredAt: string | null;
   askedBy: string;
+  /** 오늘의 질문. 하루마다 한 건씩 바뀌며 글 수를 주기로 순환합니다. */
+  isToday: boolean;
 };
 
 type Row = {
@@ -33,6 +35,7 @@ type Row = {
   publish_at: string | null;
   answered_at: string | null;
   asked_by: string | null;
+  is_today: boolean | null;
 };
 
 const toItem = (r: Row): QnaItem => ({
@@ -42,10 +45,19 @@ const toItem = (r: Row): QnaItem => ({
   createdAt: r.publish_at ?? r.created_at,
   answeredAt: r.answered_at,
   askedBy: r.asked_by ?? "",
+  isToday: Boolean(r.is_today),
 });
 
 const COLUMNS =
-  "id, question, answer, created_at, answered_at, asked_by, publish_at";
+  "id, question, answer, created_at, answered_at, asked_by, publish_at, is_today";
+
+/**
+ * 조회는 qna_live 뷰를 씁니다.
+ *
+ * 뷰가 "공개일이 지난 글" 만 걸러 주고 오늘의 질문도 표시해 줍니다.
+ * security_invoker 라 원본 테이블의 RLS 정책이 그대로 적용됩니다.
+ */
+const TABLE = "qna_live";
 
 /** 공개된 글 목록 — 최신순. */
 export async function listQna(limit = 100): Promise<QnaItem[]> {
@@ -53,9 +65,9 @@ export async function listQna(limit = 100): Promise<QnaItem[]> {
   if (!supabase) return [];
 
   const { data, error } = await supabase
-    .from("qna")
+    .from(TABLE)
     .select(COLUMNS)
-    .eq("published", true)
+    .order("is_today", { ascending: false })
     .order("publish_at", { ascending: false })
     .limit(limit);
 
@@ -72,9 +84,8 @@ export async function getQna(id: number): Promise<QnaItem | null> {
   if (!supabase || !Number.isSafeInteger(id)) return null;
 
   const { data, error } = await supabase
-    .from("qna")
+    .from(TABLE)
     .select(COLUMNS)
-    .eq("published", true)
     .eq("id", id)
     .maybeSingle();
 
@@ -128,5 +139,6 @@ export const QNA_COPY = {
   questionLabel: "문의 내용",
   listCta: "문의 게시판 보기",
   answered: "답변완료",
+  today: "오늘의 질문",
   pending: "답변대기",
 } as const;

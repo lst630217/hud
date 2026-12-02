@@ -63,6 +63,12 @@ async function QnaList() {
             <span className="shrink-0 font-serif text-sm text-gold/70 tabular-nums">
               {qnaDate(item.createdAt)}
             </span>
+            {/* 하루마다 한 건씩 바뀝니다. 글 수를 주기로 순환합니다. */}
+            {item.isToday ? (
+              <span className="shrink-0 rounded-full bg-gold/15 px-3 py-1 text-xs whitespace-nowrap text-gold">
+                {c.today}
+              </span>
+            ) : null}
             <span className="min-w-0 flex-1">
               <span className="block font-serif text-xl leading-snug font-semibold text-cream transition-colors group-hover:text-gold sm:text-2xl">
                 {item.question}
