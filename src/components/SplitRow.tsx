@@ -62,22 +62,34 @@ export default function SplitRow({
         <div
           className={`relative lg:col-span-5 ${imageRight ? "lg:order-1" : ""}`}
         >
+          {/* 사진이 보이는 폭에서만 글을 비켜 둡니다. */}
           {figure ? (
             /**
              * 번호 뒤에 깔리는 인물.
              *
-             * 글을 해치지 않는 것이 먼저입니다. 투명도를 많이 낮추고
-             * 가장자리를 원형으로 지워서(mask) 네모난 사진 덩어리가
-             * 보이지 않게 합니다. 사진은 이미 머리와 상체만 남도록 잘라
-             * 두었으므로 세로 초점은 위쪽(30%)에 둡니다.
+             * 글자 위에 올리지 않는 것이 먼저입니다. 처음에는 번호 뒤
+             * 왼쪽에 두었는데 제목이 얼굴을 가로질렀습니다. 글이 왼쪽에서
+             * 시작하므로 비어 있는 오른쪽 위로 옮깁니다.
+             *
+             * 투명도는 0.55 입니다. 0.17 로 깔았더니 어두운 실루엣만 남아
+             * 어떤 사진인지 알아볼 수 없었습니다 — 그러면 넣는 의미가
+             * 없습니다. 글자와 겹치지 않는 자리이므로 이만큼 올려도
+             * 읽는 데 지장이 없습니다.
+             *
+             * 가장자리만 부드럽게 지워(mask) 네모난 사진 덩어리로 보이지
+             * 않게 하고, 가운데는 그대로 둡니다.
+             *
+             * 큰 화면에서만 보여줍니다. 좁은 화면에서는 글이 칸 전체 폭을
+             * 쓰기 때문에 사진을 넣을 빈 자리가 없고, 억지로 넣으면 글과
+             * 맞물립니다. 글 쪽에는 사진 폭만큼 오른쪽 여백을 줍니다.
              */
             <div
-              className="pointer-events-none absolute -top-10 -left-6 z-0 h-56 w-44 overflow-hidden opacity-[0.17] sm:-top-14 sm:h-72 sm:w-56"
+              className="pointer-events-none absolute -top-8 right-0 z-0 hidden h-56 w-44 overflow-hidden rounded-2xl opacity-55 lg:block"
               style={{
                 maskImage:
-                  "radial-gradient(closest-side, #000 35%, rgba(0,0,0,0.35) 65%, transparent 100%)",
+                  "radial-gradient(130% 110% at 50% 35%, #000 55%, rgba(0,0,0,0.5) 80%, transparent 100%)",
                 WebkitMaskImage:
-                  "radial-gradient(closest-side, #000 35%, rgba(0,0,0,0.35) 65%, transparent 100%)",
+                  "radial-gradient(130% 110% at 50% 35%, #000 55%, rgba(0,0,0,0.5) 80%, transparent 100%)",
               }}
               aria-hidden
             >
@@ -86,20 +98,20 @@ export default function SplitRow({
                 alt=""
                 width={figure.width}
                 height={figure.height}
-                sizes="14rem"
-                className="h-full w-full object-cover object-[center_30%] grayscale-[0.25]"
+                sizes="12rem"
+                className="h-full w-full object-cover object-[center_28%]"
               />
             </div>
           ) : null}
 
-          <p className="relative z-10 font-serif text-4xl leading-none text-gold/70 sm:text-5xl">
+          <p className="relative z-10 font-serif text-4xl leading-none text-gold/70 sm:text-5xl lg:pr-48">
             {label}
           </p>
-          <h3 className="relative z-10 mt-5 font-serif text-[clamp(1.375rem,4vw,2rem)] leading-tight font-semibold text-cream">
+          <h3 className="relative z-10 mt-5 font-serif text-[clamp(1.375rem,4vw,2rem)] leading-tight font-semibold text-cream lg:pr-48">
             {title}
           </h3>
           <div className="gold-rule relative z-10 mt-5 h-px w-16" aria-hidden />
-          <p className="relative z-10 mt-5 text-sm leading-8 text-muted sm:text-base">
+          <p className="relative z-10 mt-5 text-sm leading-8 text-muted sm:text-base lg:pr-48">
             {body}
           </p>
         </div>
