@@ -52,7 +52,24 @@ function buildJsonLd(d: Dictionary) {
     // 구조화 데이터에는 국가번호를 붙인 표기를 넣습니다. 화면에 보이는
     // 번호는 그대로 010-… 입니다.
     telephone: intlPhone,
-    image: `${site.url}/opengraph-image.jpg`,
+    /**
+     * 업체 사진 — 16:9 / 4:3 / 1:1 세 가지를 줍니다.
+     *
+     * 구글은 결과 자리 모양에 맞는 비율을 골라 씁니다. 한 장만 주면
+     * 맞지 않는 자리에서는 잘라 쓰거나 아예 안 씁니다.
+     */
+    image: [
+      `${site.url}/photo-16x9.jpg`,
+      `${site.url}/photo-4x3.jpg`,
+      `${site.url}/photo-1x1.jpg`,
+    ],
+    /** 상호 표시용 정사각 마크. 사진과 역할이 다릅니다. */
+    logo: {
+      "@type": "ImageObject",
+      url: `${site.url}/logo-512.png`,
+      width: 512,
+      height: 512,
+    },
     priceRange: "₩₩₩",
     currenciesAccepted: "KRW",
     keywords: d.meta.keywords.join(", "),
