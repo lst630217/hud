@@ -13,7 +13,13 @@ import { listQnaPage, qnaDate, qnaPath, QNA_COPY as c } from "@/lib/qna";
  */
 export default async function QnaPreview() {
   const { items, total } = await listQnaPage(1);
-  const shown = items.slice(0, 5);
+  /**
+   * 네 건만 보여줍니다.
+   *
+   * 다섯 건이면 이 카드가 왼쪽(사진 + 전화 + 카카오 + 영업시간)보다
+   * 한 줄만큼 길어져 두 상자의 아래가 어긋납니다.
+   */
+  const shown = items.slice(0, 4);
 
   return (
     <div className="rounded-3xl border border-line bg-ink-card p-7 sm:p-9">
