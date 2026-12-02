@@ -257,7 +257,7 @@ export const ja: Dictionary = {
       "海雲台マリンシティにございます。釜山全域の無料送迎も可能ですので、出発地をお知らせください。",
     areaLabel: "Address",
     area: "釜山広域市 海雲台区 マリンシティ",
-    areaNote: "ピョクサン e オレンジプラザ 地下1階です。",
+    areaNote: "大宇ワールドマーク海雲台の建物です。",
     areaServed: { city: "釜山広域市", district: "海雲台区" },
     pickupLabel: "Pickup",
     pickupBody: "釜山全域 無料送迎 · ご予約時に出発地をお知らせください。",

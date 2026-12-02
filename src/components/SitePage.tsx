@@ -62,15 +62,16 @@ function buildJsonLd(d: Dictionary) {
      */
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 35.1565834,
-      longitude: 129.1469425,
+      latitude: 35.1560147,
+      longitude: 129.1470989,
     },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`,
     sameAs: [site.kakaoUrl],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "마린시티3로 23, 벽산e오렌지프라자 B1",
+      streetAddress: "마린시티1로 137",
       addressLocality: "해운대구",
+      postalCode: "48118",
       addressRegion: "부산광역시",
       addressCountry: "KR",
     },

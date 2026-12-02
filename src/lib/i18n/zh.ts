@@ -248,7 +248,7 @@ export const zh: Dictionary = {
       "位于海云台 Marine City。釜山全域均可免费接送，只需告知出发地即可。",
     areaLabel: "Address",
     area: "釜山广域市 海云台区 Marine City",
-    areaNote: "碧山 e 橙子广场 地下一层。",
+    areaNote: "大宇 World Mark 海云台 大厦。",
     areaServed: { city: "釜山广域市", district: "海云台区" },
     pickupLabel: "Pickup",
     pickupBody: "釜山全域免费接送 · 预订时请告知出发地点。",
