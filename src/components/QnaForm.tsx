@@ -78,10 +78,17 @@ export default function QnaForm({ compact = false }: { compact?: boolean }) {
         </>
       )}
 
+      {/**
+       * min-w-0 이 빠지면 가로 스크롤이 생깁니다.
+       *
+       * textarea 는 cols 기본값 때문에 제 몫의 최소 너비를 들고 있어서,
+       * 그리드 칸이 그 폭(485px)까지 벌어집니다. 320px 화면에서 문의
+       * 섹션 전체가 밀려 나갔습니다.
+       */}
       <div
-        className={`grid gap-4 sm:grid-cols-[14rem_1fr] ${compact ? "" : "mt-7"}`}
+        className={`grid min-w-0 gap-4 sm:grid-cols-[14rem_1fr] ${compact ? "" : "mt-7"}`}
       >
-        <label className="block">
+        <label className="block min-w-0">
           <span className="text-xs tracking-[0.2em] text-gold uppercase">
             {c.writeName}
           </span>
@@ -90,21 +97,22 @@ export default function QnaForm({ compact = false }: { compact?: boolean }) {
             name="name"
             maxLength={12}
             placeholder={c.writeNamePlaceholder}
-            className="mt-2 w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none"
+            className="mt-2 w-full min-w-0 rounded-xl border border-line bg-ink px-4 py-3 text-sm text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none"
           />
         </label>
 
-        {/* 사람에게는 보이지 않습니다. 자동 등록을 걸러내는 칸입니다. */}
-        <input
-          type="text"
-          name="website"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden
-          className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
-        />
+        {/**
+         * 사람에게는 보이지 않습니다. 자동 등록을 걸러내는 칸입니다.
+         *
+         * 화면 밖으로 밀어내는 방식(absolute left:-9999px)을 쓰다가
+         * 가로 스크롤이 생겼습니다. display:none 이어도 FormData 에는
+         * 담기므로 이쪽이 안전합니다.
+         */}
+        <div className="hidden" aria-hidden>
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
 
-        <label className="block sm:col-span-2">
+        <label className="block min-w-0 sm:col-span-2">
           <span className="text-xs tracking-[0.2em] text-gold uppercase">
             {c.writeBody}
           </span>
@@ -113,7 +121,7 @@ export default function QnaForm({ compact = false }: { compact?: boolean }) {
             rows={4}
             maxLength={500}
             placeholder={c.writeBodyPlaceholder}
-            className="mt-2 w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm leading-7 text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none"
+            className="mt-2 w-full min-w-0 rounded-xl border border-line bg-ink px-4 py-3 text-sm leading-7 text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none"
           />
         </label>
       </div>
