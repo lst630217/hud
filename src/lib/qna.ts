@@ -9,6 +9,12 @@ import { getSupabase } from "@/lib/supabase";
  *
  * Supabase 가 설정되지 않았거나 조회에 실패하면 빈 배열을 돌려줍니다.
  * 게시판이 비어 보일 뿐 사이트는 그대로 동작합니다.
+ *
+ * "아직 공개일이 안 된 글" 은 여기서 거르지 않습니다. RLS 정책이
+ * `publish_at <= now()` 로 Postgres 안에서 막습니다. 여기서 JS 의
+ * `new Date()` 로 거르면 프리렌더가 멈추고(시각은 렌더마다 달라지는
+ * 값이라 Next 가 거부합니다), 무엇보다 화면에서만 거르면 publishable
+ * 키로 직접 조회할 때 공개 전 글이 그대로 나옵니다.
  */
 export type QnaItem = {
   id: number;
@@ -24,6 +30,7 @@ type Row = {
   question: string;
   answer: string | null;
   created_at: string;
+  publish_at: string | null;
   answered_at: string | null;
   asked_by: string | null;
 };
@@ -32,12 +39,13 @@ const toItem = (r: Row): QnaItem => ({
   id: r.id,
   question: r.question,
   answer: r.answer,
-  createdAt: r.created_at,
+  createdAt: r.publish_at ?? r.created_at,
   answeredAt: r.answered_at,
-  askedBy: r.asked_by || "익명",
+  askedBy: r.asked_by ?? "",
 });
 
-const COLUMNS = "id, question, answer, created_at, answered_at, asked_by";
+const COLUMNS =
+  "id, question, answer, created_at, answered_at, asked_by, publish_at";
 
 /** 공개된 글 목록 — 최신순. */
 export async function listQna(limit = 100): Promise<QnaItem[]> {
@@ -48,7 +56,7 @@ export async function listQna(limit = 100): Promise<QnaItem[]> {
     .from("qna")
     .select(COLUMNS)
     .eq("published", true)
-    .order("created_at", { ascending: false })
+    .order("publish_at", { ascending: false })
     .limit(limit);
 
   if (error) {

@@ -167,8 +167,8 @@ async function QnaArticle({
           {item.question}
         </h1>
         <p className="mt-5 text-sm text-muted">
-          {item.askedBy} · {qnaDate(item.createdAt)} ·{" "}
-          {item.answer ? c.answered : c.pending}
+          {item.askedBy ? `${item.askedBy} · ` : ""}
+          {qnaDate(item.createdAt)} · {item.answer ? c.answered : c.pending}
         </p>
 
         <div className="mt-12 border-t border-line/70 pt-8">

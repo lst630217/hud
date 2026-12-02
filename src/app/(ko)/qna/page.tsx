@@ -67,9 +67,14 @@ async function QnaList() {
               <span className="block font-serif text-xl leading-snug font-semibold text-cream transition-colors group-hover:text-gold sm:text-2xl">
                 {item.question}
               </span>
-              <span className="mt-2 block text-sm text-muted">
-                {item.askedBy}
-              </span>
+              {/* 가게가 정리한 질문은 작성자가 비어 있습니다. 비어 있으면
+                  줄을 만들지 않습니다 — "익명" 을 넣으면 실제 손님이 쓴
+                  글처럼 보입니다. */}
+              {item.askedBy ? (
+                <span className="mt-2 block text-sm text-muted">
+                  {item.askedBy}
+                </span>
+              ) : null}
             </span>
             <span
               className={`shrink-0 rounded-full border px-3 py-1 text-xs whitespace-nowrap ${
