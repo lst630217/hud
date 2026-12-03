@@ -101,15 +101,26 @@ async function QnaList({
    */
   if (!items.length) {
     return (
-      <div className="mt-10 rounded-3xl border border-line bg-ink-card p-7 sm:p-9">
-        <p className="text-base leading-8 text-muted">{c.empty}</p>
+      <div className="mt-10 rounded-3xl border border-line bg-ink-card p-6 sm:p-9">
+        {/**
+          * 버튼이 안내문보다 **위**에 옵니다.
+          *
+          * 320x568 같은 짧은 화면에서는 섹션 설명 128px 과 이 안내문
+          * 128px 이 겹쳐 글만 256px 이 쌓이고, 버튼이 y=561 로 폴드
+          * 밖으로 밀렸습니다. 게시판이 빈 화면에서 손님에게 필요한
+          * 것은 "왜 비었는지" 보다 "그럼 어디로 연락하는지" 입니다.
+          */}
         <div
           data-cta="qna-empty"
-          className="mt-7 flex flex-col gap-2.5 sm:flex-row"
+          className="flex flex-col gap-2.5 sm:flex-row"
         >
+          {/* 320px 에서는 칸이 좁습니다. 본문이 플로팅 버튼을 비켜
+              88px 를 내주고 카드 안쪽 여백까지 빼면 156px 만 남는데,
+              px-6 이면 전화번호가 두 줄로 꺾여 버튼이 56 에서 84px 로
+              자랍니다. 좁은 화면에서만 좌우 여백을 줄이고 줄바꿈을 막습니다. */}
           <a
             href={site.phoneHref}
-            className="rounded-full bg-gold px-6 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft"
+            className="rounded-full bg-gold px-4 py-3.5 text-center text-sm font-bold whitespace-nowrap text-ink transition-colors hover:bg-gold-soft sm:px-6"
           >
             {site.phone}
           </a>
@@ -117,11 +128,12 @@ async function QnaList({
             href={site.kakaoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#fee500] px-6 py-3.5 text-center text-sm font-bold text-[#191600] transition-opacity hover:opacity-90"
+            className="rounded-full bg-[#fee500] px-4 py-3.5 text-center text-sm font-bold whitespace-nowrap text-[#191600] transition-opacity hover:opacity-90 sm:px-6"
           >
             {d.hero.ctaKakao}
           </a>
         </div>
+        <p className="mt-6 text-base leading-8 text-muted">{c.empty}</p>
       </div>
     );
   }
@@ -262,9 +274,14 @@ export default function QnaListPage({ searchParams }: PageProps<"/qna">) {
           data-cta="qna-list"
           className="mt-10 flex flex-col gap-2.5 border-t border-line/70 pt-8 sm:flex-row"
         >
+          {/* 320px 에서는 칸이 좁습니다. 본문이 플로팅 버튼을 비켜
+              88px 를 내주고 카드 안쪽 여백까지 빼면 156px 만 남는데,
+              px-6 이면 전화번호가 두 줄로 꺾여 버튼이 56 에서 84px 로
+              자랍니다. 카드가 함께 커져 버튼이 폴드 밖으로 밀렸습니다.
+              좁은 화면에서만 좌우 여백을 줄이고 줄바꿈을 막습니다. */}
           <a
             href={site.phoneHref}
-            className="rounded-full bg-gold px-6 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft"
+            className="rounded-full bg-gold px-4 py-3.5 text-center text-sm font-bold whitespace-nowrap text-ink transition-colors hover:bg-gold-soft sm:px-6"
           >
             {site.phone}
           </a>
@@ -272,7 +289,7 @@ export default function QnaListPage({ searchParams }: PageProps<"/qna">) {
             href={site.kakaoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#fee500] px-6 py-3.5 text-center text-sm font-bold text-[#191600] transition-opacity hover:opacity-90"
+            className="rounded-full bg-[#fee500] px-4 py-3.5 text-center text-sm font-bold whitespace-nowrap text-[#191600] transition-opacity hover:opacity-90 sm:px-6"
           >
             {d.header.kakao}
           </a>
