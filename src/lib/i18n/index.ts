@@ -17,6 +17,18 @@ export const SUB_LOCALES = LOCALES.filter(
 
 const DICTIONARIES: Record<Locale, Dictionary> = { ko, ja, zh };
 
+/**
+ * `/[locale]` 경로가 받아 주는 언어인지.
+ *
+ * 한국어는 루트(/)가 담당하므로 여기서는 ja·zh 만입니다. isLocale 로
+ * 검사하면 `/ko` 가 열려 홈과 **같은 내용이 두 주소**로 생깁니다.
+ * canonical 이 `/` 를 가리켜 색인 피해는 거의 없었지만, 사이트맵에도
+ * 링크에도 없는 주소가 200 을 내는 것은 그 자체로 군더더기입니다.
+ */
+export function isSubLocale(value: string): value is Locale {
+  return (SUB_LOCALES as readonly string[]).includes(value);
+}
+
 export function isLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);
 }

@@ -90,8 +90,10 @@ export default async function QnaPreview({ d }: { d: Dictionary }) {
                   {item.answer ? (
                     /* 바깥 <ul lang="ko"> 안이지만 이 라벨은 번역돼
                        있습니다. 한국어로 선언되면 일본어 "回答済み" 가
-                       한국어로 세어집니다. */
-                    <span lang={d.locale} className="text-gold">
+                       한국어로 세어집니다.
+                       locale 이 아니라 htmlLang 을 씁니다 — 중국어는
+                       hreflang 이 zh-Hans 라 lang 도 맞춰야 합니다. */
+                    <span lang={d.htmlLang} className="text-gold">
                       {c.answered}
                     </span>
                   ) : null}

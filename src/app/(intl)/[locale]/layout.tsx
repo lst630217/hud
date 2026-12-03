@@ -3,7 +3,12 @@ import type { Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../../globals.css";
 import { PRELOAD_FONTS } from "@/lib/fonts";
-import { DEFAULT_LOCALE, getDictionary, isLocale, SUB_LOCALES } from "@/lib/i18n";
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  isSubLocale,
+  SUB_LOCALES,
+} from "@/lib/i18n";
 import Analytics from "@/components/Analytics";
 import { analyticsIds } from "@/lib/analytics";
 import { buildMetadata } from "@/lib/i18n/metadata";
@@ -19,7 +24,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  if (!isSubLocale(locale)) notFound();
   return buildMetadata(locale);
 }
 
@@ -44,7 +49,7 @@ export default async function IntlLayout({
    * 그쪽은 첫 바이트보다 먼저 돌기 때문입니다. 여기서는 틀만 세워 두고,
    * 화면은 page.tsx 의 notFound() 가 not-found.tsx 로 넘깁니다.
    */
-  const safe = isLocale(locale) ? locale : DEFAULT_LOCALE;
+  const safe = isSubLocale(locale) ? locale : DEFAULT_LOCALE;
 
   return (
     <html lang={getDictionary(safe).htmlLang}>

@@ -28,7 +28,7 @@ type SplitRowProps = {
  *   하나가 세로로 너무 길어집니다. 좁은 화면에서는 한 카드에 사진
  *   하나만 둡니다.
  * - 1024px 이상: 넓은 룸 사진이 주인공이고, 인물은 글 칸 오른쪽
- *   빈자리에 흐리게 깔립니다. 폭은 태블릿 144px, 1280px 부터 192px.
+ *   빈자리에 흐리게 깔립니다. 폭은 128px 로 한 가지입니다.
  */
 export default function SplitRow({
   image,
@@ -108,18 +108,19 @@ export default function SplitRow({
              * sizes 를 표시 폭(12rem)보다 크게 적습니다. 그대로 두면
              * 브라우저가 192px 짜리를 받아 와 2배 화면에서 흐려집니다.
              *
-             * 1024~1279px 에서는 폭을 144px 로 줄입니다. 한때 이 구간을
-             * 통째로 껐었습니다 — 192px 를 그대로 두니 글 칸이 너무 좁아
-             * 일본어처럼 잘 끊기지 않는 글이 칸 밖으로 밀려 나갔습니다.
-             * 48px 을 덜어내면 넘치지 않습니다. 글 쪽 오른쪽 여백도
-             * 사진 폭에 맞춰 lg 160px / xl 208px 로 나눠 둡니다.
+             * 폭은 128px 입니다. 처음에는 192px 였고 1024~1279px 에서는
+             * 아예 껐었습니다 — 글 칸이 좁아 일본어가 칸 밖으로 밀려
+             * 나갔기 때문입니다. 그래서 그 구간만 144px 로 줄였는데,
+             * 그래도 본문 실폭이 214~226px(약 11~13자/줄)이었습니다.
+             * 한글 본문으로는 너무 좁습니다. 사진을 128px 로 한 번 더
+             * 줄이고 글 쪽 여백도 144px 로 맞춰 글을 넓혔습니다.
              *
              * **여백을 사진 폭보다 좁히지 마세요.** 글이 사진 위로 올라탑니다.
              * 바꿀 때는 ko·ja·zh 를 1024·1100·1180·1279px 에서 다시 재세요
              * (`.staging/tablet-check.mjs`). 중국어보다 일본어가 먼저 넘칩니다.
              */
             <div
-              className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden overflow-hidden rounded-2xl opacity-55 lg:block lg:w-36 xl:w-48"
+              className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden overflow-hidden rounded-2xl opacity-55 lg:block lg:w-32"
               style={{
                 maskImage:
                   "linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)",
@@ -149,17 +150,17 @@ export default function SplitRow({
             }`}
           >
             <div className="min-w-0 flex-1">
-              <p className="relative z-10 font-serif text-4xl leading-none text-gold/70 sm:text-5xl lg:pr-40 xl:pr-52">
+              <p className="relative z-10 font-serif text-4xl leading-none text-gold/70 sm:text-5xl lg:pr-36">
                 {label}
               </p>
-              <h3 className="relative z-10 mt-5 font-serif text-[clamp(1.375rem,4vw,2rem)] leading-tight font-semibold text-cream lg:pr-40 xl:pr-52">
+              <h3 className="relative z-10 mt-5 font-serif text-[clamp(1.375rem,4vw,2rem)] leading-tight font-semibold text-cream lg:pr-36">
                 {title}
               </h3>
               <div
                 className="gold-rule relative z-10 mt-5 h-px w-16"
                 aria-hidden
               />
-              <p className="relative z-10 mt-5 text-sm leading-8 text-muted sm:text-base lg:pr-40 xl:pr-52">
+              <p className="relative z-10 mt-5 text-sm leading-8 text-muted sm:text-base lg:pr-36">
                 {body}
               </p>
             </div>
