@@ -5,6 +5,7 @@ import { LOCALES, languageAlternates, localeUrl } from "@/lib/i18n";
 import { images } from "@/lib/images";
 import { listQna, qnaPath } from "@/lib/qna";
 import { site } from "@/lib/site";
+import { isSupabaseConfigured } from "@/lib/supabase";
 
 /**
  * 페이지에 실제로 쓰이는 사진의 절대 주소.
@@ -76,28 +77,40 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const qna = await listQna(1000);
 
   /**
-   * 글이 하나도 없으면 **빌드를 멈춥니다.**
+   * 글이 0건일 때.
    *
-   * 전에는 조용히 빈 배열을 썼습니다. 그러면 /qna 와 글 주소 16개가
-   * 사이트맵에서 통째로 빠지는데 — 20개 중 17개, 85% 입니다 — 빌드는
-   * 성공으로 끝나서 아무도 모릅니다.
+   * 조용히 빈 배열을 쓰면 /qna 와 글 주소 16개가 사이트맵에서 통째로
+   * 빠집니다 — 20개 중 17개, 85% 인데 아무도 모릅니다. 인수인계 문서에
+   * "배포본 게시판이 총 0개로 나왔다" 가 적혀 있으니 실제로 있었던 일입니다.
    *
-   * 가상의 위험이 아닙니다. 인수인계 문서에 "배포본 게시판이 총 0개로
-   * 나왔다" 가 적혀 있습니다. 배포 중에 Supabase 가 한 번 흔들리면
-   * 그날 사이트맵이 그렇게 나갑니다.
+   * 그래서 한때 무조건 throw 했는데 **그게 더 나빴습니다.** 이 경로는
+   * 정적이 아니라 요청마다 실행됩니다(빌드 결과의 ƒ). 운영 중에
+   * Supabase 가 잠깐 흔들리면 빌드가 아니라 요청 때마다 500 을
+   * 돌려주고, 색인 도구는 사이트맵 전체를 실패로 기록합니다.
    *
-   * 정상 운영에서 게시판이 0건인 상황은 없습니다. 조용히 85% 를 잃는
-   * 것보다 배포가 멈추는 쪽이 낫습니다.
+   * 두 경우를 가릅니다.
+   *   설정값이 아예 없다 -> 배포 실수입니다. 던져서 눈에 띄게 합니다.
+   *   설정은 있는데 0건이다 -> 일시 장애로 봅니다. 정적 경로만이라도
+   *     200 으로 내보내고 로그를 남깁니다. 글 주소는 /qna 에서 링크로
+   *     이어지므로 크롤러가 다시 찾습니다.
    */
-  if (!qna.length) {
+  if (!qna.length && !isSupabaseConfigured()) {
     throw new Error(
-      "[sitemap] 공개된 문의글이 0건입니다. Supabase 설정값(SUPABASE_URL / " +
-        "SUPABASE_PUBLISHABLE_KEY)을 확인하세요. 이대로 내보내면 사이트맵에서 " +
-        "/qna 와 글 주소가 전부 빠집니다.",
+      "[sitemap] Supabase 설정값이 없습니다(SUPABASE_URL / " +
+        "SUPABASE_PUBLISHABLE_KEY). 이대로 내보내면 사이트맵에서 /qna 와 " +
+        "글 주소가 전부 빠집니다.",
+    );
+  }
+  if (!qna.length) {
+    console.error(
+      "[sitemap] 공개된 문의글이 0건입니다. 설정값은 있으니 조회 실패로 " +
+        "보고 정적 경로만 내보냅니다. 이 로그가 계속 보이면 Supabase 를 " +
+        "확인하세요.",
     );
   }
 
-  const board = [
+  const board = qna.length
+    ? [
         {
           url: `${site.url}/qna`,
           lastModified: new Date(qna[0].createdAt),
@@ -112,8 +125,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           lastModified: new Date(item.answeredAt ?? item.createdAt),
           changeFrequency: "monthly" as const,
           priority: 0.6,
-    })),
-  ];
+        })),
+      ]
+    : [
+        /* 조회가 실패해도 /qna 는 정적 경로라 늘 존재합니다. 입구만
+           남겨 두면 크롤러가 그 아래 글을 다시 찾아갑니다. */
+        {
+          url: `${site.url}/qna`,
+          lastModified,
+          changeFrequency: "daily" as const,
+          priority: 0.7,
+        },
+      ];
 
   return [...home, ...board];
 }
