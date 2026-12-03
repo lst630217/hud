@@ -62,6 +62,8 @@ export const ja: Dictionary = {
     openMenu: "メニューを開く",
     closeMenu: "メニューを閉じる",
     mobileCall: "電話予約",
+    /** 로고 링크를 읽어 주는 기계에 "어디로 가는지" 를 알려줍니다. */
+    home: "ホーム",
     language: "言語",
   },
 
@@ -274,7 +276,7 @@ export const ja: Dictionary = {
   footer: {
     tagline: "海雲台の夜、\nいちばん静かな席。",
     keywordLine: "海雲台 ルームサロン · 釜山 ルームサロン · マリンシティ プライベートルーム",
-    menuLabel: "Menu",
+    menuLabel: "メニュー",
     menuAria: "フッターメニュー",
     areaLabel: "住所",
     ownerLabel: "代表",

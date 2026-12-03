@@ -6,6 +6,14 @@
   --color-ink-soft: #0e0e14;
   --color-ink-card: #14141c;
   --color-line: #262633;
+  /**
+   * 입력 칸 경계 전용.
+   *
+   * --color-line(#262633)은 칸을 나누는 선에는 맞지만 **입력 칸 테두리**
+   * 로 쓰면 배경 대비가 1.35:1 입니다. WCAG 1.4.11(비문자 요소 3:1)에
+   * 한참 못 미쳐, 어디를 눌러야 글을 쓸 수 있는지 안 보입니다.
+   */
+  --color-field: #4a4a5c;
   --color-gold: #c9a35c;
   --color-gold-soft: #e3c893;
   --color-cream: #f3ece1;

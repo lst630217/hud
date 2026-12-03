@@ -35,7 +35,7 @@ export default async function QnaPreview({ d }: { d: Dictionary }) {
         <Link
           href="/qna"
           hrefLang="ko"
-          className="font-serif text-xl font-semibold text-cream transition-colors hover:text-gold sm:text-2xl"
+          className="inline-flex min-h-11 items-center font-serif text-xl font-semibold text-cream transition-colors hover:text-gold sm:text-2xl"
         >
           {c.title}
         </Link>
@@ -50,7 +50,7 @@ export default async function QnaPreview({ d }: { d: Dictionary }) {
           <Link
             href="/qna"
             hrefLang="ko"
-            className="whitespace-nowrap text-gold transition-colors hover:text-gold-soft"
+            className="-mr-2 inline-flex min-h-11 items-center px-2 whitespace-nowrap text-gold transition-colors hover:text-gold-soft"
           >
             {c.viewAll}
           </Link>
@@ -88,7 +88,12 @@ export default async function QnaPreview({ d }: { d: Dictionary }) {
                   {item.askedBy ? <span>{item.askedBy}</span> : null}
                   <span>{qnaDate(item.createdAt)}</span>
                   {item.answer ? (
-                    <span className="text-gold">{c.answered}</span>
+                    /* 바깥 <ul lang="ko"> 안이지만 이 라벨은 번역돼
+                       있습니다. 한국어로 선언되면 일본어 "回答済み" 가
+                       한국어로 세어집니다. */
+                    <span lang={d.locale} className="text-gold">
+                      {c.answered}
+                    </span>
                   ) : null}
                 </span>
               </Link>

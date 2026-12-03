@@ -100,6 +100,8 @@ export const ko = {
     openMenu: "메뉴 열기",
     closeMenu: "메뉴 닫기",
     mobileCall: "전화 예약",
+    /** 로고 링크를 읽어 주는 기계에 "어디로 가는지" 를 알려줍니다. */
+    home: "홈",
     language: "언어",
   },
 
@@ -312,7 +314,7 @@ export const ko = {
   footer: {
     tagline: "해운대의 밤,\n가장 조용한 자리.",
     keywordLine: "해운대 룸싸롱 · 부산 룸싸롱 · 마린시티 프라이빗 룸",
-    menuLabel: "Menu",
+    menuLabel: "바로가기",
     menuAria: "푸터 메뉴",
     areaLabel: "주소",
     ownerLabel: "대표",

@@ -60,6 +60,8 @@ export const zh: Dictionary = {
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
     mobileCall: "电话预订",
+    /** 로고 링크를 읽어 주는 기계에 "어디로 가는지" 를 알려줍니다. */
+    home: "首页",
     language: "语言",
   },
 
@@ -264,7 +266,7 @@ export const zh: Dictionary = {
   footer: {
     tagline: "海云台的夜晚，\n最安静的一席。",
     keywordLine: "海云台 夜店 · 釜山 夜店 · Marine City 私密包厢",
-    menuLabel: "Menu",
+    menuLabel: "菜单",
     menuAria: "页脚菜单",
     areaLabel: "地址",
     ownerLabel: "负责人",

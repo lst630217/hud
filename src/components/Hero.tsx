@@ -23,6 +23,14 @@ export default function Hero({ d }: { d: Dictionary }) {
         width={images.hero.width}
         height={images.hero.height}
         priority
+        /**
+         * LCP 요소입니다. 화면을 꽉 채우는 첫 사진이라 여기가 늦으면
+         * 점수가 그대로 늦어집니다. preload 로 줄은 서지만 크롬은
+         * as="image" preload 를 **낮은 우선순위**로 시작합니다 — 반면
+         * 폰트 preload(263KB)는 높은 우선순위라 앞질러 갑니다.
+         * 이 한 줄이 순서를 바로잡습니다.
+         */
+        fetchPriority="high"
         sizes="100vw"
         /**
          * 기본값 75 로 내보내면 대리석과 금속망의 결이 뭉개집니다.

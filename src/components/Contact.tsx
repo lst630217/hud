@@ -23,7 +23,11 @@ export default function Contact({ d }: { d: Dictionary }) {
       <div className="mt-14 grid min-w-0 gap-8 [&>*]:min-w-0 lg:grid-cols-[1fr_1.1fr]">
         <Reveal>
           <div data-cta="contact" className="flex h-full flex-col gap-4">
-            <div className="relative aspect-3/2 overflow-hidden rounded-2xl border border-line">
+            {/* 768px 에서 3:2 면 사진 높이가 459px 라 첫 화면이 사진으로
+                꽉 찹니다. 전화 카드가 폴드 아래로 밀려나므로 가로로 더
+                넓게 잘라 295px 로 줄입니다. 1024px 부터는 좌우로 나뉘어
+                높이에 여유가 있으니 되돌립니다. */}
+            <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-line lg:aspect-3/2">
               <Image
                 src={images.serving.src}
                 alt={`${d.brand.seoName} — ${t.title}`}

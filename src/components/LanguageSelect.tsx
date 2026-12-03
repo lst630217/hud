@@ -52,7 +52,7 @@ export default function LanguageSelect({
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={label}
-        className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-2.5 text-sm font-medium whitespace-nowrap transition-colors sm:px-3.5 ${
+        className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 py-2.5 text-sm font-medium whitespace-nowrap transition-colors sm:px-3.5 ${
           open
             ? "border-gold/70 bg-gold/15 text-gold"
             : "border-line bg-ink/40 text-cream/85 hover:border-gold/60 hover:text-gold"

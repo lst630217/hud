@@ -22,6 +22,15 @@ export default function Header({ d }: { d: Dictionary }) {
    * 경로인 것을 보고 가로채 줍니다.
    */
   const home = localePath(d.locale as Locale);
+  /**
+   * 가로 메뉴를 어느 폭부터 펼칠지.
+   *
+   * 라벨이 긴 일본어·중국어는 1280px(xl) 부터라야 버튼이 눌리지
+   * 않습니다. 한국어는 라벨이 짧아 1024px 에서도 들어가는데, 세 언어를
+   * 같이 묶어 두는 바람에 **1024~1279px 한국어 화면에서 메뉴 다섯 개가
+   * 통째로 사라지고** 햄버거만 남아 있었습니다.
+   */
+  const wide = d.locale === "ko";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -57,8 +66,12 @@ export default function Header({ d }: { d: Dictionary }) {
         data-cta="header"
         className="container-page flex h-16 items-center justify-between sm:h-20 lg:h-24 xl:max-w-[82rem] 2xl:max-w-[90rem]"
       >
+        {/* 로고는 상호와 라틴 표기 두 조각으로 나뉘어 있어, 읽어 주는
+            기계에는 "해운대 고구려 HAEUNDAE" 로만 들립니다. 어디로 가는
+            링크인지 밝혀 둡니다. */}
         <a
           href={`${home}#top`}
+          aria-label={`${d.brand.seoName} ${d.header.home}`}
           className="flex min-h-11 shrink-0 items-baseline gap-2 whitespace-nowrap"
         >
           <span className="font-serif text-xl font-bold tracking-tight text-cream sm:text-2xl">
@@ -69,12 +82,18 @@ export default function Header({ d }: { d: Dictionary }) {
           </span>
         </a>
 
-        <nav className="hidden min-w-0 items-center gap-4 xl:flex 2xl:gap-6">
+        <nav
+          className={`hidden min-w-0 items-center gap-4 2xl:gap-6 ${
+            wide ? "lg:flex" : "xl:flex"
+          }`}
+        >
           {d.nav.map((item) => (
             <a
               key={item.href}
               href={`${home}${item.href}`}
-              className="text-sm whitespace-nowrap text-cream/80 transition-colors hover:text-gold"
+              /* 1024px 은 태블릿도 쓰는 폭이라 손가락이 닿습니다.
+                 글자 높이(28px)만으로는 누를 자리가 모자랍니다. */
+              className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm whitespace-nowrap text-cream/80 transition-colors hover:text-gold"
             >
               {item.label}
             </a>
@@ -86,14 +105,14 @@ export default function Header({ d }: { d: Dictionary }) {
             href={site.kakaoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#fee500] p-3 text-sm font-bold whitespace-nowrap text-[#191600] transition-opacity hover:opacity-90 sm:px-4 sm:py-2.5 xl:gap-2 xl:px-5 xl:py-3 xl:text-base"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#fee500] p-3 text-sm font-bold whitespace-nowrap text-[#191600] transition-opacity hover:opacity-90 sm:px-4 sm:py-3 xl:gap-2 xl:px-5 xl:py-3 xl:text-base"
           >
             <KakaoIcon className="size-5 shrink-0" />
             <span className="sr-only xl:not-sr-only">{d.header.kakao}</span>
           </a>
           <a
             href={site.phoneHref}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold bg-gold/10 p-3 text-sm font-bold whitespace-nowrap text-gold transition-colors hover:bg-gold hover:text-ink sm:px-4 sm:py-2.5 xl:gap-2 xl:px-5 xl:py-3 xl:text-base"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold bg-gold/10 p-3 text-sm font-bold whitespace-nowrap text-gold transition-colors hover:bg-gold hover:text-ink sm:px-4 sm:py-3 xl:gap-2 xl:px-5 xl:py-3 xl:text-base"
           >
             <PhoneIcon className="size-5 shrink-0" />
             <span className="sr-only sm:not-sr-only">{site.phone}</span>
@@ -103,7 +122,7 @@ export default function Header({ d }: { d: Dictionary }) {
           <LanguageSelect
             current={d.locale as Locale}
             label={d.header.language}
-            className="hidden sm:block"
+            className="hidden md:block"
           />
 
           <button
@@ -112,7 +131,9 @@ export default function Header({ d }: { d: Dictionary }) {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? d.header.closeMenu : d.header.openMenu}
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-cream xl:hidden"
+            className={`flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-cream ${
+              wide ? "lg:hidden" : "xl:hidden"
+            }`}
           >
             <span className="relative block h-3 w-4">
               <span
@@ -141,7 +162,13 @@ export default function Header({ d }: { d: Dictionary }) {
         <div
           id="mobile-nav"
           data-cta="header-mobile"
-          className="border-t border-line bg-ink xl:hidden"
+          /* 가로 모드(740x360 같은)에서는 메뉴가 화면보다 길어 아래쪽
+             항목에 닿을 수 없었습니다. 헤더를 뺀 높이로 묶고 안에서
+             스크롤하게 둡니다. overscroll-contain 은 끝에 닿았을 때
+             뒤 본문이 따라 밀리지 않게 합니다. */
+          className={`max-h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain border-t border-line bg-ink ${
+            wide ? "lg:hidden" : "xl:hidden"
+          }`}
         >
           <nav className="container-page flex flex-col py-2">
             {d.nav.map((item) => (

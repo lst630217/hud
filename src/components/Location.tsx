@@ -7,11 +7,21 @@ import type { Dictionary } from "@/lib/i18n";
 import { smsHref } from "@/lib/sms";
 import { site } from "@/lib/site";
 
-/** 지도 서비스 링크 — 주소를 그대로 검색어로 넘깁니다. */
+/**
+ * 지도 서비스 링크 — 주소를 그대로 검색어로 넘깁니다.
+ *
+ * 앞의 둘은 한국어 고유명사이고 일본어·중국어 페이지에도 그대로
+ * 나갑니다. lang 으로 밝혀 두지 않으면 구글이 그 페이지의 주 언어를
+ * 판정할 때 이 한글을 그 언어의 본문으로 셉니다.
+ */
 const query = encodeURIComponent(site.address);
 const MAP_LINKS = [
-  { label: "네이버 지도", href: `https://map.naver.com/p/search/${query}` },
-  { label: "카카오맵", href: `https://map.kakao.com/?q=${query}` },
+  {
+    label: "네이버 지도",
+    lang: "ko",
+    href: `https://map.naver.com/p/search/${query}`,
+  },
+  { label: "카카오맵", lang: "ko", href: `https://map.kakao.com/?q=${query}` },
   {
     label: "Google Maps",
     href: `https://www.google.com/maps/search/?api=1&query=${query}`,
@@ -59,7 +69,7 @@ export default function Location({ d }: { d: Dictionary }) {
             <div className="absolute inset-x-0 bottom-0 p-7">
               <p className="font-serif text-lg text-cream">{d.brand.seoName}</p>
               <p className="mt-2 text-xs leading-7 text-cream/70">
-                {site.address}
+                <span lang="ko">{site.address}</span>
               </p>
             </div>
           </div>
@@ -73,7 +83,7 @@ export default function Location({ d }: { d: Dictionary }) {
                   {t.areaLabel}
                 </dt>
                 <dd className="mt-2 text-sm leading-8 text-cream">
-                  {site.address}
+                  <span lang="ko">{site.address}</span>
                   <span className="mt-1 block text-muted">{t.areaNote}</span>
                 </dd>
 
@@ -85,6 +95,7 @@ export default function Location({ d }: { d: Dictionary }) {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      lang={"lang" in link ? link.lang : undefined}
                       className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-xs whitespace-nowrap text-cream/85 transition-colors hover:border-gold hover:text-gold"
                     >
                       {link.label}

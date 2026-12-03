@@ -40,7 +40,7 @@ export default function InquiryForm({ d }: { d: Dictionary }) {
     }
   }
 
-  const inputClass ="w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none";
+  const inputClass ="w-full rounded-xl border border-field bg-ink px-4 py-3 text-sm text-cream placeholder:text-muted focus:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">

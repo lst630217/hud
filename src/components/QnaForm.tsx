@@ -114,7 +114,7 @@ export default function QnaForm({
             name="name"
             maxLength={12}
             placeholder={c.writeNamePlaceholder}
-            className="mt-2 w-full min-w-0 rounded-xl border border-line bg-ink px-4 py-3 text-sm text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none"
+            className="mt-2 w-full min-w-0 rounded-xl border border-field bg-ink px-4 py-3 text-sm text-cream placeholder:text-muted focus:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           />
         </label>
 
@@ -139,7 +139,7 @@ export default function QnaForm({
             maxLength={500}
             placeholder={c.writeBodyPlaceholder}
             /* resize-none — 손잡이를 끌어 칸을 늘리면 옆 칸과 폭이 어긋납니다. */
-            className="mt-2 w-full min-w-0 resize-none rounded-xl border border-line bg-ink px-4 py-3 text-sm leading-7 text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none"
+            className="mt-2 w-full min-w-0 resize-none rounded-xl border border-field bg-ink px-4 py-3 text-sm leading-7 text-cream placeholder:text-muted focus:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           />
         </label>
       </div>

@@ -24,11 +24,11 @@ export default function Footer({ d }: { d: Dictionary }) {
             <dl className="mt-6 space-y-1.5 text-xs leading-7 text-muted">
               <div className="flex gap-2">
                 <dt className="shrink-0 text-cream/60">{t.areaLabel}</dt>
-                <dd>{site.address}</dd>
+                <dd lang="ko">{site.address}</dd>
               </div>
               <div className="flex gap-2">
                 <dt className="text-cream/60">{t.ownerLabel}</dt>
-                <dd>{site.owner}</dd>
+                <dd lang="ko">{site.owner}</dd>
               </div>
               <div className="flex gap-2">
                 <dt className="text-cream/60">{t.phoneLabel}</dt>
