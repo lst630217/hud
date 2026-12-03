@@ -35,11 +35,13 @@ export default function Hero({ d }: { d: Dictionary }) {
       {/**
        * 사진을 눌러 글자를 띄우는 겹.
        *
-       * 아래쪽은 그대로 두고 가운데와 위를 옅게 했습니다. 사진의 금빛을
-       * 올려도 이 겹이 진하면 다 가라앉습니다. 제목 자리의 대비는
-       * 사진 쪽에서 왼쪽을 한 겹 더 눌러 지키고 있습니다.
+       * 복도 사진일 때는 가운데 0.54 / 위 0.32 로 옅게 두었습니다.
+       * 로비 사진으로 바꾸면서 천장 샹들리에가 화면 위쪽을 밝게 채워,
+       * 그 위에 올라간 본문 명암비가 3.45:1 까지 떨어졌습니다(기준 4.5).
+       * 인물과는 무관합니다 — 인물을 숨기고 재도 같은 값이었습니다.
+       * 0.72 / 0.58 로 올려 글을 지킵니다.
        */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.93)_0%,rgba(7,7,10,0.54)_45%,rgba(7,7,10,0.32)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.93)_0%,rgba(7,7,10,0.72)_45%,rgba(7,7,10,0.58)_100%)]" />
       <div
         className="absolute -top-32 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl"
         aria-hidden
@@ -51,21 +53,35 @@ export default function Hero({ d }: { d: Dictionary }) {
        * 배경이 투명한 누끼입니다. 바닥에 맞춰 세우므로 화면 높이가
        * 달라져도 발이 잘리거나 떠 보이지 않습니다.
        *
-       * 좁은 화면에서도 보여줍니다. 다만 글과 겹치면 안 되므로 아래
-       * 본문 쪽에 인물 폭만큼 오른쪽 여백을 줍니다. 겹쳐 놓고 투명도로
-       * 피하는 방법도 있지만, 그러면 인물도 글도 흐려집니다.
+       * 화면 폭에 따라 역할이 다릅니다.
        *
-       * 원본 해상도가 244px 밖에 안 되어 2.5배로 키워 넣었습니다.
-       * 그래서 **표시 폭을 300px 보다 크게 잡지 않습니다.** 큰 화면에서
-       * 더 키우고 싶으면 사진을 다시 받아야 합니다.
+       * 1024px 이상: 글 **옆에** 섭니다. 글 칸에 인물 폭만큼 오른쪽
+       * 여백이 있어 서로 닿지 않고, 그래서 밝게 둡니다.
+       *
+       * 1024px 미만: 글 **뒤로** 들어갑니다. 좁은 화면에서 옆에 세우면
+       * 글 칸이 그만큼 좁아져 제목이 세 줄로 깨지고 본문이 가늘게
+       * 흐릅니다. 대신 아래 가림막으로 눌러 글자가 읽히게 합니다.
+       *
+       * 크기는 **화면 높이(svh)** 로 정합니다. 가로폭(vw)이나 이 구역의
+       * 높이(%) 로 잡으면 창을 좁힐 때 인물이 같이 작아집니다. 좁은
+       * 화면에서 바라는 것은 "작아지는 것" 이 아니라 "글 뒤로 들어가는
+       * 것" 이므로, 가로폭이 바뀌어도 크기가 그대로여야 합니다.
+       *
+       * 화면 폭에 따라 단계를 나누지도 않습니다. 단계를 두면 창을
+       * 좁힐 때 그 지점마다 인물이 뚝 작아져서, 결국 "줄어든다" 는
+       * 같은 불만이 남습니다. 어느 폭에서든 같은 크기입니다.
+       *
+       * max-h-full 은 안전장치입니다. 아주 낮은 창에서 발이 잘리지
+       * 않게 막습니다.
        */}
       <div
         className="animate-hero-figure pointer-events-none absolute inset-y-0 right-0 z-[5] flex items-end justify-end"
         aria-hidden
       >
-        <Image
-          src={images.heroFigure.src}
-          alt=""
+        <div className="relative h-[72svh] max-h-full">
+          <Image
+            src={images.heroFigure.src}
+            alt=""
           width={images.heroFigure.width}
           height={images.heroFigure.height}
           /**
@@ -77,10 +93,26 @@ export default function Hero({ d }: { d: Dictionary }) {
            * 있습니다. 인물은 0.48초 뒤에 들어오므로 서두를 이유가
            * 없습니다. 대신 eager 로 두어 스크롤 전에 받아 둡니다.
            */
-          loading="eager"
-          sizes="(min-width: 1024px) 19rem, 36vw"
-          className="h-[44%] w-auto max-w-[36vw] object-contain object-bottom sm:h-[58%] sm:max-w-[32vw] lg:h-[80%] lg:max-w-[19rem]"
-        />
+            loading="eager"
+            sizes="(min-width: 1024px) 18rem, 14rem"
+            /**
+             * 좁은 화면에서는 **이미지 자체를** 어둡게 합니다.
+             *
+             * 처음에는 인물 상자 위에 어두운 겹을 덮었는데, 상자가
+             * 사진보다 넓어서 **화면 가운데에 직사각형 테두리가 그대로
+             * 드러났습니다.** 투명한 자리까지 같이 칠하기 때문입니다.
+             * brightness 는 화소에만 걸리므로 그런 자국이 남지 않습니다.
+             *
+             * 0.3 은 재서 정했습니다. 글이 드레스 위로 올라오면 명암비가
+             * 1.3:1 까지 떨어지는데, 이 값이면 플로팅 버튼에 가리는 한
+             * 줄을 빼고 모두 기준(4.5:1, 큰 글자 3:1)을 넘깁니다.
+             *
+             * 1024px 부터는 되돌립니다. 그 위에서는 글 칸에 오른쪽 여백이
+             * 있어 인물과 닿지 않으므로 누를 이유가 없습니다.
+             */
+            className="h-full w-auto object-contain object-bottom brightness-[0.3] lg:brightness-100"
+          />
+        </div>
       </div>
 
       <div className="container-page relative z-10 pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pr-[21rem] [@media(max-height:560px)]:pt-20 [@media(max-height:560px)]:pb-14">
@@ -102,7 +134,7 @@ export default function Hero({ d }: { d: Dictionary }) {
         </h1>
 
         <p
-          className="animate-rise mt-6 max-w-md pr-[26vw] text-base leading-8 text-cream/80 sm:mt-7 sm:pr-0 sm:text-lg sm:leading-9 xl:max-w-lg"
+          className="animate-rise mt-6 max-w-md text-base leading-8 text-cream/80 sm:mt-7 sm:text-lg sm:leading-9 xl:max-w-lg"
           style={{ animationDelay: "240ms" }}
         >
           {t.subTagline}
@@ -110,7 +142,7 @@ export default function Hero({ d }: { d: Dictionary }) {
 
         <div
           data-cta="hero"
-          className="animate-rise mt-9 flex flex-col gap-3 pr-[38vw] sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center sm:pr-[34vw] lg:pr-0"
+          className="animate-rise mt-9 flex flex-col gap-3 sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center"
           style={{ animationDelay: "360ms" }}
         >
           <a
@@ -145,7 +177,7 @@ export default function Hero({ d }: { d: Dictionary }) {
         </div>
 
         <dl
-          className="animate-rise mt-10 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-5 border-t border-cream/15 pt-7 pr-[38vw] sm:mt-14 sm:grid-cols-3 sm:gap-y-6 sm:pt-8 sm:pr-[34vw] lg:pr-0 [@media(max-height:560px)]:mt-7 [@media(max-height:560px)]:pt-5"
+          className="animate-rise mt-10 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-5 border-t border-cream/15 pt-7 sm:mt-14 sm:grid-cols-3 sm:gap-y-6 sm:pt-8 [@media(max-height:560px)]:mt-7 [@media(max-height:560px)]:pt-5"
           style={{ animationDelay: "480ms" }}
         >
           <div>
