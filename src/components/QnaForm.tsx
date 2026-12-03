@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { CONVERSIONS } from "@/lib/analytics";
 import type { Dictionary } from "@/lib/i18n";
 
 /**
@@ -63,6 +64,9 @@ export default function QnaForm({
 
       form.reset();
       setState("done");
+      // 전환 기록. 서버가 받아준 뒤에만 셉니다 — 누름이 아니라
+      // 실제로 올라간 글만 세야 숫자가 전화·카카오와 비교됩니다.
+      window.gtag?.("event", CONVERSIONS.qna, { placement: "qna-form" });
       // 방금 올린 글이 목록에 보이도록 서버에서 다시 받아옵니다.
       router.refresh();
     } catch {

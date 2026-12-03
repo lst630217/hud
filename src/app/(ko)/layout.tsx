@@ -1,6 +1,8 @@
 import type { Viewport } from "next";
 import "../globals.css";
 import { PRELOAD_FONTS } from "@/lib/fonts";
+import Analytics from "@/components/Analytics";
+import { analyticsIds } from "@/lib/analytics";
 import { buildMetadata } from "@/lib/i18n/metadata";
 
 export const metadata = buildMetadata("ko");
@@ -31,7 +33,10 @@ export default function KoLayout({ children }: LayoutProps<"/">) {
           <style>{`.reveal-hidden{opacity:1}`}</style>
         </noscript>
       </head>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        {children}
+        <Analytics ids={analyticsIds()} />
+      </body>
     </html>
   );
 }

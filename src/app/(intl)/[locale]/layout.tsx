@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import "../../globals.css";
 import { PRELOAD_FONTS } from "@/lib/fonts";
 import { getDictionary, isLocale, SUB_LOCALES } from "@/lib/i18n";
+import Analytics from "@/components/Analytics";
+import { analyticsIds } from "@/lib/analytics";
 import { buildMetadata } from "@/lib/i18n/metadata";
 
 /**
@@ -52,7 +54,10 @@ export default async function IntlLayout({
           <style>{`.reveal-hidden{opacity:1}`}</style>
         </noscript>
       </head>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        {children}
+        <Analytics ids={analyticsIds()} />
+      </body>
     </html>
   );
 }

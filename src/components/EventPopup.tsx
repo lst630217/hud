@@ -245,7 +245,7 @@ export default function EventPopup({ d }: { d: Dictionary }) {
             {promo.footnote}
           </p>
 
-          <div className="mt-7 flex flex-col gap-2.5">
+          <div data-cta="popup" className="mt-7 flex flex-col gap-2.5">
             <a
               href={site.phoneHref}
               onClick={() => close()}

@@ -13,6 +13,7 @@ import {
   QNA_PAGE_SIZE,
   QNA_COPY as c,
 } from "@/lib/qna";
+import { ogImage } from "@/lib/i18n/metadata";
 import { site } from "@/lib/site";
 
 const d = getDictionary("ko");
@@ -36,6 +37,13 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     title: `${c.title} | ${d.brand.seoName}`,
     description: c.description,
+    images: [ogImage("ko")],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${c.title} | ${d.brand.seoName}`,
+    description: c.description,
+    images: [ogImage("ko").url],
   },
   robots: {
     index: true,

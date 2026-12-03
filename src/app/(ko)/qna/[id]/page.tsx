@@ -12,6 +12,7 @@ import {
   QNA_COPY as c,
   type QnaItem,
 } from "@/lib/qna";
+import { ogImage } from "@/lib/i18n/metadata";
 import { site } from "@/lib/site";
 
 const d = getDictionary("ko");
@@ -70,6 +71,13 @@ export async function generateMetadata({
       locale: "ko_KR",
       title: `${title} | ${d.brand.seoName}`,
       description: snippet(item),
+      images: [ogImage("ko")],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${d.brand.seoName}`,
+      description: snippet(item),
+      images: [ogImage("ko").url],
     },
     robots: {
       index: true,
@@ -138,12 +146,10 @@ function jsonLd(item: QnaItem) {
 }
 
 /**
- * 일부러 Suspense 로 감싸지 않습니다.
+ * 글을 찾고 없으면 notFound() 를 부릅니다.
  *
- * 바깥 틀을 미리 내보내면 그 순간 응답 코드가 200 으로 확정됩니다.
- * 그러면 없는 글 주소도 200 을 돌려주는 소프트 404 가 되고, 구글은
- * 이것을 품질 문제로 봅니다. 여기서는 글을 먼저 찾고 없으면 notFound()
- * 로 진짜 404 를 내보냅니다. 그 대가로 이 경로는 매 요청 렌더됩니다.
+ * 여기서 나오는 것은 **진짜 404 가 아니라 200 + noindex** 입니다.
+ * 왜 그런지는 이 파일 맨 아래 QnaDetailPage 의 주석에 적어 두었습니다.
  */
 async function QnaArticle({
   params,
@@ -226,13 +232,43 @@ async function QnaArticle({
   );
 }
 
+/**
+ * 없는 글 주소가 404 가 아니라 **200 + noindex** 입니다.
+ *
+ * 고쳐 보려다 막혔습니다. 다음 사람이 같은 길을 또 파지 않도록
+ * 무엇을 해 봤는지 적어 둡니다.
+ *
+ *  1. 아래 Suspense 를 걷어냄 → 빌드가 "uncached or runtime data during
+ *     prerendering" 으로 실패.
+ *  2. `export const instant = false` → 빌드는 통과하지만 그대로 200.
+ *     이 선언은 **내비게이션 검증을 끄는 것**이지 경로를 동적으로
+ *     만들지 않습니다(instant.md).
+ *  3. 2 + 페이지 최상단에서 `await connection()` → 역시 200.
+ *     응답에 `x-nextjs-prerender: 1` 이 그대로 붙습니다.
+ *
+ * 막히는 이유: cacheComponents 는 요청 때 할 일 **주변의 정적인 부분을
+ * 항상 미리 만듭니다.** 여기서 미리 만들어지는 껍데기는 이 페이지가
+ * 아니라 루트 레이아웃의 <html>/<head>/<body> 라서, 이 파일에서 무엇을
+ * 해도 막을 수 없습니다. 한 바이트가 먼저 나가는 순간 200 이 굳습니다.
+ * cacheComponents 에는 `dynamic = "force-dynamic"` 에 해당하는 탈출구가
+ * 없습니다(migrating-to-cache-components.md 에서 없앴습니다).
+ *
+ * 남은 길은 둘뿐입니다. (가) cacheComponents 를 끈다 — 게시판·홈의
+ * 렌더 방식을 전부 다시 봐야 합니다. (나) middleware 에서 주소를
+ * 미리 걸러 404 를 낸다 — 글 목록을 알아야 하므로 /qna/* 매 요청마다
+ * 질의가 한 번 더 붙습니다.
+ *
+ * 그때까지는 noindex 가 방어입니다. notFound() 가 자동으로 붙여 주고
+ * 위 generateMetadata 도 따로 선언해 둡니다. 구글이 색인하지는 않지만
+ * 소프트 404 로 기록되는 것은 그대로입니다.
+ */
 export default function QnaDetailPage({ params }: PageProps<"/qna/[id]">) {
   return (
     <QnaShell>
       <Suspense
         fallback={
           <Section id="qna-detail">
-            <p className="text-base leading-8 text-muted">불러오는 중…</p>
+            <p className="text-base leading-8 text-muted">{c.loading}</p>
           </Section>
         }
       >

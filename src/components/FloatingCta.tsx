@@ -13,7 +13,10 @@ export default function FloatingCta({ d }: { d: Dictionary }) {
   const labelClass ="max-w-0 overflow-hidden text-base font-bold whitespace-nowrap opacity-0 transition-all duration-300 lg:group-hover:max-w-[10rem] lg:group-hover:opacity-100";
 
   return (
-    <div className="pb-safe pointer-events-none fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3.5 sm:right-6 sm:bottom-6">
+    <div
+      data-cta="floating"
+      className="pb-safe pointer-events-none fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3.5 sm:right-6 sm:bottom-6"
+    >
       <a
         href={site.phoneHref}
         aria-label={`${d.floating.call} ${site.phone}`}

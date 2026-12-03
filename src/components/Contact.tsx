@@ -22,7 +22,7 @@ export default function Contact({ d }: { d: Dictionary }) {
 
       <div className="mt-14 grid min-w-0 gap-8 [&>*]:min-w-0 lg:grid-cols-[1fr_1.1fr]">
         <Reveal>
-          <div className="flex h-full flex-col gap-4">
+          <div data-cta="contact" className="flex h-full flex-col gap-4">
             <div className="relative aspect-3/2 overflow-hidden rounded-2xl border border-line">
               <Image
                 src={images.serving.src}

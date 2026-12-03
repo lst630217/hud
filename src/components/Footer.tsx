@@ -1,10 +1,12 @@
 import Link from "next/link";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import { localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 export default function Footer({ d }: { d: Dictionary }) {
   const t = d.footer;
+  /** 헤더와 같은 이유로 절대 경로로 적습니다. Header.tsx 의 주석 참고. */
+  const home = localePath(d.locale as Locale);
 
   return (
     <footer className="border-t border-line bg-ink">
@@ -32,6 +34,7 @@ export default function Footer({ d }: { d: Dictionary }) {
                 <dt className="text-cream/60">{t.phoneLabel}</dt>
                 <dd>
                   <a
+                    data-cta="footer"
                     href={site.phoneHref}
                     className="inline-flex min-h-11 items-center hover:text-gold"
                   >
@@ -62,7 +65,7 @@ export default function Footer({ d }: { d: Dictionary }) {
               {d.nav.map((item) => (
                 <li key={item.href}>
                   <a
-                    href={item.href}
+                    href={`${home}${item.href}`}
                     className="inline-flex min-h-11 min-w-11 items-center text-sm text-cream/80 transition-colors hover:text-gold"
                   >
                     {item.label}

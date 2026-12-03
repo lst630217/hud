@@ -95,6 +95,25 @@ src/
 | `NEXT_PUBLIC_KAKAO_URL` | 카톡문의 버튼 링크 | 권장 |
 | `NEXT_PUBLIC_SITE_URL` | canonical / OG / sitemap 기준 도메인 | 권장 |
 | `INQUIRY_WEBHOOK_URL` | 문의 접수 시 슬랙·디스코드 알림 | 선택 |
+| `GA_MEASUREMENT_ID` | Google Analytics 4 측정 ID (`G-…`) | 권장 |
+| `NAVER_ANALYTICS_ID` | 네이버 애널리틱스 ID | 선택 |
+
+### 전환 측정
+
+값을 넣으면 아래 네 가지가 GA4 이벤트로 기록됩니다. GA4 에서 같은 이름을
+"주요 이벤트" 로 표시하면 전환으로 집계됩니다. **이름을 바꾸면 그동안 쌓인
+기록과 끊기므로 바꾸지 마세요** (`src/lib/analytics.ts` 의 `CONVERSIONS`).
+
+| 이벤트 | 언제 | 매개변수 `placement` |
+| --- | --- | --- |
+| `contact_call` | `tel:` 링크 클릭 | header / contact / floating / popup / footer |
+| `contact_kakao` | 카카오톡 링크 클릭 | header / contact / floating / popup |
+| `contact_sms` | `sms:` 링크 클릭 | contact |
+| `qna_submit` | 게시판 글이 실제로 등록됨 | qna-form |
+
+클릭은 컴포넌트마다 `onClick` 을 달지 않고 문서 전체에서 한 번에 받습니다
+(`src/components/Analytics.tsx`). 전화번호 버튼이 다섯 군데에 있어서, 새로
+하나 더 만들어도 기록이 빠지지 않게 하기 위해서입니다.
 
 Vercel에서는 Project → Settings → Environment Variables 에 동일하게 등록합니다.
 

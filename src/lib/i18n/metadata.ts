@@ -9,6 +9,27 @@ import {
 import { site } from "@/lib/site";
 
 /**
+ * 공유 카드 이미지.
+ *
+ * 라우트 그룹으로 루트 레이아웃을 나누면서 app/opengraph-image.jpg 규약이
+ * 자동으로 붙지 않아 og:image 가 비어 있었습니다. 명시적으로 선언합니다.
+ *
+ * **하위 페이지도 각자 선언해야 합니다.** 규약이 안 붙는 것은 홈만의
+ * 문제가 아니라 이 라우트 그룹 전체의 문제입니다. 실제로 /qna 와
+ * /qna/<글> 이 og:image 없이 나가고 있었습니다. 여기 한 곳에서
+ * 만들어 쓰면 다음에 페이지를 더해도 같은 실수를 반복하지 않습니다.
+ */
+export function ogImage(locale: Locale) {
+  const d = getDictionary(locale);
+  return {
+    url: "/opengraph-image.jpg",
+    width: 1200,
+    height: 630,
+    alt: `${d.brand.seoName} — ${d.meta.titleSuffix}`,
+  };
+}
+
+/**
  * 언어별 메타데이터.
  *
  * canonical 은 해당 언어 URL 을 가리키고, alternates.languages 로
@@ -22,18 +43,7 @@ export function buildMetadata(locale: Locale): Metadata {
   const title = d.meta.title;
   const description = d.meta.description.replace("{phone}", site.phone);
 
-  /**
-   * 공유 카드 이미지.
-   *
-   * 라우트 그룹으로 루트 레이아웃을 나누면서 app/opengraph-image.jpg 규약이
-   * 자동으로 붙지 않아 og:image 가 비어 있었습니다. 명시적으로 선언합니다.
-   */
-  const ogImage = {
-    url: "/opengraph-image.jpg",
-    width: 1200,
-    height: 630,
-    alt: `${d.brand.seoName} — ${d.meta.titleSuffix}`,
-  };
+  const shareImage = ogImage(locale);
 
   return {
     metadataBase: new URL(site.url),
@@ -53,13 +63,13 @@ export function buildMetadata(locale: Locale): Metadata {
       siteName: d.brand.seoName,
       title,
       description,
-      images: [ogImage],
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [ogImage],
+      images: [shareImage],
     },
     robots: {
       index: true,

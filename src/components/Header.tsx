@@ -3,10 +3,24 @@
 import { useEffect, useState } from "react";
 import LanguageSelect from "@/components/LanguageSelect";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import { localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 export default function Header({ d }: { d: Dictionary }) {
+  /**
+   * 메뉴는 **절대 경로 + 앵커** 로 적습니다 (`/#about`, `/ja#about`).
+   *
+   * 예전에는 `#about` 처럼 앵커만 적었습니다. 홈에서는 멀쩡했지만,
+   * 같은 헤더를 쓰는 게시판(/qna, /qna/<글>)에는 그런 id 가 없어
+   * 메뉴 다섯 개와 로고가 전부 아무 데도 가지 않는 링크였습니다.
+   * 색인된 주소 대부분이 게시판 글이라, 순위를 받아야 하는 홈으로
+   * 신호를 전혀 보내지 못하고 있었습니다.
+   *
+   * 절대 경로로 적으면 홈에서든 게시판에서든 같은 링크 하나로
+   * 동작합니다. 홈에서의 부드러운 이동은 SmoothScroll 이 같은
+   * 경로인 것을 보고 가로채 줍니다.
+   */
+  const home = localePath(d.locale as Locale);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -38,8 +52,14 @@ export default function Header({ d }: { d: Dictionary }) {
         * 일본어·중국어는 메뉴 라벨이 길어 72rem 안에서는 1~2px 차이로
         * 버튼이 눌리며 전화번호가 두 줄로 접힙니다.
         */}
-      <div className="container-page flex h-16 items-center justify-between sm:h-20 lg:h-24 xl:max-w-[82rem] 2xl:max-w-[90rem]">
-        <a href="#top" className="flex min-h-11 shrink-0 items-baseline gap-2 whitespace-nowrap">
+      <div
+        data-cta="header"
+        className="container-page flex h-16 items-center justify-between sm:h-20 lg:h-24 xl:max-w-[82rem] 2xl:max-w-[90rem]"
+      >
+        <a
+          href={`${home}#top`}
+          className="flex min-h-11 shrink-0 items-baseline gap-2 whitespace-nowrap"
+        >
           <span className="font-serif text-xl font-bold tracking-tight text-cream sm:text-2xl">
             {d.brand.name}
           </span>
@@ -52,7 +72,7 @@ export default function Header({ d }: { d: Dictionary }) {
           {d.nav.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={`${home}${item.href}`}
               className="text-sm whitespace-nowrap text-cream/80 transition-colors hover:text-gold"
             >
               {item.label}
@@ -124,7 +144,7 @@ export default function Header({ d }: { d: Dictionary }) {
             {d.nav.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={`${home}${item.href}`}
                 onClick={() => setOpen(false)}
                 className="border-b border-line/60 py-4 text-sm text-cream/90 last:border-b-0"
               >
