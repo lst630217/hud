@@ -68,15 +68,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   /**
    * 문의 게시판.
    *
-   * 공개된 글만 담깁니다. Supabase 가 꺼져 있으면 빈 배열이 와서 홈
-   * 세 개만 남습니다 — 사이트맵이 깨지지 않습니다.
+   * 공개된 글만 담깁니다. 0건이면 아래에서 빌드를 멈춥니다.
    *
    * 게시판은 한국어 전용이라 hreflang 대체 주소를 달지 않습니다.
    * 번역본이 없는데 alternate 를 선언하면 거짓말이 됩니다.
    */
   const qna = await listQna(1000);
-  const board = qna.length
-    ? [
+
+  /**
+   * 글이 하나도 없으면 **빌드를 멈춥니다.**
+   *
+   * 전에는 조용히 빈 배열을 썼습니다. 그러면 /qna 와 글 주소 16개가
+   * 사이트맵에서 통째로 빠지는데 — 20개 중 17개, 85% 입니다 — 빌드는
+   * 성공으로 끝나서 아무도 모릅니다.
+   *
+   * 가상의 위험이 아닙니다. 인수인계 문서에 "배포본 게시판이 총 0개로
+   * 나왔다" 가 적혀 있습니다. 배포 중에 Supabase 가 한 번 흔들리면
+   * 그날 사이트맵이 그렇게 나갑니다.
+   *
+   * 정상 운영에서 게시판이 0건인 상황은 없습니다. 조용히 85% 를 잃는
+   * 것보다 배포가 멈추는 쪽이 낫습니다.
+   */
+  if (!qna.length) {
+    throw new Error(
+      "[sitemap] 공개된 문의글이 0건입니다. Supabase 설정값(SUPABASE_URL / " +
+        "SUPABASE_PUBLISHABLE_KEY)을 확인하세요. 이대로 내보내면 사이트맵에서 " +
+        "/qna 와 글 주소가 전부 빠집니다.",
+    );
+  }
+
+  const board = [
         {
           url: `${site.url}/qna`,
           lastModified: new Date(qna[0].createdAt),
@@ -91,9 +112,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           lastModified: new Date(item.answeredAt ?? item.createdAt),
           changeFrequency: "monthly" as const,
           priority: 0.6,
-        })),
-      ]
-    : [];
+    })),
+  ];
 
   return [...home, ...board];
 }

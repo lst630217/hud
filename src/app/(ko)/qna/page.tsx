@@ -201,7 +201,7 @@ export default function QnaListPage({ searchParams }: PageProps<"/qna">) {
     <QnaShell>
       <Section id="qna">
         <SectionHeading
-        as="h1"
+          as="h1"
           eyebrow={c.eyebrow}
           title={c.title}
           description={c.description}

@@ -1,5 +1,6 @@
 import "./globals.css";
 import NotFoundBody from "@/components/NotFoundBody";
+import { site } from "@/lib/site";
 import { PRELOAD_FONTS } from "@/lib/fonts";
 
 /**
@@ -19,6 +20,14 @@ import { PRELOAD_FONTS } from "@/lib/fonts";
  * 연락처만 둡니다.
  */
 export const metadata = {
+  /**
+   * 이 파일은 루트 레이아웃을 건너뛰므로 buildMetadata() 가 넣어 주는
+   * metadataBase 를 물려받지 못합니다. 그런데 app/opengraph-image.jpg
+   * 규약은 그대로 붙어서, 베이스 없는 절대 주소가 만들어집니다 —
+   * 실제로 og:image 가 http://localhost:3000 을 가리키고 있었습니다.
+   * Vercel 에서는 VERCEL_URL(프리뷰 도메인)로 떨어질 수 있어 더 나쁩니다.
+   */
+  metadataBase: new URL(site.url),
   title: "페이지를 찾을 수 없습니다 | 해운대 고구려 룸싸롱",
   robots: { index: false, follow: false },
 };

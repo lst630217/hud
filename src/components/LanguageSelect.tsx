@@ -94,6 +94,8 @@ export default function LanguageSelect({
                 <a
                   href={localePath(locale)}
                   hrefLang={d.htmlLang}
+                  // 라벨 글자의 언어. LanguageSwitcher 주석 참고.
+                  lang={d.htmlLang}
                   aria-current={active ? "true" : undefined}
                   className={`flex items-center justify-between gap-2 px-4 py-3 text-sm transition-colors ${
                     active

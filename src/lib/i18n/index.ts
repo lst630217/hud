@@ -11,6 +11,9 @@ export const LOCALES = ["ko", "ja", "zh"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /** 기본 언어를 제외한 목록 — [locale] 라우트의 generateStaticParams 에 씁니다. */
+/** `/[locale]` 이 받는 언어. 한국어는 루트가 맡으므로 빠집니다. */
+export type SubLocale = Exclude<Locale, typeof DEFAULT_LOCALE>;
+
 export const SUB_LOCALES = LOCALES.filter(
   (l): l is Exclude<Locale, "ko"> => l !== DEFAULT_LOCALE,
 );
@@ -25,7 +28,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = { ko, ja, zh };
  * canonical 이 `/` 를 가리켜 색인 피해는 거의 없었지만, 사이트맵에도
  * 링크에도 없는 주소가 200 을 내는 것은 그 자체로 군더더기입니다.
  */
-export function isSubLocale(value: string): value is Locale {
+export function isSubLocale(value: string): value is SubLocale {
   return (SUB_LOCALES as readonly string[]).includes(value);
 }
 

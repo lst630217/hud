@@ -22,6 +22,10 @@ export default function LanguageSwitcher({
             key={locale}
             href={localePath(locale)}
             hrefLang={getDictionary(locale).htmlLang}
+            /* hrefLang 은 "가리키는 문서" 의 언어입니다. 버튼 글자("한국어",
+               "日本語")의 언어는 lang 으로 따로 밝혀야 합니다. 없으면
+               일본어 페이지에서 "한국어" 가 일본어로 세어집니다. */
+            lang={getDictionary(locale).htmlLang}
             aria-current={active ? "true" : undefined}
             className={`inline-flex min-h-11 items-center rounded-full px-3 text-[11px] font-medium transition-colors ${
               active ? "bg-gold/15 text-gold" : "text-cream/55 hover:text-cream"
