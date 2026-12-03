@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import QnaShell from "@/components/QnaShell";
 import Section from "@/components/Section";
 import { getDictionary } from "@/lib/i18n";
+import { parseQnaId } from "@/lib/qna-id";
 import {
   getQna,
   qnaDate,
@@ -17,34 +18,13 @@ import { site } from "@/lib/site";
 
 const d = getDictionary("ko");
 
-/** "/qna/12" 와 "/qna/12-질문-내용" 둘 다 받습니다. 그 외에는 없는 글. */
-function parseId(raw: string) {
-  /**
-   * 앞의 숫자로만 글을 찾습니다. 뒤 슬러그는 읽는 사람을 위한 것이라
-   * 질문 문구가 바뀌어도 예전 주소가 깨지지 않습니다.
-   *
-   * 실제로 퍼져 있는 주소는 `/qna/205-명절에도-하나요` 꼴입니다.
-   * 아래 꼴이 모두 205 로 들어오는 것을 확인했습니다.
-   *   205 / 205-명절에도-하나요 / 205- / 205%2D%EB%AA%85...
-   * `205x`, `-205`, `0205` 는 NaN 이고 부르는 쪽에서 DB 를 거치지 않고
-   * "없는 글" 로 갑니다.
-   *
-   * **decodeURIComponent 를 감싸는 이유.** `%E0%A4%A` 처럼 끊긴
-   * 퍼센트 열은 URIError 를 던집니다. 감싸지 않으면 404 가 아니라
-   * 500 입니다. 스캐너와 깨진 링크가 실제로 이런 주소를 때립니다.
-   */
-  let decoded: string;
-  try {
-    decoded = decodeURIComponent(raw);
-  } catch {
-    return NaN;
-  }
-  // 앞에 0 을 허용하지 않습니다. `/qna/0205` 와 `/qna/205` 가 같은 글을
-  // 두 주소로 열어 주던 것을 막습니다. canonical 이 이미 색인 중복은
-  // 막고 있었지만, 열리는 주소 자체를 하나로 두는 편이 깔끔합니다.
-  const m = /^(0|[1-9]\d*)(?:-.*)?$/.exec(decoded);
-  return m ? Number(m[1]) : NaN;
-}
+/**
+ * 번호를 뽑는 규칙은 `@/lib/qna-id` 한 곳에 있습니다.
+ *
+ * 미들웨어가 같은 판단을 해야 하기 때문입니다. 양쪽에 따로 적으면
+ * 한쪽만 고쳐져 어긋나고, 그러면 미들웨어가 404 를 낸 글을 페이지는
+ * 열 수 있다고 보거나 그 반대가 됩니다.
+ */
 
 /** 설명문은 답변을 우선 쓰고, 아직 없으면 질문으로 채웁니다. */
 function snippet(item: QnaItem) {
@@ -58,17 +38,16 @@ export async function generateMetadata({
   params,
 }: PageProps<"/qna/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const found = await getQna(parseId(id));
+  const found = await getQna(parseQnaId(id));
   const item = found.status === "ok" ? found.item : null;
 
   /**
    * 없는 글은 색인하지 않습니다.
    *
-   * cacheComponents 를 켜면 동적 경로가 바깥 틀을 먼저 내보내므로
-   * 응답 코드가 200 으로 확정됩니다. 즉 없는 주소에 진짜 404 를
-   * 돌려줄 수가 없습니다(dynamic·dynamicParams 설정도 이 옵션과
-   * 함께 쓸 수 없습니다). 대신 noindex 를 달아 검색엔진이 빈 페이지를
-   * 결과에 올리지 않게 합니다. 사람에게는 "없는 글" 화면이 보입니다.
+   * 없는 주소는 보통 미들웨어가 먼저 404 로 보냅니다. 여기까지 오는
+   * 경우는 **미들웨어가 조회에 실패해 통과시킨 요청**입니다. 그때는
+   * 글이 없는지 아닌지 알 수 없으므로 404 로 보내지 않고, noindex 를
+   * 달아 검색엔진이 이 화면을 색인에 올리지 않게 합니다.
    */
   if (!item) {
     /**
@@ -201,7 +180,7 @@ async function QnaArticle({
   params: PageProps<"/qna/[id]">["params"];
 }) {
   const { id } = await params;
-  const found = await getQna(parseId(id));
+  const found = await getQna(parseQnaId(id));
 
   /**
    * "없는 글" 과 "조회 실패" 를 가려서 다룹니다.
@@ -314,41 +293,44 @@ async function QnaArticle({
 }
 
 /**
- * 없는 글 주소가 404 가 아니라 **200 + noindex** 입니다.
+ * 없는 글 주소는 **미들웨어가 404 로 보냅니다.**
  *
- * 고쳐 보려다 막혔습니다. 다음 사람이 같은 길을 또 파지 않도록
- * 무엇을 해 봤는지 적어 둡니다.
+ * 이 파일 안에서는 낼 수 없습니다. 그 전제를 세 번 틀렸으니 무엇이
+ * 사실인지 적어 둡니다.
  *
- *  1. 아래 Suspense 를 걷어냄 → 빌드가 "uncached or runtime data during
+ * 렌더 단계로는 안 됩니다. 아래 세 가지를 해 봤습니다.
+ *  1. Suspense 를 걷어냄 -> 빌드가 "uncached or runtime data during
  *     prerendering" 으로 실패.
- *  2. `export const instant = false` → 빌드는 통과하지만 그대로 200.
+ *  2. `export const instant = false` -> 빌드는 통과하지만 그대로 200.
  *     이 선언은 **내비게이션 검증을 끄는 것**이지 경로를 동적으로
  *     만들지 않습니다(instant.md).
- *  3. 2 + 페이지 최상단에서 `await connection()` → 역시 200.
+ *  3. 2 + 최상단에서 `await connection()` -> 역시 200.
  *     응답에 `x-nextjs-prerender: 1` 이 그대로 붙습니다.
  *
- * 막히는 이유: cacheComponents 는 요청 때 할 일 **주변의 정적인 부분을
- * 항상 미리 만듭니다.** 여기서 미리 만들어지는 껍데기는 이 페이지가
- * 아니라 루트 레이아웃의 <html>/<head>/<body> 라서, 이 파일에서 무엇을
- * 해도 막을 수 없습니다. 한 바이트가 먼저 나가는 순간 200 이 굳습니다.
- * cacheComponents 에는 `dynamic = "force-dynamic"` 에 해당하는 탈출구가
- * 없습니다(migrating-to-cache-components.md 에서 없앴습니다).
+ * 막히는 이유는 `(ko)/layout.tsx` 가 metadata 를 **정적 export** 로
+ * 들고 있어서입니다. Next 가 페이지를 기다릴 필요가 없으니 PPR
+ * 껍데기를 먼저 내보내고, 그 순간 200 이 굳습니다.
  *
- * **불가능한 것은 아닙니다.** 위 세 시도가 전부 렌더 단계를 건드렸고,
- * 바꿔야 하는 곳은 그 앞입니다. generateMetadata 는 첫 바이트보다
- * 먼저 돌아서, 거기서 notFound() 를 던지면 진짜 404 가 나갑니다.
- * 같은 저장소에 동작하는 예가 있습니다 — /en 이 404 로 나오는 것은
- * (intl)/[locale]/layout.tsx 의 generateMetadata 가 그렇게 하기
- * 때문입니다.
+ * 한때 "그러면 generateMetadata 에서 던지면 된다" 고 적어 두었는데
+ * **그것도 틀렸습니다.** `(intl)/[locale]` 에서 404 가 나왔던 것은
+ * 거기가 **루트 레이아웃**이라 <html> 첫 바이트보다 먼저 확정돼야
+ * 했기 때문입니다. 이 페이지의 generateMetadata 는 껍데기가 나간
+ * 뒤에 돌아서 늦습니다.
  *
- * **선행 조건이던 getQna 구분은 끝났습니다.** 이제 "없는 글"(missing)
- * 과 "조회 실패"(error)가 갈리고 react 의 cache() 로 감싸 두어 질의도
- * 요청당 한 번입니다. 남은 것은 404 를 라우팅 단계로 옮기는 일이고,
- * 미들웨어 rewrite 안이 보고서에 있습니다.
+ * 그보다 더 전에는 "상태 코드와 서버 렌더 중 하나만 고를 수 있다" 고
+ * 결론 내려 두었습니다. 그것도 거짓이었습니다. 둘 다 됩니다.
  *
- * 그때까지는 noindex 가 방어입니다. 위 generateMetadata 가 물려받는
- * 메타데이터까지 끊어 두었으므로, 적어도 홈 canonical 은 더럽히지
- * 않습니다.
+ * 그래서 결정을 **라우팅 단계**로 옮겼습니다(src/middleware.ts).
+ * 미들웨어는 첫 바이트보다 먼저 돌므로, 맞는 라우트가 없는 경로로
+ * rewrite 하면 global-not-found 가 404 와 함께 완전한 한국어 화면으로
+ * 나갑니다. 선행 조건은 getQna 가 "없는 글" 과 "조회 실패" 를 가르는
+ * 것이었고 그쪽도 끝났습니다 — 조회가 실패한 날에는 미들웨어가
+ * 통과시켜서, 정상 글이 404 가 되는 대신 이 페이지의 "불러오지
+ * 못했습니다" 화면이 나갑니다.
+ *
+ * 아래 generateMetadata 의 noindex 는 그대로 둡니다. 미들웨어가
+ * 조회에 실패해 통과시킨 요청이 여기까지 오기 때문입니다. 물려받는
+ * 메타데이터까지 끊어 두었으므로 홈 canonical 도 더럽히지 않습니다.
  */
 export default function QnaDetailPage({ params }: PageProps<"/qna/[id]">) {
   return (

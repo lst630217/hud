@@ -29,7 +29,11 @@ export const metadata = {
    */
   metadataBase: new URL(site.url),
   title: "페이지를 찾을 수 없습니다 | 해운대 고구려 룸싸롱",
-  robots: { index: false, follow: false },
+  /* robots 는 적지 않습니다. Next 가 404 응답에 noindex 를 이미 넣어서,
+     같이 선언하면 <meta name="robots"> 가 두 개 나갑니다 — 실측으로
+     /foobar 와 /qna/999999 에 noindex 와 noindex, nofollow 둘이
+     붙었습니다. 둘 중 무엇을 따를지는 규정에 없습니다. 404 는 상태
+     코드 자체가 색인을 막으므로 Next 가 넣는 쪽으로 충분합니다. */
 };
 
 export default function GlobalNotFound() {
