@@ -10,7 +10,7 @@ type SplitRowProps = {
   label: string;
   title: string;
   body: string;
-  /** 번호 뒤에 흐리게 깔 인물 사진. 없으면 깔지 않습니다. */
+  /** 세로로 긴 인물 사진. 좁은 화면에서는 이 카드의 사진이 됩니다. */
   figure?: ImageSlot;
 };
 
@@ -21,7 +21,14 @@ type SplitRowProps = {
  * 방향을 번갈아 둡니다. 업장 사진이 화면의 24% 에서 절반 이상으로
  * 커지고, 같은 모양이 반복되지 않습니다.
  *
- * 좁은 화면에서는 사진 아래에 글이 오는 한 줄짜리로 접힙니다.
+ * 화면 폭에 따라 사진이 **두 가지로** 쓰입니다.
+ *
+ * - 1024px 미만: 인물 사진이 글 옆에 서고, 넓은 룸 사진은 내립니다.
+ *   룸 사진을 위에 얹고 그 아래 글, 그 옆에 인물까지 넣으면 카드
+ *   하나가 세로로 너무 길어집니다. 좁은 화면에서는 한 카드에 사진
+ *   하나만 둡니다.
+ * - 1024px 이상: 넓은 룸 사진이 주인공이고, 인물은 글 칸 오른쪽
+ *   빈자리에 흐리게 깔립니다. 폭은 태블릿 144px, 1280px 부터 192px.
  */
 export default function SplitRow({
   image,
@@ -34,15 +41,27 @@ export default function SplitRow({
 }: SplitRowProps) {
   const imageRight = index % 2 === 1;
 
+  /**
+   * 좁은 화면에서 인물 사진을 오른쪽에 둘지.
+   *
+   * 01·03 은 오른쪽, 02 는 왼쪽입니다. 위 `imageRight`(넓은 룸 사진)와
+   * **반대 차례**인데 일부러 그렇습니다. 좁은 화면에서는 룸 사진을
+   * 내리므로 두 값이 한 화면에 같이 나오지 않습니다.
+   */
+  const figureRight = index % 2 === 0;
+
   return (
     <Reveal>
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-14">
         {/* 원본 3:2 그대로 두면 한 줄이 500px 를 넘깁니다. 가로로 조금 더
-            넓게 잘라 인상은 유지하면서 세로를 줄입니다. */}
+            넓게 잘라 인상은 유지하면서 세로를 줄입니다.
+
+            인물 사진이 있는 카드는 좁은 화면에서 이 사진을 내립니다.
+            없으면 그대로 둡니다 — 내렸다가는 사진 없는 카드가 됩니다. */}
         <div
           className={`relative aspect-[16/10] overflow-hidden rounded-3xl lg:col-span-7 ${
-            imageRight ? "lg:order-2" : ""
-          }`}
+            figure ? "hidden lg:block" : ""
+          } ${imageRight ? "lg:order-2" : ""}`}
         >
           <Image
             src={image.src}
@@ -69,7 +88,7 @@ export default function SplitRow({
           {/* 사진이 보이는 폭에서만 글을 비켜 둡니다. */}
           {figure ? (
             /**
-             * 번호 뒤에 깔리는 인물.
+             * 1024px 이상에서 번호 뒤에 깔리는 인물.
              *
              * 글자 위에 올리지 않는 것이 먼저입니다. 처음에는 번호 뒤
              * 왼쪽에 두었는데 제목이 얼굴을 가로질렀습니다. 글이 왼쪽에서
@@ -80,21 +99,27 @@ export default function SplitRow({
              * 양옆을 버려서 쓰는 화소가 절반으로 줄고 흐릿해집니다.
              *
              * 투명도는 0.55. 0.17 로 깔았더니 어두운 실루엣만 남아 어떤
-             * 사진인지 알아볼 수 없었습니다. 글자와 겹치지 않는 자리이므로
-             * 이만큼 올려도 읽는 데 지장이 없습니다.
+             * 사진인지 알아볼 수 없었습니다. 여기서는 룸 사진이 주인공이라
+             * 인물을 배경으로 눌러 둡니다. 좁은 화면 쪽은 사진이 이 카드의
+             * 주인공이므로 아래에서 투명도 없이 그대로 보여줍니다.
              *
              * 위아래 끝만 서서히 지워(mask) 잘린 네모로 보이지 않게 합니다.
              *
              * sizes 를 표시 폭(12rem)보다 크게 적습니다. 그대로 두면
              * 브라우저가 192px 짜리를 받아 와 2배 화면에서 흐려집니다.
              *
-             * 1280px 이상에서만 보여줍니다. 그 아래에서는 글 칸이
-             * 사진 폭(192px)을 빼고 나면 너무 좁아, 일본어처럼 잘 끊기지
-             * 않는 글이 칸 밖으로 밀려 나갔습니다. 글 쪽에는 사진 폭만큼
-             * 오른쪽 여백을 줍니다.
+             * 1024~1279px 에서는 폭을 144px 로 줄입니다. 한때 이 구간을
+             * 통째로 껐었습니다 — 192px 를 그대로 두니 글 칸이 너무 좁아
+             * 일본어처럼 잘 끊기지 않는 글이 칸 밖으로 밀려 나갔습니다.
+             * 48px 을 덜어내면 넘치지 않습니다. 글 쪽 오른쪽 여백도
+             * 사진 폭에 맞춰 lg 160px / xl 208px 로 나눠 둡니다.
+             *
+             * **여백을 사진 폭보다 좁히지 마세요.** 글이 사진 위로 올라탑니다.
+             * 바꿀 때는 ko·ja·zh 를 1024·1100·1180·1279px 에서 다시 재세요
+             * (`.staging/tablet-check.mjs`). 중국어보다 일본어가 먼저 넘칩니다.
              */
             <div
-              className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-48 overflow-hidden rounded-2xl opacity-55 xl:block"
+              className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden overflow-hidden rounded-2xl opacity-55 lg:block lg:w-36 xl:w-48"
               style={{
                 maskImage:
                   "linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)",
@@ -108,22 +133,64 @@ export default function SplitRow({
                 alt=""
                 width={figure.width}
                 height={figure.height}
-                sizes="(min-width: 1280px) 24rem, 1px"
+                sizes="(min-width: 1024px) 24rem, 1px"
                 className="h-full w-full object-cover object-[center_22%]"
               />
             </div>
           ) : null}
 
-          <p className="relative z-10 font-serif text-4xl leading-none text-gold/70 sm:text-5xl xl:pr-52">
-            {label}
-          </p>
-          <h3 className="relative z-10 mt-5 font-serif text-[clamp(1.375rem,4vw,2rem)] leading-tight font-semibold text-cream xl:pr-52">
-            {title}
-          </h3>
-          <div className="gold-rule relative z-10 mt-5 h-px w-16" aria-hidden />
-          <p className="relative z-10 mt-5 text-sm leading-8 text-muted sm:text-base xl:pr-52">
-            {body}
-          </p>
+          {/* 좁은 화면에서만 글과 인물 사진을 좌우로 나눕니다.
+              사진 쪽을 카드마다 번갈아 두어 같은 모양이 세 번
+              반복되지 않게 합니다. 글은 어느 쪽이든 왼쪽에서 시작합니다.
+              1024px 부터는 이 상자가 사라지고 글만 세로로 흐릅니다. */}
+          <div
+            className={`flex items-start gap-5 lg:block ${
+              figureRight ? "" : "flex-row-reverse"
+            }`}
+          >
+            <div className="min-w-0 flex-1">
+              <p className="relative z-10 font-serif text-4xl leading-none text-gold/70 sm:text-5xl lg:pr-40 xl:pr-52">
+                {label}
+              </p>
+              <h3 className="relative z-10 mt-5 font-serif text-[clamp(1.375rem,4vw,2rem)] leading-tight font-semibold text-cream lg:pr-40 xl:pr-52">
+                {title}
+              </h3>
+              <div
+                className="gold-rule relative z-10 mt-5 h-px w-16"
+                aria-hidden
+              />
+              <p className="relative z-10 mt-5 text-sm leading-8 text-muted sm:text-base lg:pr-40 xl:pr-52">
+                {body}
+              </p>
+            </div>
+
+            {/**
+             * 좁은 화면에서 이 카드의 사진.
+             *
+             * 위 1024px 이상 판과 달리 투명도를 걸지 않습니다. 룸 사진을
+             * 내린 자리를 대신하는 주인공이라, 흐리게 깔면 카드에
+             * 볼 것이 없어집니다.
+             *
+             * 원본이 1:2 라 상자도 1:2 로 잡습니다. object-cover 가
+             * 버리는 화소가 없습니다.
+             *
+             * sizes 의 1px 은 1024px 이상에서 이 상자가 display:none
+             * 이기 때문입니다. 그래도 브라우저가 사진을 받아 가므로,
+             * 안 보이는 쪽에는 가장 작은 판을 받게 합니다.
+             */}
+            {figure ? (
+              <div className="relative aspect-[1/2] w-[40%] max-w-48 shrink-0 overflow-hidden rounded-2xl lg:hidden">
+                <Image
+                  src={figure.src}
+                  alt={alt}
+                  width={figure.width}
+                  height={figure.height}
+                  sizes="(min-width: 1024px) 1px, 40vw"
+                  className="absolute inset-0 h-full w-full object-cover object-[center_22%]"
+                />
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
     </Reveal>
