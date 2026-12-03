@@ -1,5 +1,6 @@
 "use client";
 
+import { KakaoIcon, PhoneIcon } from "@/components/icons";
 import { useEffect, useState } from "react";
 import LanguageSelect from "@/components/LanguageSelect";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -87,18 +88,14 @@ export default function Header({ d }: { d: Dictionary }) {
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#fee500] p-3 text-sm font-bold whitespace-nowrap text-[#191600] transition-opacity hover:opacity-90 sm:px-4 sm:py-2.5 xl:gap-2 xl:px-5 xl:py-3 xl:text-base"
           >
-            <svg className="size-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-              <path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.6 1.7 4.8 4.3 6.1l-1 3.6c-.1.3.2.6.5.4l4.3-2.8c.4 0 .7.1 1.1.1 5.1 0 9.2-3.2 9.2-7.4S17.1 3 12 3Z" />
-            </svg>
+            <KakaoIcon className="size-5 shrink-0" />
             <span className="sr-only xl:not-sr-only">{d.header.kakao}</span>
           </a>
           <a
             href={site.phoneHref}
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold bg-gold/10 p-3 text-sm font-bold whitespace-nowrap text-gold transition-colors hover:bg-gold hover:text-ink sm:px-4 sm:py-2.5 xl:gap-2 xl:px-5 xl:py-3 xl:text-base"
           >
-            <svg className="size-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-              <path d="M6.6 2h3.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v3.2a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 4.6 4.2 2 2 0 0 1 6.6 2Z" />
-            </svg>
+            <PhoneIcon className="size-5 shrink-0" />
             <span className="sr-only sm:not-sr-only">{site.phone}</span>
           </a>
 

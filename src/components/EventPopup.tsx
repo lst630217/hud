@@ -1,5 +1,6 @@
 "use client";
 
+import { KakaoIcon, PhoneIcon } from "@/components/icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -251,14 +252,7 @@ export default function EventPopup({ d }: { d: Dictionary }) {
               onClick={() => close()}
               className="flex items-center justify-center gap-2.5 rounded-full bg-gold px-6 py-3.5 text-base font-bold text-ink transition-colors hover:bg-gold-soft"
             >
-              <svg
-                className="size-5 shrink-0"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden
-              >
-                <path d="M6.6 2h3.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v3.2a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 4.6 4.2 2 2 0 0 1 6.6 2Z" />
-              </svg>
+              <PhoneIcon className="size-5 shrink-0" />
               {site.phone}
             </a>
             <a
@@ -268,14 +262,7 @@ export default function EventPopup({ d }: { d: Dictionary }) {
               onClick={() => close()}
               className="flex items-center justify-center gap-2.5 rounded-full bg-[#fee500] px-6 py-3.5 text-base font-bold text-[#191600] transition-opacity hover:opacity-90"
             >
-              <svg
-                className="size-5 shrink-0"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden
-              >
-                <path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.6 1.7 4.8 4.3 6.1l-1 3.6c-.1.3.2.6.5.4l4.3-2.8c.4 0 .7.1 1.1.1 5.1 0 9.2-3.2 9.2-7.4S17.1 3 12 3Z" />
-              </svg>
+              <KakaoIcon className="size-5 shrink-0" />
               {promo.kakao}
             </a>
           </div>
