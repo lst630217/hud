@@ -170,10 +170,22 @@ export type QnaLookup =
  * 타임아웃은 listQna 와 같은 이유로 2초입니다.
  */
 export const getQna = cache(async (id: number): Promise<QnaLookup> => {
+  /**
+   * **순서가 중요합니다.** 번호 검사가 설정 검사보다 앞에 와야 합니다.
+   *
+   * 반대로 두었다가 버그가 났습니다. 설정값이 아예 없는 상태에서는
+   * `/qna/205x` 처럼 **어떤 상태에서도 열릴 수 없는 주소**까지 전부
+   * "잠시 뒤 다시 오세요" 로 갔습니다.
+   *
+   * 장애 모드가 둘이라 한쪽만 재면 놓칩니다.
+   *   설정값 없음  -> getSupabase() 가 null. 이 순서가 그때 드러납니다.
+   *   호스트 불통  -> 클라이언트는 만들어지고 질의에서 실패합니다.
+   * 저는 두 번째만 재고 통과로 봤습니다.
+   */
+  if (!Number.isSafeInteger(id)) return { status: "missing" };
+
   const supabase = getSupabase();
   if (!supabase) return { status: "error" };
-  // 번호가 아니면 조회할 것도 없습니다. DB 를 거치지 않고 없는 글입니다.
-  if (!Number.isSafeInteger(id)) return { status: "missing" };
 
   const { data, error } = await supabase
     .from(TABLE)

@@ -18,7 +18,10 @@ import Section from "@/components/Section";
  */
 export const metadata = {
   title: "페이지를 찾을 수 없습니다",
-  robots: { index: false, follow: false },
+  /* robots 는 적지 않습니다. Next 가 notFound 경계에 noindex 를 이미
+     넣어서, 같이 선언하면 <meta name="robots"> 가 두 개 나갑니다
+     (실측: /qna/205x 에서 noindex 와 noindex, nofollow 둘). 크롤러가
+     둘 중 무엇을 따를지는 규정에 없습니다. */
 };
 
 export default function NotFound() {

@@ -96,12 +96,11 @@ export default function Hero({ d }: { d: Dictionary }) {
            * 아예 없습니다. 어두운 겹 때문에 크롬이 저엔트로피 이미지로
            * 거르는 것으로 보입니다.
            *
-           * 그래도 eager 로 두는 이유는 모바일 LCP 2068ms 가 이미
-           * Good(2.5s 이하)이기 때문입니다. 올릴 여지는 있지만
-           * 데스크톱에서 배경과 경합하므로, 바꾸려면 같은 A/B 를
-           * 다시 돌려 확인하세요.
+           * 그래서 priority 를 줍니다. 경합 걱정은 근거가 없었습니다 —
+           * 배경만 fetchPriority high 이고 이쪽은 eager 였을 뿐입니다.
+           * 모바일에서 이것이 LCP 이므로 preload 를 받는 쪽이 맞습니다.
            */
-            loading="eager"
+            priority
             sizes="(min-width: 1024px) 18rem, 14rem"
             /**
              * 좁은 화면에서는 **이미지 자체를** 어둡게 합니다.

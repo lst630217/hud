@@ -39,9 +39,26 @@ export default function Reasons({ d }: { d: Dictionary }) {
       />
 
       <Reveal>
-        {/* 모바일에서는 글자를 이미지 아래로 내려 가독성을 지킵니다. */}
-        <div className="mt-12 overflow-hidden rounded-3xl sm:relative sm:mt-14">
-          <div className="relative aspect-16/10 sm:aspect-21/9">
+        {/**
+         * 글자를 사진 위에 겹치는 것은 **1024px 부터만** 합니다.
+         *
+         * 한때 640px(sm)부터 겹쳤는데 그 폭이 가장 나빴습니다. 글 상자가
+         * max-w-md 448px 고정이라, 사진이 좁을수록 글이 차지하는 비율이
+         * 커집니다. 640px 에서 92.4% 까지 가는데 그라디언트 보호는 80%
+         * 에서 끝나므로 뒤쪽 글자가 사진 위에 맨살로 올라갔습니다.
+         * eyebrow 화소의 9.07% 가 4.5:1 미달이고 **최솟값이 1.00:1**,
+         * 글자와 배경이 완전히 같은 밝기였습니다. WCAG 1.4.3 실패입니다.
+         *
+         * 정지점을 미루는 것으로는 닫히지 않습니다. 448px 을 0.55 구간
+         * (60%) 안에 넣으려면 사진이 747px 이상이어야 하고, 그러려면
+         * 뷰포트가 약 910px 부터입니다. 그 아래는 구조가 막습니다.
+         *
+         * 그래서 640~1023px 은 사진 아래에 글 상자를 쌓습니다. 실측
+         * 미달 0%, 1024px 이상 겹침도 0% 입니다. 태블릿에서 인상이
+         * 바뀌지만 1.00:1 은 취향 문제가 아닙니다.
+         */}
+        <div className="mt-12 overflow-hidden rounded-3xl sm:mt-14 lg:relative">
+          <div className="relative aspect-16/10 lg:aspect-21/9">
             <Image
               src={images.welcome.src}
               alt={`${d.brand.seoName} — ${t.banner.title}`}
@@ -50,13 +67,14 @@ export default function Reasons({ d }: { d: Dictionary }) {
               sizes="(min-width: 1024px) 70vw, 100vw"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            {/* 글 상자가 768px 에서 사진 폭의 74% 까지 갑니다. 보호를
-                60% 에서 끝내면 그 뒤 글자가 사진 위에 맨살로 올라갑니다.
-                80% 까지 끌고 가 끝만 투명하게 둡니다. */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.95),rgba(7,7,10,0.15))] sm:bg-[linear-gradient(to_right,rgba(7,7,10,0.94),rgba(7,7,10,0.55)_60%,rgba(7,7,10,0.2)_80%,transparent)]" />
+            {/* 가로 그라디언트는 겹침과 함께 1024px 부터입니다. 그 아래는
+                글이 사진 밖에 있으므로 세로 한 겹만 둡니다. 정지점을
+                0.55 60% / 0.2 80% 로 늘려 둔 것은 그대로 둡니다 —
+                1024px 이상에서 글 상자가 사진 폭의 44% 안에 들어옵니다. */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.95),rgba(7,7,10,0.15))] lg:bg-[linear-gradient(to_right,rgba(7,7,10,0.94),rgba(7,7,10,0.55)_60%,rgba(7,7,10,0.2)_80%,transparent)]" />
           </div>
 
-          <div className="flex flex-col gap-3 bg-ink-card p-6 sm:absolute sm:inset-y-0 sm:left-0 sm:max-w-md sm:justify-center sm:bg-transparent sm:p-10">
+          <div className="flex flex-col gap-3 bg-ink-card p-6 sm:p-10 lg:absolute lg:inset-y-0 lg:left-0 lg:max-w-md lg:justify-center lg:bg-transparent">
             <p className="text-xs tracking-[0.3em] text-gold uppercase">
               {t.banner.eyebrow}
             </p>
