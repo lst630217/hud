@@ -113,7 +113,15 @@ export async function listQnaPage(
   return { items: (data as Row[]).map(toItem), total: count ?? 0 };
 }
 
-/** 사이트맵처럼 전체가 필요할 때. */
+/**
+ * 사이트맵처럼 전체가 필요할 때.
+ *
+ * **2초 타임아웃을 겁니다.** 이 함수는 /sitemap.xml 에서 요청마다
+ * 불리는데, Supabase 가 죽어 DNS 가 실패하면 기본값으로는 끝까지
+ * 기다립니다. 실측 7.0초였습니다. 크롤러가 그만큼 기다리거나 플랫폼
+ * 타임아웃에 걸립니다. 2초 안에 못 받으면 빈 배열로 떨어지고,
+ * sitemap.ts 가 정적 경로만 200 으로 내보냅니다.
+ */
 export async function listQna(limit = 1000): Promise<QnaItem[]> {
   const supabase = getSupabase();
   if (!supabase) return [];
@@ -122,7 +130,8 @@ export async function listQna(limit = 1000): Promise<QnaItem[]> {
     .from(TABLE)
     .select(COLUMNS)
     .order("publish_at", { ascending: false })
-    .limit(limit);
+    .limit(limit)
+    .abortSignal(AbortSignal.timeout(2000));
 
   if (error) {
     console.error("[qna] 목록 조회 실패", error);

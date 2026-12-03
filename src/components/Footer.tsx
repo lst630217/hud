@@ -24,19 +24,21 @@ export default function Footer({ d }: { d: Dictionary }) {
             </p>
             <p className="mt-2 text-sm leading-8 text-muted">{t.keywordLine}</p>
 
+            {/* 네 행 모두 min-h-11 로 통일합니다. 연락처 행만 링크가
+                44px 이라 나머지 28px 와 16px 차가 났습니다. */}
             <dl className="mt-6 space-y-1.5 text-xs leading-7 text-muted">
-              <div className="flex gap-2">
+              <div className="flex min-h-11 items-center gap-2">
                 <dt className="shrink-0 text-cream/60">{t.areaLabel}</dt>
                 <dd lang="ko">{site.address}</dd>
               </div>
-              <div className="flex gap-2">
+              <div className="flex min-h-11 items-center gap-2">
                 <dt className="text-cream/60">{t.ownerLabel}</dt>
                 <dd lang="ko">{site.owner}</dd>
               </div>
               {/* 이 행만 링크가 min-h-11 이라 44px 입니다. 나머지는 28px
                   이고 기본 정렬이 normal 이라 라벨이 위로 붙어 글자
                   중심이 8px 어긋나 있었습니다. 가운데로 맞춥니다. */}
-              <div className="flex items-center gap-2">
+              <div className="flex min-h-11 items-center gap-2">
                 <dt className="text-cream/60">{t.phoneLabel}</dt>
                 <dd>
                   <a
@@ -48,7 +50,7 @@ export default function Footer({ d }: { d: Dictionary }) {
                   </a>
                 </dd>
               </div>
-              <div className="flex gap-2">
+              <div className="flex min-h-11 items-center gap-2">
                 <dt className="text-cream/60">{t.hoursLabel}</dt>
                 <dd>
                   {site.hours} ({d.location.hoursNote})
