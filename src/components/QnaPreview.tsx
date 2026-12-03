@@ -39,7 +39,10 @@ export default async function QnaPreview({ d }: { d: Dictionary }) {
         >
           {c.title}
         </Link>
-        <p className="flex items-baseline gap-3 text-sm text-muted">
+        {/* 320px 에서 "총 N개의 문의" 와 "전체보기" 가 한 줄에 안 들어가
+            8px 넘쳐 잘렸습니다(scrollWidth 162 vs clientWidth 154).
+            줄바꿈을 허용하고 세로 간격을 둡니다. */}
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted">
           <span>
             {c.countPrefix} <span className="font-bold text-cream">{total}</span>
             {c.countSuffix}

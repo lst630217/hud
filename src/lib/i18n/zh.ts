@@ -309,7 +309,7 @@ export const zh: Dictionary = {
     title: "咨询留言板",
     description:
       "这里是客人常问的问题与回复。急事请致电或通过 KakaoTalk 联系，回复最快。",
-    empty: "目前还没有公开的咨询。欢迎致电或通过 KakaoTalk 咨询。",
+    empty: "目前还没有公开的咨询。",
     loading: "加载中…",
     back: "返回列表",
     waiting: "正在准备回复。",
