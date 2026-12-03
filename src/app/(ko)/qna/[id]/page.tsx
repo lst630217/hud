@@ -206,7 +206,10 @@ async function QnaArticle({
         </div>
       </article>
 
-      <div className="mt-14 flex flex-col gap-2.5 border-t border-line/70 pt-8 sm:flex-row">
+      <div
+        data-cta="qna-detail"
+        className="mt-14 flex flex-col gap-2.5 border-t border-line/70 pt-8 sm:flex-row"
+      >
         <a
           href={site.phoneHref}
           className="rounded-full bg-gold px-6 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft"

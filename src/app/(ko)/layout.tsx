@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Viewport } from "next";
 import "../globals.css";
 import { PRELOAD_FONTS } from "@/lib/fonts";
@@ -35,7 +36,17 @@ export default function KoLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-dvh">
         {children}
-        <Analytics ids={analyticsIds()} />
+        {/**
+          * Suspense 로 감쌉니다.
+          *
+          * Analytics 가 usePathname() 으로 페이지 이동을 보는데, 그것은
+          * 요청마다 달라지는 값이라 감싸지 않으면 cacheComponents 가
+          * 프리렌더를 거부합니다(/qna/[id] 에서 빌드가 깨졌습니다).
+          * 화면에 그리는 것이 없으므로 fallback 은 없습니다.
+          */}
+        <Suspense fallback={null}>
+          <Analytics ids={analyticsIds()} />
+        </Suspense>
       </body>
     </html>
   );

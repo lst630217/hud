@@ -70,6 +70,7 @@ export default function Hero({ d }: { d: Dictionary }) {
         </p>
 
         <div
+          data-cta="hero"
           className="animate-rise mt-9 flex flex-col gap-3 sm:mt-11 sm:flex-row sm:flex-wrap sm:items-center"
           style={{ animationDelay: "360ms" }}
         >

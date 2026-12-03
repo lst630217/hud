@@ -34,6 +34,7 @@ export default async function QnaPreview({ d }: { d: Dictionary }) {
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <Link
           href="/qna"
+          hrefLang="ko"
           className="font-serif text-xl font-semibold text-cream transition-colors hover:text-gold sm:text-2xl"
         >
           {c.title}
@@ -44,8 +45,11 @@ export default async function QnaPreview({ d }: { d: Dictionary }) {
             {c.countSuffix}
           </span>
           {/* 글 수 옆에 바로가기 — 목록을 다 보고 싶은 분이 찾는 자리입니다. */}
+          {/* 게시판은 한국어 전용 경로입니다. 어느 언어에서 눌러도
+              한국어 페이지로 가므로 hreflang 으로 밝혀 둡니다. */}
           <Link
             href="/qna"
+            hrefLang="ko"
             className="whitespace-nowrap text-gold transition-colors hover:text-gold-soft"
           >
             {c.viewAll}
@@ -53,12 +57,28 @@ export default async function QnaPreview({ d }: { d: Dictionary }) {
         </p>
       </div>
 
+      {/**
+        * 글 목록은 한국어입니다.
+        *
+        * 일본어·중국어 홈에도 같은 자리에 들어가는데, 화면 문구만
+        * 번역되고 글 제목은 한국어 그대로입니다. 그 사실을 `lang` 으로
+        * 알려 두지 않으면 구글이 이 페이지의 주 언어를 판정할 때
+        * 한국어 덩어리를 일본어 본문으로 셉니다. 일본어 질의에 대한
+        * 적합도가 떨어지고, 심하면 일본어 페이지로 인식되지 않습니다.
+        *
+        * 한국어 홈에서는 `lang="ko"` 가 바깥 <html lang="ko"> 와 같아
+        * 아무 효과가 없습니다. 조건을 나누지 않고 늘 붙입니다.
+        */}
       {shown.length ? (
-        <ul className="mt-6 divide-y divide-line/70 border-t border-line/70">
+        <ul
+          lang="ko"
+          className="mt-6 divide-y divide-line/70 border-t border-line/70"
+        >
           {shown.map((item) => (
             <li key={item.id}>
               <Link
                 href={qnaPath(item)}
+                hrefLang="ko"
                 className="group flex flex-col gap-2 py-4 transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
               >
                 <span className="min-w-0 flex-1 truncate text-sm text-cream transition-colors group-hover:text-gold sm:text-base">

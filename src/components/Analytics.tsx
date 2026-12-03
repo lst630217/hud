@@ -1,7 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { CONVERSIONS, type AnalyticsIds } from "@/lib/analytics";
 
 declare global {
@@ -41,6 +42,33 @@ function conversionFor(href: string) {
  */
 export default function Analytics({ ids }: { ids: AnalyticsIds }) {
   const { ga, naver } = ids;
+  const pathname = usePathname();
+  const firstPath = useRef(true);
+
+  /**
+   * 페이지 이동 기록.
+   *
+   * `gtag('config', …)` 는 **첫 로드 한 번만** page_view 를 보냅니다.
+   * 이 사이트는 홈 → /qna → /qna/<글> 이 클라이언트 이동이라, 그대로
+   * 두면 게시판으로 들어간 경로가 통째로 집계에서 빠집니다. 헤더·푸터
+   * 메뉴를 절대 경로로 바꾸면서 홈으로 가는 링크를 12개 만들어 둔
+   * 참이라 더 그렇습니다.
+   *
+   * 첫 경로는 건너뜁니다. config 가 이미 보냈으므로 여기서 또 보내면
+   * 홈 조회수가 두 배로 잡힙니다.
+   */
+  useEffect(() => {
+    if (!ga) return;
+    if (firstPath.current) {
+      firstPath.current = false;
+      return;
+    }
+    window.gtag?.("event", "page_view", {
+      page_path: pathname,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  }, [ga, pathname]);
 
   useEffect(() => {
     if (!ga && !naver) return;

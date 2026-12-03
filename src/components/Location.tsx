@@ -111,7 +111,7 @@ export default function Location({ d }: { d: Dictionary }) {
               </div>
             </dl>
 
-            <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
+            <div data-cta="location" className="mt-8 flex flex-col gap-2.5 sm:flex-row">
               <a
                 href={site.phoneHref}
                 className="flex-1 rounded-full bg-gold px-5 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft"

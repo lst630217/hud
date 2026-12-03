@@ -44,6 +44,7 @@ export default function Services({ d }: { d: Dictionary }) {
               {t.banner.body}
             </p>
             <a
+              data-cta="services"
               href={site.phoneHref}
               className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-gold px-5 text-xs font-semibold text-gold transition-colors hover:bg-gold hover:text-ink sm:w-fit"
             >
