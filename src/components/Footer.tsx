@@ -13,7 +13,20 @@ export default function Footer({ d }: { d: Dictionary }) {
       {/* 플로팅 버튼 자리는 푸터 전체가 비켜야 합니다. 안쪽 몇 군데만
           비키면 연락처·영업시간·키워드 줄이 그대로 가립니다 —
           360px 에서 "PM 18:00 ~ AM 05:00" 이 40px 가려져 있었습니다. */}
-      <div className="container-page pr-cta pt-14 pb-24 sm:pb-28">
+      {/**
+       * 아래 여백이 큽니다. **플로팅 버튼 띠보다 아래로 내려야 합니다.**
+       *
+       * 문서 맨 아래라 스크롤이 더 내려가지 않아, 여기 글은 버튼에
+       * 영구히 깔립니다. 실측으로 19세 고지가 320~1280px 전 구간에서
+       * 219~1292px² 가렸습니다.
+       *
+       * 한때 이 줄에 우측 여백을 줘서 피했는데 그 줄만 기울어
+       * 보입니다. 글 폭을 줄이지 않고 아래로 보내는 쪽을 씁니다.
+       *
+       * 버튼 띠의 위쪽 끝이 화면 아래에서 159px(좁은 화면) /
+       * 190px(640px 이상) 입니다. 여유를 두어 176px / 208px 입니다.
+       */}
+      <div className="container-page pt-14 pb-44 sm:pb-52">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="font-serif text-2xl font-bold text-cream">
@@ -114,14 +127,14 @@ export default function Footer({ d }: { d: Dictionary }) {
         <div /* 투명도를 빼고 제 색을 씁니다. muted/70 은 13px 에서 명암비가
              3.81:1 이라 WCAG AA 기준(4.5:1)에 못 미칩니다. */
           /**
-           * 오른쪽 여백은 플로팅 버튼 자리입니다.
+           * 여기도 오른쪽을 비워 두지 않습니다.
            *
-           * 문서 맨 아래에서는 스크롤이 더 내려가지 않아 이 두 줄이
-           * 버튼에 영구히 가립니다. 특히 19세 고지는 가려지면 안 되는
-           * 문구입니다. 버튼이 차지하는 폭(오른쪽 80px)만큼 글을 비켜
-           * 놓습니다. 값과 되돌리는 지점은 globals.css 의 pr-cta 에
-           * 있습니다 — 1024px 에서 풀면 1024~1303px 에서 이 고지가
-           * 68px 가려집니다.
+           * 문서 맨 아래라 스크롤이 더 내려가지 않아서 이 두 줄만은
+           * 버튼 아래에 영구히 깔립니다. 그래서 한때 이 줄에 우측
+           * 여백을 뒀는데, 그 줄만 기울어 보입니다. 가림은 아래쪽
+           * 여백(pb)으로 막습니다 — 글 폭을 줄이지 않고 버튼 띠보다
+           * 아래로 내려 보냅니다. 수치는 Footer 래퍼의 pb 주석에
+           * 있습니다.
            */
           className="mt-8 flex flex-col gap-2 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
         >

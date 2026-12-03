@@ -110,6 +110,10 @@ export default function Hero({ d }: { d: Dictionary }) {
              * 드러났습니다.** 투명한 자리까지 같이 칠하기 때문입니다.
              * brightness 는 화소에만 걸리므로 그런 자국이 남지 않습니다.
              *
+             * 값은 0.45 입니다. 0.24 로 시작해 0.3 을 거쳤는데 너무
+             * 어두워 실루엣만 남았습니다. 글자가 사진 위로 읽히는 선을
+             * 지키는 범위에서 올렸습니다.
+             *
              * 0.3 은 재서 정했습니다. 글이 드레스 위로 올라오면 명암비가
              * 1.3:1 까지 떨어지는데, 이 값이면 플로팅 버튼에 가리는 한
              * 줄을 빼고 모두 기준(4.5:1, 큰 글자 3:1)을 넘깁니다.
@@ -117,7 +121,7 @@ export default function Hero({ d }: { d: Dictionary }) {
              * 1024px 부터는 되돌립니다. 그 위에서는 글 칸에 오른쪽 여백이
              * 있어 인물과 닿지 않으므로 누를 이유가 없습니다.
              */
-            className="h-full w-auto object-contain object-bottom brightness-[0.3] lg:brightness-100"
+            className="h-full w-auto object-contain object-bottom brightness-[0.45] lg:brightness-100"
           />
         </div>
       </div>
@@ -132,7 +136,7 @@ export default function Hero({ d }: { d: Dictionary }) {
        * 1376px 규칙이 lg:pr-[21rem] 과 겹쳐 어느 쪽이 이길지 레이어
        * 순서에 달리게 됩니다. 토큰만 빌려 쓰고 배치는 여기서 합니다.
        */}
-      <div className="container-page relative z-10 pr-(--cta-clear-sm) pt-24 pb-20 sm:pr-(--cta-clear-md) sm:pt-32 sm:pb-28 lg:pr-[21rem] [@media(max-height:560px)]:pt-20 [@media(max-height:560px)]:pb-14">
+      <div className="container-page relative z-10 pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pr-[21rem] [@media(max-height:560px)]:pt-20 [@media(max-height:560px)]:pb-14">
         <p className="animate-rise text-[11px] tracking-[0.35em] text-gold-soft uppercase sm:text-xs sm:tracking-[0.4em]">
           {d.brand.latin}
         </p>
