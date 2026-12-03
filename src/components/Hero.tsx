@@ -32,12 +32,6 @@ export default function Hero({ d }: { d: Dictionary }) {
          */
         fetchPriority="high"
         sizes="100vw"
-        /**
-         * 기본값 75 로 내보내면 대리석과 금속망의 결이 뭉개집니다.
-         * 첫 화면 사진이라 조금 더 주고, 대신 원본을 3200px 로 키워
-         * 큰 화면에서 늘려 쓰지 않게 했습니다.
-         */
-        quality={82}
         className="absolute inset-0 h-full w-full object-cover"
       />
       {/**
