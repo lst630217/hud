@@ -11,13 +11,17 @@ import { site } from "@/lib/site";
 /**
  * 공유 카드 이미지.
  *
- * 라우트 그룹으로 루트 레이아웃을 나누면서 app/opengraph-image.jpg 규약이
- * 자동으로 붙지 않아 og:image 가 비어 있었습니다. 명시적으로 선언합니다.
+ * **`openGraph` 를 선언하는 페이지는 `images` 도 같이 적어야 합니다.**
  *
- * **하위 페이지도 각자 선언해야 합니다.** 규약이 안 붙는 것은 홈만의
- * 문제가 아니라 이 라우트 그룹 전체의 문제입니다. 실제로 /qna 와
- * /qna/<글> 이 og:image 없이 나가고 있었습니다. 여기 한 곳에서
- * 만들어 쓰면 다음에 페이지를 더해도 같은 실수를 반복하지 않습니다.
+ * 한때 "라우트 그룹 때문에 app/opengraph-image.jpg 규약이 안 붙는다" 고
+ * 적어 두었는데 틀린 진단이었습니다. 규약은 붙습니다 — `_not-found` 는
+ * openGraph 를 선언하지 않았는데도 og:image 를 받습니다. 진짜 이유는
+ * **자식이 openGraph 를 선언하면 부모의 openGraph 객체가 통째로
+ * 바뀌어 images 가 사라지는 것**입니다. 칸 단위로 섞이지 않습니다.
+ *
+ * 원인을 잘못 적어 둔 탓에 /qna 와 /qna/<글> 에서 두 번 같은 일을
+ * 당했습니다. 여기 한 곳에서 만들어 쓰면 다음에 페이지를 더해도
+ * 빠뜨리지 않습니다.
  */
 export function ogImage(locale: Locale) {
   const d = getDictionary(locale);

@@ -49,9 +49,31 @@ export async function generateMetadata({
    * 결과에 올리지 않게 합니다. 사람에게는 "없는 글" 화면이 보입니다.
    */
   if (!item) {
+    /**
+     * 물려받는 것을 모두 끊습니다.
+     *
+     * 선언하지 않은 칸은 레이아웃의 buildMetadata("ko") 가 그대로
+     * 채웁니다. 그 canonical 은 localePath("ko") = "/" 이라, **없는 글
+     * 주소가 noindex 를 단 채 홈을 가리켰습니다.** 구글은 noindex 와
+     * rel=canonical 을 같이 쓰지 말라고 합니다 — 충돌하면 noindex 가
+     * canonical 대상(= 홈)으로 옮겨 갈 수 있습니다. 순위를 받아야 하는
+     * 단 하나의 주소가 거기입니다.
+     *
+     * 게다가 getQna 는 "없는 글" 과 "조회 실패" 를 둘 다 null 로
+     * 돌려줍니다. Supabase 가 끊기면 정상 글 16건이 전부 이 가지로
+     * 떨어져 같은 head 를 내보냅니다. 실제로 배포본 게시판이 "총 0개"
+     * 로 나온 적이 있습니다(인수인계 문서).
+     *
+     * null 은 "비운다", undefined 는 "안 건드린다" 입니다. languages 만
+     * null 을 받지 않아 빈 객체로 비웁니다.
+     */
     return {
       title: c.title,
+      description: null,
       robots: { index: false, follow: false },
+      alternates: { canonical: null, languages: {} },
+      openGraph: null,
+      twitter: null,
     };
   }
 
@@ -77,7 +99,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${title} | ${d.brand.seoName}`,
       description: snippet(item),
-      images: [ogImage("ko").url],
+      images: [ogImage("ko")],
     },
     robots: {
       index: true,
@@ -256,14 +278,26 @@ async function QnaArticle({
  * cacheComponents 에는 `dynamic = "force-dynamic"` 에 해당하는 탈출구가
  * 없습니다(migrating-to-cache-components.md 에서 없앴습니다).
  *
- * 남은 길은 둘뿐입니다. (가) cacheComponents 를 끈다 — 게시판·홈의
- * 렌더 방식을 전부 다시 봐야 합니다. (나) middleware 에서 주소를
- * 미리 걸러 404 를 낸다 — 글 목록을 알아야 하므로 /qna/* 매 요청마다
- * 질의가 한 번 더 붙습니다.
+ * **불가능한 것은 아닙니다.** 위 세 시도가 전부 렌더 단계를 건드렸고,
+ * 바꿔야 하는 곳은 그 앞입니다. generateMetadata 는 첫 바이트보다
+ * 먼저 돌아서, 거기서 notFound() 를 던지면 진짜 404 가 나갑니다.
+ * 같은 저장소에 동작하는 예가 있습니다 — /en 이 404 로 나오는 것은
+ * (intl)/[locale]/layout.tsx 의 generateMetadata 가 그렇게 하기
+ * 때문입니다.
  *
- * 그때까지는 noindex 가 방어입니다. notFound() 가 자동으로 붙여 주고
- * 위 generateMetadata 도 따로 선언해 둡니다. 구글이 색인하지는 않지만
- * 소프트 404 로 기록되는 것은 그대로입니다.
+ * 그런데 **지금 넣으면 안 됩니다.** getQna 가 "없는 글" 과 "조회 실패"
+ * 를 둘 다 null 로 돌려주기 때문입니다(qna.ts 의 error 분기). 이대로
+ * 넣으면 Supabase 가 끊긴 날 정상 글 16건이 전부 404 가 됩니다.
+ * 소프트 404 보다 훨씬 나쁩니다.
+ *
+ * 순서: (1) getQna 가 두 경우를 구분하게 고친다 → (2) generateMetadata
+ * 에서 "없는 글" 일 때만 notFound(). getQna 는 generateMetadata 와
+ * QnaArticle 에서 두 번 불리므로 react 의 cache() 로 감싸야 질의가
+ * 두 배로 늘지 않습니다.
+ *
+ * 그때까지는 noindex 가 방어입니다. 위 generateMetadata 가 물려받는
+ * 메타데이터까지 끊어 두었으므로, 적어도 홈 canonical 은 더럽히지
+ * 않습니다.
  */
 export default function QnaDetailPage({ params }: PageProps<"/qna/[id]">) {
   return (

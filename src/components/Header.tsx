@@ -135,8 +135,14 @@ export default function Header({ d }: { d: Dictionary }) {
         </div>
       </div>
 
+      {/* 위 data-cta="header" 상자의 형제라 자리 표시가 따로 필요합니다.
+          모바일 메뉴의 전화·카톡은 전환이 가장 많이 나는 자리입니다. */}
       {open ? (
-        <div id="mobile-nav" className="border-t border-line bg-ink xl:hidden">
+        <div
+          id="mobile-nav"
+          data-cta="header-mobile"
+          className="border-t border-line bg-ink xl:hidden"
+        >
           <nav className="container-page flex flex-col py-2">
             {d.nav.map((item) => (
               <a

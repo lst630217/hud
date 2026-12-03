@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${c.title} | ${d.brand.seoName}`,
     description: c.description,
-    images: [ogImage("ko").url],
+    images: [ogImage("ko")],
   },
   robots: {
     index: true,

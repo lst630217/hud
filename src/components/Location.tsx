@@ -134,6 +134,9 @@ export default function Location({ d }: { d: Dictionary }) {
              * 문자 앱이 없는 데스크탑에서는 숨깁니다.
              */}
             <a
+              /* 위 data-cta 상자 밖에 있습니다(일본어 라벨 가로넘침 때문).
+                 자리 표시를 링크에 직접 답니다. */
+              data-cta="location"
               href={smsHref(d.contact.smsBody)}
               className="mt-2.5 block rounded-full border border-line px-5 py-3.5 text-center text-sm font-bold text-cream/85 transition-colors hover:border-gold hover:text-gold lg:hidden"
             >

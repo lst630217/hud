@@ -1,8 +1,8 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import Script from "next/script";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { CONVERSIONS, type AnalyticsIds } from "@/lib/analytics";
 
 declare global {
@@ -26,7 +26,18 @@ declare global {
 function conversionFor(href: string) {
   if (href.startsWith("tel:")) return CONVERSIONS.call;
   if (href.startsWith("sms:")) return CONVERSIONS.sms;
-  if (href.includes("kakao.com")) return CONVERSIONS.kakao;
+  /**
+   * 상담 채널만 셉니다.
+   *
+   * 처음에는 `kakao.com` 이 들어 있기만 하면 전환으로 셌는데, 오시는 길의
+   * **카카오맵 링크**(map.kakao.com)가 거기 걸렸습니다. 지도를 새 탭으로
+   * 여는 링크지 상담이 아닙니다. 세 언어 홈 전부에 있어서 전화·카카오
+   * 비교가 통째로 어긋납니다.
+   *
+   * 오픈채팅(open.)과 채널(pf.)만 받습니다. 호스트 앞을 `//` 나 경로
+   * 구분자로 묶어, 주소 어딘가에 글자만 섞인 경우를 거릅니다.
+   */
+  if (/(^|\/\/)(open|pf)\.kakao\.com/.test(href)) return CONVERSIONS.kakao;
   return null;
 }
 
@@ -43,32 +54,37 @@ function conversionFor(href: string) {
 export default function Analytics({ ids }: { ids: AnalyticsIds }) {
   const { ga, naver } = ids;
   const pathname = usePathname();
-  const firstPath = useRef(true);
+  /**
+   * 쪽 번호도 봅니다.
+   *
+   * usePathname() 은 `?page=2` 를 돌려주지 않습니다. 게시판 쪽 이동이
+   * 전부 <Link> 라, 경로만 보면 /qna → /qna?page=2 에서 아무 일도
+   * 일어나지 않고 그 쪽이 집계에서 빠집니다.
+   */
+  const query = useSearchParams().toString();
 
   /**
-   * 페이지 이동 기록.
+   * 페이지 이동 기록 — **여기 한 곳에서만** 보냅니다.
    *
-   * `gtag('config', …)` 는 **첫 로드 한 번만** page_view 를 보냅니다.
-   * 이 사이트는 홈 → /qna → /qna/<글> 이 클라이언트 이동이라, 그대로
-   * 두면 게시판으로 들어간 경로가 통째로 집계에서 빠집니다. 헤더·푸터
-   * 메뉴를 절대 경로로 바꾸면서 홈으로 가는 링크를 12개 만들어 둔
-   * 참이라 더 그렇습니다.
+   * `gtag('config', …)` 는 기본으로 첫 로드 때 page_view 를 한 번
+   * 보내고, GA4 의 "향상된 측정" 은 브라우저 기록이 바뀔 때 또 보냅니다
+   * (새 스트림에서 기본 켜짐). 거기에 이 effect 까지 더하면 클라이언트
+   * 이동 한 번이 두세 건으로 잡힙니다. config 쪽을 끄고 여기로 모읍니다
+   * (아래 send_page_view: false).
    *
-   * 첫 경로는 건너뜁니다. config 가 이미 보냈으므로 여기서 또 보내면
-   * 홈 조회수가 두 배로 잡힙니다.
+   * 첫 경로를 건너뛰지 않습니다. config 가 더 이상 보내지 않으므로
+   * 건너뛰면 홈 조회수가 통째로 빠집니다.
+   *
+   * page_path 는 쓰지 않습니다. GA4 는 page_location·page_title 을
+   * 봅니다(page_path 는 유니버설 애널리틱스 시절 이름).
    */
   useEffect(() => {
     if (!ga) return;
-    if (firstPath.current) {
-      firstPath.current = false;
-      return;
-    }
     window.gtag?.("event", "page_view", {
-      page_path: pathname,
       page_location: window.location.href,
       page_title: document.title,
     });
-  }, [ga, pathname]);
+  }, [ga, pathname, query]);
 
   useEffect(() => {
     if (!ga && !naver) return;
@@ -102,7 +118,7 @@ export default function Analytics({ ids }: { ids: AnalyticsIds }) {
             strategy="afterInteractive"
           />
           <Script id="ga-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${ga}');`}
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${ga}',{send_page_view:false});`}
           </Script>
         </>
       ) : null}
