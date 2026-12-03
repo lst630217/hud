@@ -10,7 +10,10 @@ export default function Footer({ d }: { d: Dictionary }) {
 
   return (
     <footer className="border-t border-line bg-ink">
-      <div className="container-page pt-14 pb-24 sm:pb-28">
+      {/* 플로팅 버튼 자리는 푸터 전체가 비켜야 합니다. 안쪽 몇 군데만
+          비키면 연락처·영업시간·키워드 줄이 그대로 가립니다 —
+          360px 에서 "PM 18:00 ~ AM 05:00" 이 40px 가려져 있었습니다. */}
+      <div className="container-page pr-cta pt-14 pb-24 sm:pb-28">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="font-serif text-2xl font-bold text-cream">
@@ -111,11 +114,11 @@ export default function Footer({ d }: { d: Dictionary }) {
            * 문서 맨 아래에서는 스크롤이 더 내려가지 않아 이 두 줄이
            * 버튼에 영구히 가립니다. 특히 19세 고지는 가려지면 안 되는
            * 문구입니다. 버튼이 차지하는 폭(오른쪽 80px)만큼 글을 비켜
-           * 놓습니다. 버튼이 닿지 않는 1024px 이상에서만 되돌립니다.
-           * 전에는 640px(sm)에서 풀어 버려, 640~1023px 구간에서 19세
-           * 고지가 다시 가려지고 있었습니다.
+           * 놓습니다. 값과 되돌리는 지점은 globals.css 의 pr-cta 에
+           * 있습니다 — 1024px 에서 풀면 1024~1303px 에서 이 고지가
+           * 68px 가려집니다.
            */
-          className="mt-8 flex flex-col gap-2 pr-20 text-xs text-muted sm:flex-row sm:items-center sm:justify-between lg:pr-0"
+          className="mt-8 flex flex-col gap-2 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
         >
           <p>
             &copy; {d.brand.seoName}. {t.rights}

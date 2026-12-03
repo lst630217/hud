@@ -7,13 +7,19 @@ import { site } from "@/lib/site";
  * 404 화면의 알맹이.
  *
  * 404 를 내보내는 자리가 세 군데(게시판 경로, [locale] 경로, 전역)라
- * 같은 내용을 세 번 적지 않도록 여기 한 곳에 둡니다. 바깥 틀(머리말·
- * 바닥글을 두를지, html 부터 직접 그릴지)은 부르는 쪽이 정합니다.
+ * 같은 내용을 세 번 적지 않도록 여기 한 곳에 둡니다.
+ *
+ * **좌우 여백도 여기서 책임집니다.** [locale] 쪽이 이것을 아무 래퍼
+ * 없이 내보내는 바람에 제목이 화면 끝에서 끝까지(1440px 에서 1425px)
+ * 늘어져 있었습니다. 부르는 쪽마다 틀을 적게 하면 또 빠집니다.
+ *
+ * `bare` 는 이미 Section 안에 들어가 있을 때 씁니다 — 거기서는
+ * 바깥이 이미 폭을 잡아 주므로 두 번 감싸면 여백이 겹칩니다.
  */
-export default function NotFoundBody() {
+export default function NotFoundBody({ bare = false }: { bare?: boolean }) {
   const d = getDictionary("ko");
 
-  return (
+  const body = (
     <>
       <p className="text-xs tracking-[0.3em] text-gold-soft uppercase">404</p>
       <h1 className="mt-5 font-serif text-[clamp(1.75rem,6vw,2.75rem)] leading-tight font-semibold text-cream">
@@ -62,5 +68,12 @@ export default function NotFoundBody() {
         </Link>
       </div>
     </>
+  );
+
+  if (bare) return body;
+  return (
+    <main className="container-page flex min-h-dvh flex-col justify-center py-20">
+      {body}
+    </main>
   );
 }

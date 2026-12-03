@@ -48,9 +48,7 @@ export default function GlobalNotFound() {
         ))}
       </head>
       <body className="min-h-dvh bg-ink">
-        <main className="container-page flex min-h-dvh flex-col justify-center py-20">
-          <NotFoundBody />
-        </main>
+        <NotFoundBody />
       </body>
     </html>
   );

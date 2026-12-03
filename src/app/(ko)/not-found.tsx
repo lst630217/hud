@@ -25,7 +25,7 @@ export default function NotFound() {
   return (
     <QnaShell>
       <Section id="not-found">
-        <NotFoundBody />
+        <NotFoundBody bare />
       </Section>
     </QnaShell>
   );

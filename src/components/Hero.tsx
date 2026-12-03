@@ -129,8 +129,8 @@ export default function Hero({ d }: { d: Dictionary }) {
         </div>
       </div>
 
-      <div className="container-page relative z-10 pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pr-[21rem] [@media(max-height:560px)]:pt-20 [@media(max-height:560px)]:pb-14">
-        <p className="animate-rise text-[11px] tracking-[0.35em] text-gold uppercase sm:text-xs sm:tracking-[0.4em]">
+      <div className="container-page relative z-10 pr-[76px] pt-24 pb-20 sm:pr-[108px] sm:pt-32 sm:pb-28 lg:pr-[21rem] [@media(max-height:560px)]:pt-20 [@media(max-height:560px)]:pb-14">
+        <p className="animate-rise text-[11px] tracking-[0.35em] text-gold-soft uppercase sm:text-xs sm:tracking-[0.4em]">
           {d.brand.latin}
         </p>
 
@@ -204,7 +204,7 @@ export default function Hero({ d }: { d: Dictionary }) {
           style={{ animationDelay: "480ms" }}
         >
           <div>
-            <dt className="text-xs tracking-[0.2em] text-gold/80 uppercase">
+            <dt className="text-xs tracking-[0.2em] text-gold-soft uppercase">
               {t.stats.hours}
             </dt>
             <dd className="mt-2 text-sm text-cream sm:text-base">
@@ -212,7 +212,7 @@ export default function Hero({ d }: { d: Dictionary }) {
             </dd>
           </div>
           <div>
-            <dt className="text-xs tracking-[0.2em] text-gold/80 uppercase">
+            <dt className="text-xs tracking-[0.2em] text-gold-soft uppercase">
               {t.stats.pickup}
             </dt>
             <dd className="mt-2 text-sm text-cream sm:text-base">
@@ -220,7 +220,7 @@ export default function Hero({ d }: { d: Dictionary }) {
             </dd>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <dt className="text-xs tracking-[0.2em] text-gold/80 uppercase">
+            <dt className="text-xs tracking-[0.2em] text-gold-soft uppercase">
               {t.stats.reserve}
             </dt>
             <dd className="mt-2 text-sm text-cream sm:text-base">

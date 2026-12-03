@@ -36,10 +36,9 @@ export default function Section({
         * 글자를 상시 가립니다(360px 실측). 섹션마다 따로 땜질하지
         * 않도록 본문 래퍼 한 곳에서 비켜 둡니다.
         *
-        * 76px = 버튼 64 + right-4(16) − 컨테이너 안쪽 여백 20 + 여유 16.
-        * 1024px 부터는 본문 칸이 넓어 닿지 않으므로 되돌립니다.
+        * 값과 되돌리는 지점은 globals.css 의 pr-cta 에 있습니다.
         */}
-      <div className="relative z-10 container-page pr-[76px] lg:pr-0">
+      <div className="relative z-10 container-page pr-cta">
         {children}
       </div>
     </section>
