@@ -60,18 +60,27 @@ export async function generateMetadata({
      * canonical 대상(= 홈)으로 옮겨 갈 수 있습니다. 순위를 받아야 하는
      * 단 하나의 주소가 거기입니다.
      *
-     * 게다가 getQna 는 "없는 글" 과 "조회 실패" 를 둘 다 null 로
-     * 돌려줍니다. Supabase 가 끊기면 정상 글 16건이 전부 이 가지로
-     * 떨어져 같은 head 를 내보냅니다. 실제로 배포본 게시판이 "총 0개"
-     * 로 나온 적이 있습니다(인수인계 문서).
-     *
      * null 은 "비운다", undefined 는 "안 건드린다" 입니다. languages 만
      * null 을 받지 않아 빈 객체로 비웁니다.
      */
     return {
       title: c.title,
       description: null,
-      robots: { index: false, follow: false },
+      /**
+       * robots 는 **조회 실패일 때만** 적습니다.
+       *
+       * "없는 글" 쪽은 본문에서 notFound() 를 부르고, Next 가 그
+       * 경계에 noindex 를 이미 넣습니다. 여기서 또 적으면 태그가 두 개
+       * 나갑니다 — 글을 지운 직후 미들웨어 캐시가 아직 그 번호를 들고
+       * 있는 1분 동안 실측으로 noindex 와 noindex, nofollow 둘이
+       * 붙었습니다. 둘 중 무엇을 따를지는 규정에 없습니다.
+       *
+       * 조회 실패 쪽은 다릅니다. 그 화면은 notFound() 경계가 아니라
+       * 200 으로 나가는 정상 렌더라 Next 가 아무것도 넣지 않습니다.
+       * 여기서 적지 않으면 "불러오지 못했습니다" 가 색인됩니다.
+       */
+      robots:
+        found.status === "error" ? { index: false, follow: false } : undefined,
       alternates: { canonical: null, languages: {} },
       openGraph: null,
       twitter: null,

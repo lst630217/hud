@@ -13,6 +13,23 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
+  /**
+   * /ko 를 홈으로 보냅니다.
+   *
+   * 한국어는 루트(/)가 담당하므로 /ko 라는 경로는 없습니다. 한때
+   * `(intl)/[locale]` 이 한 글자 경로를 아무거나 잡아서 /ko 가
+   * 일본어 틀로 열렸고, 지금은 404 입니다. 404 는 중복 노출을
+   * 해소하지만 **외부에 /ko 링크가 하나라도 있으면 그 방문자를
+   * 잃습니다.** 308 이면 홈으로 보냅니다.
+   *
+   * 미들웨어 matcher 에 더하지 않습니다. redirects() 는 미들웨어보다
+   * 앞에서 평가되고 비용이 0 입니다. 미들웨어는 /qna/[id] 에만
+   * 두어야 합니다 — 거기서 질의를 0 으로 만든 작업을 되돌릴 이유가
+   * 없습니다.
+   */
+  async redirects() {
+    return [{ source: "/ko", destination: "/", permanent: true }];
+  },
   partialPrefetching: true,
   images: {
     /**
