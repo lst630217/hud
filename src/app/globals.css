@@ -48,6 +48,15 @@
     0.35s both;
   --animate-slide-in-right: slide-in-right 2.6s cubic-bezier(0.19, 1, 0.22, 1)
     0.65s both;
+  /**
+   * 첫 화면 인물.
+   *
+   * 화면 밖에서 밀려 들어오지 않습니다. 설 자리에서 오른쪽으로 9% 만
+   * 비껴 있다가 제자리로 들어오면서 함께 나타납니다. 글이 다 올라온
+   * 뒤(0.48s)에 시작해야 눈이 글에서 인물로 옮겨갑니다.
+   */
+  --animate-hero-figure: hero-figure 1.15s cubic-bezier(0.22, 1, 0.36, 1)
+    0.48s both;
 
   @keyframes rise {
     from {
@@ -137,6 +146,17 @@
     }
     45% {
       opacity: 0.85;
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes hero-figure {
+    from {
+      opacity: 0;
+      transform: translateX(9%);
     }
     to {
       opacity: 1;

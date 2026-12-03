@@ -20,9 +20,24 @@ export type ImageSlot = {
 
 export const images = {
   hero: {
-    src: "/images/hero-corridor.webp",
+    src: "/images/hero-lobby.webp",
     width: 3200,
     height: 1800,
+    alt: "",
+  },
+
+  /**
+   * 첫 화면 글 오른쪽에 서는 인물.
+   *
+   * 배경이 투명한 누끼입니다(그린스크린 원본 -> scripts/cutout.mjs --green).
+   * 원본에서 인물이 차지하는 폭이 244px 뿐이라 2.5배로 키워 넣었습니다.
+   * 없던 결이 생기지는 않으므로 **화면에서 300px 보다 크게 쓰지 마세요.**
+   * 그 이상 키우면 눈에 띄게 뭉개집니다.
+   */
+  heroFigure: {
+    src: "/images/hero-figure.webp",
+    width: 610,
+    height: 1903,
     alt: "",
   },
   aboutSpace: {
