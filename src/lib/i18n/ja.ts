@@ -307,4 +307,47 @@ export const ja: Dictionary = {
     hideToday: "今日は表示しない",
     close: "閉じる",
   },
+
+  /**
+   * お問い合わせ掲示板.
+   *
+   * 投稿と回答の本文は韓国語のみです。ここにあるのは掲示板を囲む
+   * 画面の文言だけで、本文は翻訳されません。
+   */
+  qna: {
+    eyebrow: "Q&A",
+    title: "お問い合わせ掲示板",
+    description:
+      "お客様からよくいただくご質問と回答です。お急ぎの場合はお電話かカカオトークが最も早くご案内できます。",
+    empty:
+      "公開中のお問い合わせはまだありません。お電話かカカオトークよりお気軽にどうぞ。",
+    loading: "読み込み中…",
+    back: "一覧に戻る",
+    waiting: "回答を準備しております。",
+    answerLabel: "回答",
+    questionLabel: "お問い合わせ内容",
+    listCta: "掲示板を見る",
+    answered: "回答済み",
+    today: "本日の質問",
+    detail: "詳細を見る",
+    viewAll: "すべて見る →",
+    countPrefix: "全",
+    countSuffix: "件のお問い合わせ",
+    writeTitle: "お問い合わせを書く",
+    writeLead:
+      "公開の掲示板です。お電話番号やご住所などの個人情報はお書きにならないでください。ご予約のような個人的な内容はお電話かカカオトークへお寄せください。",
+    writeName: "お名前",
+    writeNamePlaceholder: "空欄のままだと匿名で掲載されます",
+    writeBody: "お問い合わせ内容",
+    writeBodyPlaceholder: "例）金曜の夜に6名は可能でしょうか",
+    writeSubmit: "投稿する",
+    writeSending: "送信中...",
+    writeDone: "お問い合わせを受け付けました。確認のうえ回答いたします。",
+    writeError:
+      "送信できませんでした。しばらくしてからもう一度お試しいただくか、お電話にてお問い合わせください。",
+    writeTooShort: "お問い合わせ内容をご記入ください。",
+    prev: "前へ",
+    next: "次へ",
+    pending: "回答待ち",
+  },
 };

@@ -295,4 +295,45 @@ export const zh: Dictionary = {
     hideToday: "今日不再显示",
     close: "关闭",
   },
+
+  /**
+   * 咨询留言板。
+   *
+   * 提问与回复的正文仅有韩语。这里只有包裹留言板的界面文字，
+   * 正文不作翻译。
+   */
+  qna: {
+    eyebrow: "Q&A",
+    title: "咨询留言板",
+    description:
+      "这里是客人常问的问题与回复。急事请致电或通过 KakaoTalk 联系，回复最快。",
+    empty: "目前还没有公开的咨询。欢迎致电或通过 KakaoTalk 咨询。",
+    loading: "加载中…",
+    back: "返回列表",
+    waiting: "正在准备回复。",
+    answerLabel: "回复",
+    questionLabel: "咨询内容",
+    listCta: "查看留言板",
+    answered: "已回复",
+    today: "今日提问",
+    detail: "查看详情",
+    viewAll: "查看全部 →",
+    countPrefix: "共",
+    countSuffix: "条咨询",
+    writeTitle: "留下咨询",
+    writeLead:
+      "这是公开留言板。请勿填写电话号码、住址等个人信息；预订这类涉及个人信息的内容，请致电或通过 KakaoTalk 联系。",
+    writeName: "姓名",
+    writeNamePlaceholder: "留空将以匿名发布",
+    writeBody: "咨询内容",
+    writeBodyPlaceholder: "例）周五晚上六位可以吗",
+    writeSubmit: "发布",
+    writeSending: "发布中...",
+    writeDone: "咨询已发布。我们确认后会回复您。",
+    writeError: "发布失败。请稍后重试，或致电咨询。",
+    writeTooShort: "请填写咨询内容。",
+    prev: "上一页",
+    next: "下一页",
+    pending: "待回复",
+  },
 };

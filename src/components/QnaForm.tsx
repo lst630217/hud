@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { QNA_COPY as c } from "@/lib/qna";
+import type { Dictionary } from "@/lib/i18n";
 
 /**
  * 공개 게시판 글쓰기.
@@ -11,7 +11,20 @@ import { QNA_COPY as c } from "@/lib/qna";
  * 색인되므로, 연락처가 필요한 이야기는 전화와 카카오톡으로 가야 합니다.
  * 서버에서도 전화번호 꼴이 섞여 있으면 돌려보냅니다.
  */
-export default function QnaForm({ compact = false }: { compact?: boolean }) {
+/**
+ * 문구는 받아 씁니다.
+ *
+ * 홈 미리보기는 일본어·중국어 페이지에도 나가므로, 어느 사전을 쓸지
+ * 부르는 쪽이 정합니다. 여기서 한국어 상수를 직접 끌어 쓰면 일본어
+ * 페이지에 "올리기" 가 그대로 찍힙니다.
+ */
+export default function QnaForm({
+  copy: c,
+  compact = false,
+}: {
+  copy: Dictionary["qna"];
+  compact?: boolean;
+}) {
   const router = useRouter();
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");

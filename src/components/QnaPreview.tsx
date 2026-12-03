@@ -1,6 +1,7 @@
 import Link from "next/link";
 import QnaForm from "@/components/QnaForm";
-import { listQnaPage, qnaDate, qnaPath, QNA_COPY as c } from "@/lib/qna";
+import type { Dictionary } from "@/lib/i18n";
+import { listQnaPage, qnaDate, qnaPath } from "@/lib/qna";
 
 /**
  * 홈 문의 섹션에 들어가는 게시판 미리보기.
@@ -11,7 +12,8 @@ import { listQnaPage, qnaDate, qnaPath, QNA_COPY as c } from "@/lib/qna";
  * DB 조회가 들어 있어 부르는 쪽에서 Suspense 로 감싸야 합니다.
  * cacheComponents 가 켜져 있어 그래야 첫 화면이 먼저 나갑니다.
  */
-export default async function QnaPreview() {
+export default async function QnaPreview({ d }: { d: Dictionary }) {
+  const c = d.qna;
   /**
    * 날짜순(최신 먼저)으로만 받습니다.
    *
@@ -38,7 +40,7 @@ export default async function QnaPreview() {
         </Link>
         <p className="flex items-baseline gap-3 text-sm text-muted">
           <span>
-            총 <span className="font-bold text-cream">{total}</span>
+            {c.countPrefix} <span className="font-bold text-cream">{total}</span>
             {c.countSuffix}
           </span>
           {/* 글 수 옆에 바로가기 — 목록을 다 보고 싶은 분이 찾는 자리입니다. */}
@@ -84,7 +86,7 @@ export default async function QnaPreview() {
           {c.writeTitle}
         </p>
         <div className="mt-5">
-          <QnaForm compact />
+          <QnaForm copy={c} compact />
         </div>
       </div>
     </div>

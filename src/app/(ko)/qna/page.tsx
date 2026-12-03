@@ -208,7 +208,7 @@ export default function QnaListPage({ searchParams }: PageProps<"/qna">) {
         </Suspense>
 
         <div className="mt-14">
-          <QnaForm />
+          <QnaForm copy={c} />
         </div>
 
         <div className="mt-10 flex flex-col gap-2.5 border-t border-line/70 pt-8 sm:flex-row">

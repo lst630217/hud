@@ -349,6 +349,50 @@ export const ko = {
     hideToday: "오늘 하루 안 보기",
     close: "닫기",
   },
+
+  /**
+   * 문의 게시판.
+   *
+   * 글 내용(질문·답변)은 한국어로만 들어 있습니다. 여기 있는 것은
+   * 게시판을 감싸는 화면 문구뿐입니다. 일본어·중국어 손님도 홈에서
+   * 같은 자리를 보게 되므로 라벨은 각 언어로 번역해 둡니다.
+   */
+  qna: {
+    eyebrow: "Q&A",
+    title: "문의 게시판",
+    description:
+      "손님들이 자주 물어보시는 내용과 답변입니다. 급하신 일은 전화나 카카오톡이 가장 빠릅니다.",
+    empty:
+      "아직 공개된 문의가 없습니다. 전화나 카카오톡으로 편하게 문의해 주세요.",
+    loading: "불러오는 중…",
+    back: "문의 목록으로 돌아가기",
+    waiting: "답변 준비 중입니다.",
+    answerLabel: "답변",
+    questionLabel: "문의 내용",
+    listCta: "문의 게시판 보기",
+    answered: "답변완료",
+    today: "오늘의 질문",
+    detail: "상세보기",
+    viewAll: "전체보기 →",
+    countPrefix: "총",
+    countSuffix: "개의 문의",
+    writeTitle: "문의 남기기",
+    writeLead:
+      "공개 게시판입니다. 전화번호나 주소 같은 개인정보는 적지 마시고, 예약처럼 개인적인 내용은 전화나 카카오톡으로 주세요.",
+    writeName: "이름",
+    writeNamePlaceholder: "비워 두시면 익명으로 올라갑니다",
+    writeBody: "문의 내용",
+    writeBodyPlaceholder: "예) 금요일 저녁에 여섯 명 가능할까요?",
+    writeSubmit: "올리기",
+    writeSending: "올리는 중...",
+    writeDone: "문의가 올라갔습니다. 확인하고 답변 드리겠습니다.",
+    writeError:
+      "올리지 못했습니다. 잠시 뒤 다시 시도하거나 전화로 문의해 주세요.",
+    writeTooShort: "문의 내용을 적어 주세요.",
+    prev: "이전",
+    next: "다음",
+    pending: "답변대기",
+  },
 };
 
 /** 다른 언어 사전은 이 구조를 그대로 따릅니다. */

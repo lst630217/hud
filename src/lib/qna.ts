@@ -1,3 +1,4 @@
+import { ko } from "@/lib/i18n/ko";
 import { getSupabase } from "@/lib/supabase";
 
 /**
@@ -172,43 +173,12 @@ export function qnaDate(value: string | null) {
 }
 
 /**
- * 목록·상세에서 쓰는 문구.
+ * 한국어 게시판 화면 문구.
  *
- * 게시판이 한국어 전용이라 사전(Dictionary)에 넣지 않습니다. 사전에
- * 넣으면 ja/zh 에도 같은 키를 만들어야 하는데, 쓰지도 않을 번역을
- * 세 벌 두게 됩니다.
+ * 실체는 사전(`i18n/ko.ts` 의 `qna`)에 있습니다. 여기서 다시 적지
+ * 않습니다 — 두 군데 적으면 한쪽만 고쳐져 어긋납니다.
+ *
+ * `/qna` 경로는 한국어 전용이라 이 상수를 그대로 씁니다. 홈 미리보기는
+ * 일본어·중국어에도 나가므로 사전에서 해당 언어 것을 받아 씁니다.
  */
-export const QNA_COPY = {
-  eyebrow: "Q&A",
-  title: "문의 게시판",
-  description:
-    "손님들이 자주 물어보시는 내용과 답변입니다. 급하신 일은 전화나 카카오톡이 가장 빠릅니다.",
-  empty:
-    "아직 공개된 문의가 없습니다. 전화나 카카오톡으로 편하게 문의해 주세요.",
-  back: "문의 목록으로 돌아가기",
-  waiting: "답변 준비 중입니다.",
-  answerLabel: "답변",
-  questionLabel: "문의 내용",
-  listCta: "문의 게시판 보기",
-  answered: "답변완료",
-  today: "오늘의 질문",
-  detail: "상세보기",
-  viewAll: "전체보기 →",
-  countSuffix: "개의 문의",
-  writeTitle: "문의 남기기",
-  writeLead:
-    "공개 게시판입니다. 전화번호나 주소 같은 개인정보는 적지 마시고, 예약처럼 개인적인 내용은 전화나 카카오톡으로 주세요.",
-  writeName: "이름",
-  writeNamePlaceholder: "비워 두시면 익명으로 올라갑니다",
-  writeBody: "문의 내용",
-  writeBodyPlaceholder: "예) 금요일 저녁에 여섯 명 가능할까요?",
-  writeSubmit: "올리기",
-  writeSending: "올리는 중...",
-  writeDone: "문의가 올라갔습니다. 확인하고 답변 드리겠습니다.",
-  writeError:
-    "올리지 못했습니다. 잠시 뒤 다시 시도하거나 전화로 문의해 주세요.",
-  writeTooShort: "문의 내용을 적어 주세요.",
-  prev: "이전",
-  next: "다음",
-  pending: "답변대기",
-} as const;
+export const QNA_COPY = ko.qna;
