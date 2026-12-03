@@ -42,32 +42,97 @@ function supabaseConfig() {
 }
 
 /**
- * 글이 있는지 봅니다. **세 갈래입니다.**
+ * 공개된 글 번호를 **한 번만 받아 메모리에 둡니다.**
  *
- * supabase-js 를 쓰지 않고 REST 를 직접 부릅니다. 미들웨어는 요청마다
- * 돌아가므로 번들이 작을수록 좋고, 여기서 필요한 것은 "그 번호의 행이
- * 있는가" 하나입니다. qna_live 뷰를 보기 때문에 공개일이 지나지 않은
- * 글은 없는 것으로 나옵니다 — 게시판 화면과 같은 기준입니다.
+ * 처음에는 요청마다 그 번호 하나를 조회했습니다. 그게 비쌌습니다.
+ * 미들웨어는 프리페치 요청에도 돌기 때문입니다 — 가짜 Supabase 를
+ * 띄워 세어 보니 목록(/qna)을 브라우저로 한 번 열고 링크에 마우스를
+ * 올리는 동안 REST 가 6건 나갔고 그중 5건이 미들웨어 몫이었습니다.
+ * 글 하나를 여는 문서 요청도 2건(미들웨어 1 + 페이지 1)이었습니다.
+ *
+ * **헤더로 프리페치를 가릴 수는 없습니다.** Next 가 미들웨어 앞에서
+ * RSC 와 Next-Router-Prefetch 를 걷어냅니다. 실제로 미들웨어에
+ * 도착하는 헤더는 accept, host, user-agent, x-forwarded-* 뿐이고
+ * ?_rsc 질의도 사라집니다. 그래서 "프리페치면 건너뛴다" 는 안은
+ * 구현할 수가 없었습니다.
+ *
+ * 대신 번호 전체를 한 질의로 받습니다. 글이 열여섯 건이라 한 번에
+ * 들어오고, 그 뒤 모든 판정이 메모리에서 끝납니다. 비용이 요청 수가
+ * 아니라 시간에 비례합니다.
+ *
+ * 수명은 60초입니다. 글을 지운 뒤 최대 1분은 그 주소가 열립니다.
+ * 색인 쪽에서 그 1분은 문제가 되지 않습니다 — 크롤러가 같은 주소를
+ * 다시 올 때는 지나 있습니다.
  */
-async function lookup(
-  id: number,
-): Promise<"있음" | "없음" | "확인못함"> {
+const CACHE_MS = 60_000;
+
+/**
+ * 한 번에 받을 번호 수의 상한.
+ *
+ * 글이 이 수를 넘으면 받은 목록이 완전하지 않으므로 "없는 글" 판정에
+ * 쓸 수 없습니다. 그때는 그 요청만 번호 하나를 직접 조회합니다.
+ * 지금은 열여섯 건이라 걸릴 일이 없지만, 게시판이 자라면 조용히
+ * 틀린 404 를 내는 것이 가장 나쁩니다.
+ */
+const CACHE_CAP = 2000;
+
+let cached: { ids: Set<number>; at: number; full: boolean } | null = null;
+
+function restHeaders(key: string) {
+  return { apikey: key, Authorization: `Bearer ${key}` };
+}
+
+/**
+ * REST 를 직접 부릅니다.
+ *
+ * supabase-js 를 쓰지 않습니다. 미들웨어는 요청마다 돌아가므로
+ * 번들이 작을수록 좋고, 여기서 필요한 것은 번호 목록 하나입니다.
+ * qna_live 뷰를 보기 때문에 공개일이 지나지 않은 글은 없는 것으로
+ * 나옵니다 — 게시판 화면과 같은 기준입니다.
+ *
+ * 타임아웃은 listQna 와 같은 2초입니다.
+ */
+async function fetchJson(url: string, key: string) {
+  const res = await fetch(url, {
+    headers: restHeaders(key),
+    signal: AbortSignal.timeout(2000),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(String(res.status));
+  return (await res.json()) as unknown;
+}
+
+async function lookup(id: number): Promise<"있음" | "없음" | "확인못함"> {
   const { url, key } = supabaseConfig();
   if (!url || !key) return "확인못함";
 
+  const now = Date.now();
+  if (!cached || now - cached.at > CACHE_MS) {
+    try {
+      const rows = (await fetchJson(
+        `${url}/rest/v1/qna_live?select=id&limit=${CACHE_CAP}`,
+        key,
+      )) as { id: number }[];
+      cached = {
+        ids: new Set(rows.map((r) => r.id)),
+        at: now,
+        full: rows.length < CACHE_CAP,
+      };
+    } catch {
+      // 받지 못했습니다. 낡은 목록이 있으면 그것으로 버팁니다 —
+      // 1분 지난 목록이라도 "아무것도 모른다" 보다 정확합니다.
+      if (!cached) return "확인못함";
+    }
+  }
+
+  if (cached.full) return cached.ids.has(id) ? "있음" : "없음";
+
+  // 목록이 상한에 걸려 완전하지 않습니다. 이 요청만 직접 봅니다.
   try {
-    const res = await fetch(
+    const rows = (await fetchJson(
       `${url}/rest/v1/qna_live?id=eq.${id}&select=id&limit=1`,
-      {
-        headers: { apikey: key, Authorization: `Bearer ${key}` },
-        // listQna 와 같은 2초입니다. 미들웨어가 매달려 있으면 글
-        // 페이지 전체가 그만큼 늦어집니다.
-        signal: AbortSignal.timeout(2000),
-        cache: "no-store",
-      },
-    );
-    if (!res.ok) return "확인못함";
-    const rows = (await res.json()) as unknown[];
+      key,
+    )) as unknown[];
     return Array.isArray(rows) && rows.length > 0 ? "있음" : "없음";
   } catch {
     return "확인못함";
@@ -89,7 +154,7 @@ export async function middleware(req: NextRequest) {
 
   const id = parseQnaId(m[1]);
   // 번호로 읽을 수 없는 주소는 어떤 상태에서도 열리지 않습니다.
-  // DB 를 거치지 않고 404 입니다.
+  // DB 를 거치지 않고 404 입니다. 이 검사는 공짜라 모든 요청에 걸립니다.
   if (!Number.isSafeInteger(id)) return to404();
 
   const found = await lookup(id);
