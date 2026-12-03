@@ -41,8 +41,12 @@ export default async function QnaPreview({ d }: { d: Dictionary }) {
         </Link>
         {/* 320px 에서 "총 N개의 문의" 와 "전체보기" 가 한 줄에 안 들어가
             8px 넘쳐 잘렸습니다(scrollWidth 162 vs clientWidth 154).
-            줄바꿈을 허용하고 세로 간격을 둡니다. */}
-        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted">
+            줄바꿈을 허용합니다.
+
+            세로 간격은 8px 입니다. 줄이 갈리면 "전체보기" 링크와 위
+            제목 링크가 세로로 인접하는데, 4px 로 두었더니 손가락이
+            옆을 누르기 쉬웠습니다. */}
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-2 text-sm text-muted">
           <span>
             {c.countPrefix} <span className="font-bold text-cream">{total}</span>
             {c.countSuffix}

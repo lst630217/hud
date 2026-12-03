@@ -117,10 +117,16 @@ async function QnaList({
           {/* 320px 에서는 칸이 좁습니다. 본문이 플로팅 버튼을 비켜
               88px 를 내주고 카드 안쪽 여백까지 빼면 156px 만 남는데,
               px-6 이면 전화번호가 두 줄로 꺾여 버튼이 56 에서 84px 로
-              자랍니다. 좁은 화면에서만 좌우 여백을 줄이고 줄바꿈을 막습니다. */}
+              자랍니다. 좁은 화면에서만 좌우 여백을 줄입니다.
+
+              whitespace-nowrap 은 쓰지 않습니다. 지금 여유가 14px
+              뿐이라(버튼 162, 글자 116 + 여백 32) 대체 폰트처럼 자폭이
+              넓은 글꼴이 걸리면 그 여유를 먹습니다. nowrap 이면 그때
+              꺾이는 대신 **넘쳐서 잘립니다.** 꺾이는 쪽이 안전하고,
+              꺾여도 첫 버튼은 폴드 안에 남습니다. */}
           <a
             href={site.phoneHref}
-            className="rounded-full bg-gold px-4 py-3.5 text-center text-sm font-bold whitespace-nowrap text-ink transition-colors hover:bg-gold-soft sm:px-6"
+            className="rounded-full bg-gold px-4 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft sm:px-6"
           >
             {site.phone}
           </a>
@@ -128,7 +134,7 @@ async function QnaList({
             href={site.kakaoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#fee500] px-4 py-3.5 text-center text-sm font-bold whitespace-nowrap text-[#191600] transition-opacity hover:opacity-90 sm:px-6"
+            className="rounded-full bg-[#fee500] px-4 py-3.5 text-center text-sm font-bold text-[#191600] transition-opacity hover:opacity-90 sm:px-6"
           >
             {d.hero.ctaKakao}
           </a>
@@ -281,7 +287,7 @@ export default function QnaListPage({ searchParams }: PageProps<"/qna">) {
               좁은 화면에서만 좌우 여백을 줄이고 줄바꿈을 막습니다. */}
           <a
             href={site.phoneHref}
-            className="rounded-full bg-gold px-4 py-3.5 text-center text-sm font-bold whitespace-nowrap text-ink transition-colors hover:bg-gold-soft sm:px-6"
+            className="rounded-full bg-gold px-4 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft sm:px-6"
           >
             {site.phone}
           </a>
@@ -289,7 +295,7 @@ export default function QnaListPage({ searchParams }: PageProps<"/qna">) {
             href={site.kakaoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#fee500] px-4 py-3.5 text-center text-sm font-bold whitespace-nowrap text-[#191600] transition-opacity hover:opacity-90 sm:px-6"
+            className="rounded-full bg-[#fee500] px-4 py-3.5 text-center text-sm font-bold text-[#191600] transition-opacity hover:opacity-90 sm:px-6"
           >
             {d.header.kakao}
           </a>
