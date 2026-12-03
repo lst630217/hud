@@ -37,7 +37,8 @@ export async function generateMetadata({
   params,
 }: PageProps<"/qna/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const item = await getQna(parseId(id));
+  const found = await getQna(parseId(id));
+  const item = found.status === "ok" ? found.item : null;
 
   /**
    * 없는 글은 색인하지 않습니다.
@@ -179,8 +180,42 @@ async function QnaArticle({
   params: PageProps<"/qna/[id]">["params"];
 }) {
   const { id } = await params;
-  const item = await getQna(parseId(id));
-  if (!item) notFound();
+  const found = await getQna(parseId(id));
+
+  /**
+   * "없는 글" 과 "조회 실패" 를 가려서 다룹니다.
+   *
+   * 없는 글은 notFound() 로 보냅니다. 조회 실패는 **보내면 안 됩니다** —
+   * Supabase 가 흔들린 날 정상 글 열여섯 개가 전부 404 가 되고,
+   * 검색엔진이 색인된 주소를 지웁니다. 그쪽은 "잠시 뒤 다시" 를
+   * 보여주고 연락할 길을 둡니다.
+   */
+  if (found.status === "missing") notFound();
+  if (found.status === "error") {
+    return (
+      <Section id="qna-detail">
+        <h1 className="font-serif text-[clamp(1.5rem,4.5vw,2.5rem)] leading-tight font-semibold text-cream">
+          {c.loadError}
+        </h1>
+        <div className="mt-10 flex flex-col gap-2.5 sm:flex-row">
+          <a
+            data-cta="qna-error"
+            href={site.phoneHref}
+            className="rounded-full bg-gold px-4 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft sm:px-6"
+          >
+            {site.phone}
+          </a>
+          <Link
+            href="/qna"
+            className="rounded-full border border-line px-6 py-3.5 text-center text-sm font-bold text-cream/85 transition-colors hover:border-gold hover:text-gold"
+          >
+            {c.back}
+          </Link>
+        </div>
+      </Section>
+    );
+  }
+  const item = found.item;
 
   return (
     <Section id="qna-detail">
@@ -285,15 +320,10 @@ async function QnaArticle({
  * (intl)/[locale]/layout.tsx 의 generateMetadata 가 그렇게 하기
  * 때문입니다.
  *
- * 그런데 **지금 넣으면 안 됩니다.** getQna 가 "없는 글" 과 "조회 실패"
- * 를 둘 다 null 로 돌려주기 때문입니다(qna.ts 의 error 분기). 이대로
- * 넣으면 Supabase 가 끊긴 날 정상 글 16건이 전부 404 가 됩니다.
- * 소프트 404 보다 훨씬 나쁩니다.
- *
- * 순서: (1) getQna 가 두 경우를 구분하게 고친다 → (2) generateMetadata
- * 에서 "없는 글" 일 때만 notFound(). getQna 는 generateMetadata 와
- * QnaArticle 에서 두 번 불리므로 react 의 cache() 로 감싸야 질의가
- * 두 배로 늘지 않습니다.
+ * **선행 조건이던 getQna 구분은 끝났습니다.** 이제 "없는 글"(missing)
+ * 과 "조회 실패"(error)가 갈리고 react 의 cache() 로 감싸 두어 질의도
+ * 요청당 한 번입니다. 남은 것은 404 를 라우팅 단계로 옮기는 일이고,
+ * 미들웨어 rewrite 안이 보고서에 있습니다.
  *
  * 그때까지는 noindex 가 방어입니다. 위 generateMetadata 가 물려받는
  * 메타데이터까지 끊어 두었으므로, 적어도 홈 canonical 은 더럽히지

@@ -311,6 +311,8 @@ export const zh: Dictionary = {
       "这里是客人常问的问题与回复。急事请致电或通过 KakaoTalk 联系，回复最快。",
     empty: "目前还没有公开的咨询。",
     loading: "加载中…",
+    /** DB 가 대답하지 않을 때. "없는 글" 과 다릅니다 — 404 가 아닙니다. */
+    loadError: "无法加载内容。请稍后再试。",
     back: "返回列表",
     waiting: "正在准备回复。",
     answerLabel: "回复",

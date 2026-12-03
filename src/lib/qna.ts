@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { ko } from "@/lib/i18n/ko";
 import { getSupabase } from "@/lib/supabase";
 
@@ -140,23 +141,53 @@ export async function listQna(limit = 1000): Promise<QnaItem[]> {
   return (data as Row[]).map(toItem);
 }
 
-/** 글 하나. 없거나 비공개면 null. */
-export async function getQna(id: number): Promise<QnaItem | null> {
+/**
+ * 글 하나를 찾은 결과.
+ *
+ * **"없는 글" 과 "조회 실패" 를 가릅니다.** 전에는 둘 다 null 이라
+ * 부르는 쪽이 구분할 수 없었고, 그래서 세 자리가 막혀 있었습니다.
+ *
+ *   진짜 404 를 내려면 "없는 글" 일 때만 던져야 합니다. 구분 없이
+ *     던지면 Supabase 가 흔들린 날 정상 글이 전부 404 가 됩니다.
+ *   소프트 404 해소도 같은 조건이 선행입니다.
+ *   사이트맵은 설정 누락과 일시 장애를 이미 가르고 있는데, 글 조회
+ *     쪽만 뭉뚱그려져 있었습니다.
+ */
+export type QnaLookup =
+  | { status: "ok"; item: QnaItem }
+  /** 그런 글이 없거나 아직 공개일이 안 됐습니다. 404 로 보낼 수 있습니다. */
+  | { status: "missing" }
+  /** DB 가 대답하지 않았습니다. **404 로 보내면 안 됩니다.** */
+  | { status: "error" };
+
+/**
+ * 글 하나.
+ *
+ * react 의 cache 로 감쌉니다. generateMetadata 와 본문에서 각각 부르는데
+ * supabase-js 는 fetch 중복 제거를 하지 않아, 감싸지 않으면 요청마다
+ * 같은 질의가 두 번 나갑니다.
+ *
+ * 타임아웃은 listQna 와 같은 이유로 2초입니다.
+ */
+export const getQna = cache(async (id: number): Promise<QnaLookup> => {
   const supabase = getSupabase();
-  if (!supabase || !Number.isSafeInteger(id)) return null;
+  if (!supabase) return { status: "error" };
+  // 번호가 아니면 조회할 것도 없습니다. DB 를 거치지 않고 없는 글입니다.
+  if (!Number.isSafeInteger(id)) return { status: "missing" };
 
   const { data, error } = await supabase
     .from(TABLE)
     .select(COLUMNS)
     .eq("id", id)
+    .abortSignal(AbortSignal.timeout(2000))
     .maybeSingle();
 
   if (error) {
     console.error("[qna] 조회 실패", error);
-    return null;
+    return { status: "error" };
   }
-  return data ? toItem(data as Row) : null;
-}
+  return data ? { status: "ok", item: toItem(data as Row) } : { status: "missing" };
+});
 
 /**
  * 글 주소. `/qna/3-오늘-영업하나요` 처럼 주제가 드러나게 만듭니다.
