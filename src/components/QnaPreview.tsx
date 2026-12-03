@@ -12,7 +12,13 @@ import { listQnaPage, qnaDate, qnaPath, QNA_COPY as c } from "@/lib/qna";
  * cacheComponents 가 켜져 있어 그래야 첫 화면이 먼저 나갑니다.
  */
 export default async function QnaPreview() {
-  const { items, total } = await listQnaPage(1);
+  /**
+   * 날짜순(최신 먼저)으로만 받습니다.
+   *
+   * "오늘의 질문" 을 맨 위로 올리지 않습니다. 여기는 게시판과 달리
+   * 뱃지를 그리지 않아서, 올려 두면 날짜가 뒤섞인 것으로만 보입니다.
+   */
+  const { items, total } = await listQnaPage(1, { pinToday: false });
   /**
    * 네 건만 보여줍니다.
    *

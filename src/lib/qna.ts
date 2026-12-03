@@ -76,8 +76,20 @@ export const QNA_PAGE_SIZE = 10;
  *
  * 전체 개수를 함께 돌려줍니다. 글이 수백 개가 되면 한 번에 내려받는
  * 것이 느리고, 쪽 번호를 그리려면 총 개수가 필요합니다.
+ *
+ * `pinToday` 는 "오늘의 질문" 한 건을 맨 위로 올릴지입니다.
+ *
+ * 게시판(`/qna`)에서는 켭니다. 그 자리에는 "오늘의 질문" 뱃지가 같이
+ * 붙어서, 날짜가 뒤에 있는 글이 위에 있는 이유가 화면에 설명됩니다.
+ *
+ * 홈 미리보기에서는 끕니다. 거기는 뱃지를 그리지 않고 날짜만 찍기
+ * 때문에, 올려 둔 글이 날짜순을 깬 것처럼만 보입니다. 실제로 홈에서
+ * 11-24 글이 12-03 글 위에 있어 정렬이 깨진 것으로 보였습니다.
  */
-export async function listQnaPage(page = 1): Promise<{
+export async function listQnaPage(
+  page = 1,
+  { pinToday = true }: { pinToday?: boolean } = {},
+): Promise<{
   items: QnaItem[];
   total: number;
 }> {
@@ -85,10 +97,11 @@ export async function listQnaPage(page = 1): Promise<{
   if (!supabase) return { items: [], total: 0 };
 
   const from = (Math.max(1, page) - 1) * QNA_PAGE_SIZE;
-  const { data, error, count } = await supabase
-    .from(TABLE)
-    .select(COLUMNS, { count: "exact" })
-    .order("is_today", { ascending: false })
+  const base = supabase.from(TABLE).select(COLUMNS, { count: "exact" });
+  const { data, error, count } = await (pinToday
+    ? base.order("is_today", { ascending: false })
+    : base
+  )
     .order("publish_at", { ascending: false })
     .range(from, from + QNA_PAGE_SIZE - 1);
 
