@@ -130,15 +130,16 @@ export default function Hero({ d }: { d: Dictionary }) {
       </div>
 
       {/**
-       * 오른쪽 여백 88 / 108 은 globals.css 의 pr-cta 와 같은 규칙입니다
-       * — 화면 우측 끝에서 버튼 좌측까지의 거리 + 여유 8.
-       * 그 유틸리티를 그대로 쓰지 않는 이유는 1024px 부터 인물 사진
-       * 자리(21rem)가 따로 필요해서입니다. 그 값이 버튼 몫보다 훨씬
-       * 크므로 1376px 되돌림도 여기서는 필요 없습니다.
+       * 오른쪽 여백은 globals.css 의 @theme 토큰을 그대로 참조합니다.
+       * 숫자를 여기 다시 적지 않습니다 — 전에 그렇게 했다가 유틸리티만
+       * 고치고 이쪽을 놓쳐 여유가 -4px 로 남은 적이 있습니다.
        *
-       * 버튼 크기나 right 값을 바꾸면 **여기와 pr-cta 를 같이** 고치세요.
+       * pr-cta 유틸리티를 그대로 쓰지 않는 이유는 1024px 부터 인물 사진
+       * 자리(21rem)가 따로 필요해서입니다. 유틸리티를 쓰면 그 안의
+       * 1376px 규칙이 lg:pr-[21rem] 과 겹쳐 어느 쪽이 이길지 레이어
+       * 순서에 달리게 됩니다. 토큰만 빌려 쓰고 배치는 여기서 합니다.
        */}
-      <div className="container-page relative z-10 pr-[88px] pt-24 pb-20 sm:pr-[108px] sm:pt-32 sm:pb-28 lg:pr-[21rem] [@media(max-height:560px)]:pt-20 [@media(max-height:560px)]:pb-14">
+      <div className="container-page relative z-10 pr-(--cta-clear-sm) pt-24 pb-20 sm:pr-(--cta-clear-md) sm:pt-32 sm:pb-28 lg:pr-[21rem] [@media(max-height:560px)]:pt-20 [@media(max-height:560px)]:pb-14">
         <p className="animate-rise text-[11px] tracking-[0.35em] text-gold-soft uppercase sm:text-xs sm:tracking-[0.4em]">
           {d.brand.latin}
         </p>
