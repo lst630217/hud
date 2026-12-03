@@ -19,7 +19,7 @@ export default function Hero({ d }: { d: Dictionary }) {
     >
       <Image
         src={images.hero.src}
-        alt={`${d.brand.seoName} ${d.about.title}`}
+        alt={images.hero.alt}
         width={images.hero.width}
         height={images.hero.height}
         priority

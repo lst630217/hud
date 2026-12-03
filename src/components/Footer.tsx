@@ -33,7 +33,10 @@ export default function Footer({ d }: { d: Dictionary }) {
                 <dt className="text-cream/60">{t.ownerLabel}</dt>
                 <dd lang="ko">{site.owner}</dd>
               </div>
-              <div className="flex gap-2">
+              {/* 이 행만 링크가 min-h-11 이라 44px 입니다. 나머지는 28px
+                  이고 기본 정렬이 normal 이라 라벨이 위로 붙어 글자
+                  중심이 8px 어긋나 있었습니다. 가운데로 맞춥니다. */}
+              <div className="flex items-center gap-2">
                 <dt className="text-cream/60">{t.phoneLabel}</dt>
                 <dd>
                   <a

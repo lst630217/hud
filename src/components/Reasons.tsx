@@ -50,7 +50,10 @@ export default function Reasons({ d }: { d: Dictionary }) {
               sizes="(min-width: 1024px) 70vw, 100vw"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.95),rgba(7,7,10,0.15))] sm:bg-[linear-gradient(to_right,rgba(7,7,10,0.94),rgba(7,7,10,0.35)_60%,transparent)]" />
+            {/* 글 상자가 768px 에서 사진 폭의 74% 까지 갑니다. 보호를
+                60% 에서 끝내면 그 뒤 글자가 사진 위에 맨살로 올라갑니다.
+                80% 까지 끌고 가 끝만 투명하게 둡니다. */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,7,10,0.95),rgba(7,7,10,0.15))] sm:bg-[linear-gradient(to_right,rgba(7,7,10,0.94),rgba(7,7,10,0.55)_60%,rgba(7,7,10,0.2)_80%,transparent)]" />
           </div>
 
           <div className="flex flex-col gap-3 bg-ink-card p-6 sm:absolute sm:inset-y-0 sm:left-0 sm:max-w-md sm:justify-center sm:bg-transparent sm:p-10">
@@ -108,7 +111,10 @@ export default function Reasons({ d }: { d: Dictionary }) {
                     aria-hidden
                   />
 
-                  <span className="absolute bottom-4 left-7 font-serif text-4xl leading-none text-gold/75 tabular-nums sm:text-5xl">
+                  {/* 왼쪽 들여쓰기를 아래 글 상자(px-7 sm:px-9)와 맞춥니다.
+                      left-7 로 고정해 두어 640px 이상에서 번호만 8px
+                      안쪽으로 들어가 세로 기준선이 어긋났습니다. */}
+                  <span className="absolute bottom-4 left-7 font-serif text-4xl leading-none text-gold/75 tabular-nums sm:left-9 sm:text-5xl">
                     {no}
                   </span>
                 </div>

@@ -83,7 +83,7 @@ export default function Header({ d }: { d: Dictionary }) {
         </a>
 
         <nav
-          className={`hidden min-w-0 items-center gap-4 2xl:gap-6 ${
+          className={`hidden min-w-0 items-center gap-3 2xl:gap-6 xl:gap-4 ${
             wide ? "lg:flex" : "xl:flex"
           }`}
         >

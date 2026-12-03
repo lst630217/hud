@@ -199,7 +199,11 @@ async function QnaList({
 export default function QnaListPage({ searchParams }: PageProps<"/qna">) {
   return (
     <QnaShell>
-      <Section id="qna">
+      {/* 홈 섹션들은 위아래로 넉넉히 띄우지만, 게시판은 머리말 바로
+          아래가 본문입니다. 기본 여백(py-16 sm:py-24)을 그대로 두면
+          헤더 96 + 섹션 112 = 208px 가 비어 첫 글이 한참 아래로
+          밀립니다. 위쪽만 줄입니다. */}
+      <Section id="qna" className="pt-8 sm:pt-12 lg:pt-14">
         <SectionHeading
           as="h1"
           eyebrow={c.eyebrow}

@@ -23,7 +23,12 @@ export const images = {
     src: "/images/hero-lobby.webp",
     width: 3200,
     height: 1800,
-    alt: "",
+    /**
+     * 첫 화면 배경. 장식이 아니라 업장을 보여주는 사진이라 설명을
+     * 답니다. 한때 여기는 빈 문자열이고 Hero.tsx 가 alt 를 따로
+     * 만들어 넣고 있었습니다 — 두 군데가 다른 말을 했습니다.
+     */
+    alt: "해운대 고구려 룸싸롱 로비",
   },
 
   /**

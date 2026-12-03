@@ -76,12 +76,15 @@ export default async function QnaPreview({ d }: { d: Dictionary }) {
         >
           {shown.map((item) => (
             <li key={item.id}>
+              {/* truncate 는 한 줄에서 자릅니다. 37자짜리 질문이 320px
+                  에서 12자만 보였습니다. 두 줄까지 허용해 무슨 질문인지
+                  알아볼 수 있게 합니다. */}
               <Link
                 href={qnaPath(item)}
                 hrefLang="ko"
                 className="group flex flex-col gap-2 py-4 transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
               >
-                <span className="min-w-0 flex-1 truncate text-sm text-cream transition-colors group-hover:text-gold sm:text-base">
+                <span className="line-clamp-2 min-w-0 flex-1 text-sm text-cream transition-colors group-hover:text-gold sm:text-base">
                   {item.question}
                 </span>
                 <span className="flex shrink-0 items-center gap-2 text-xs text-muted">
