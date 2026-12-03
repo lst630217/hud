@@ -90,9 +90,18 @@ export default function Footer({ d }: { d: Dictionary }) {
           </nav>
         </div>
 
-        <p className="mt-12 max-w-3xl border-t border-line pt-8 text-xs leading-7 text-muted">
-          {t.summary}
-        </p>
+        {/**
+         * 선은 폭을 꽉 채우고, 글만 읽기 좋은 폭으로 둡니다.
+         *
+         * 전에는 border-t 가 글 문단에 직접 붙어 있었습니다. 그 문단이
+         * max-w-3xl 이라 선도 거기서 끊겼는데, 위의 두 칸과 아래 두 줄은
+         * 폭을 꽉 채우고 있어서 **풋터 가운데만 잘려 보였습니다.**
+         * 읽기 좋은 글 폭(한 줄 70~80자)은 유지해야 하므로, 선을 바깥
+         * 상자로 옮겨 둘을 떼어 놓습니다.
+         */}
+        <div className="mt-12 border-t border-line pt-8">
+          <p className="max-w-3xl text-xs leading-7 text-muted">{t.summary}</p>
+        </div>
 
         <div /* 투명도를 빼고 제 색을 씁니다. muted/70 은 13px 에서 명암비가
              3.81:1 이라 WCAG AA 기준(4.5:1)에 못 미칩니다. */
