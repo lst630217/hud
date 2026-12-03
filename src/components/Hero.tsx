@@ -125,7 +125,16 @@ export default function Hero({ d }: { d: Dictionary }) {
           className="animate-rise mt-5 sm:mt-7"
           style={{ animationDelay: "120ms" }}
         >
-          <span className="block text-sm font-medium tracking-[0.18em] text-gold sm:text-base">
+          {/**
+            * 금색을 한 단계 밝은 쪽(gold-soft)으로 씁니다.
+            *
+            * 첫 화면에서 "여기가 어디인지" 를 알려주는 유일한 줄인데,
+            * 18px non-bold 라 WCAG 기준이 4.5:1 입니다. 로비 사진의
+            * 밝은 천장 위에서 #c9a35c 는 좁은 화면에서 2.9:1 까지
+            * 떨어집니다. 오버레이를 0.32 에서 0.58 로 올려도 모자랐습니다.
+            * #e3c893 은 같은 배경에서 대비가 1.4배입니다.
+            */}
+          <span className="block text-sm font-medium tracking-[0.18em] text-gold-soft sm:text-base">
             {d.brand.seoName}
           </span>
           <span className="mt-4 block font-serif text-[clamp(2.25rem,9vw,5rem)] leading-[1.18] font-bold whitespace-pre-line text-cream [@media(max-height:560px)]:mt-2 [@media(max-height:560px)]:text-[clamp(1.75rem,5.5vw,2.75rem)]">

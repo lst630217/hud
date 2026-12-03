@@ -111,9 +111,11 @@ export default function Footer({ d }: { d: Dictionary }) {
            * 문서 맨 아래에서는 스크롤이 더 내려가지 않아 이 두 줄이
            * 버튼에 영구히 가립니다. 특히 19세 고지는 가려지면 안 되는
            * 문구입니다. 버튼이 차지하는 폭(오른쪽 80px)만큼 글을 비켜
-           * 놓습니다. 버튼이 없는 넓은 화면에서는 되돌립니다.
+           * 놓습니다. 버튼이 닿지 않는 1024px 이상에서만 되돌립니다.
+           * 전에는 640px(sm)에서 풀어 버려, 640~1023px 구간에서 19세
+           * 고지가 다시 가려지고 있었습니다.
            */
-          className="mt-8 flex flex-col gap-2 pr-20 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:pr-0"
+          className="mt-8 flex flex-col gap-2 pr-20 text-xs text-muted sm:flex-row sm:items-center sm:justify-between lg:pr-0"
         >
           <p>
             &copy; {d.brand.seoName}. {t.rights}
