@@ -88,8 +88,42 @@ async function QnaList({
 
   const { items, total } = await listQnaPage(page);
 
+  /**
+   * 글이 하나도 없을 때.
+   *
+   * 전에는 안내 문장 한 줄이었습니다. 그러면 이 화면에 **누를 것이
+   * 하나도 없습니다** — 아래 글쓰기 폼과 연락처 버튼은 한참 밑이라
+   * 360px 에서 첫 전화 버튼이 y=1230, 폴드 밖입니다. 게시판이 비는
+   * 상황은 Supabase 가 흔들린 날이고, 하필 그날 들어온 손님이
+   * 돌아갈 길도 연락할 길도 없는 화면을 봅니다.
+   *
+   * 안내와 연락 수단을 한 카드에 같이 둡니다.
+   */
   if (!items.length) {
-    return <p className="mt-10 text-base leading-8 text-muted">{c.empty}</p>;
+    return (
+      <div className="mt-10 rounded-3xl border border-line bg-ink-card p-7 sm:p-9">
+        <p className="text-base leading-8 text-muted">{c.empty}</p>
+        <div
+          data-cta="qna-empty"
+          className="mt-7 flex flex-col gap-2.5 sm:flex-row"
+        >
+          <a
+            href={site.phoneHref}
+            className="rounded-full bg-gold px-6 py-3.5 text-center text-sm font-bold text-ink transition-colors hover:bg-gold-soft"
+          >
+            {site.phone}
+          </a>
+          <a
+            href={site.kakaoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-[#fee500] px-6 py-3.5 text-center text-sm font-bold text-[#191600] transition-opacity hover:opacity-90"
+          >
+            {d.hero.ctaKakao}
+          </a>
+        </div>
+      </div>
+    );
   }
 
   const last = Math.max(1, Math.ceil(total / QNA_PAGE_SIZE));
