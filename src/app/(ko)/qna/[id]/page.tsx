@@ -78,6 +78,24 @@ export async function generateMetadata({
        * 조회 실패 쪽은 다릅니다. 그 화면은 notFound() 경계가 아니라
        * 200 으로 나가는 정상 렌더라 Next 가 아무것도 넣지 않습니다.
        * 여기서 적지 않으면 "불러오지 못했습니다" 가 색인됩니다.
+       *
+       * **Next 의 주입은 상태 코드가 아니라 경계가 부릅니다.** 이걸
+       * 의심할 이유가 있었습니다 — 글을 지운 직후 60초 동안은
+       * 미들웨어가 통과시켜 상태가 200 인데, 그때 Next 가 noindex 를
+       * 넣지 않는다면 지운 글 주소가 "없는 글" 화면 그대로 색인될
+       * 수 있습니다. 막으려던 것과 정확히 반대가 됩니다.
+       *
+       * 그 창을 만들어 재 봤고 붙어 있었습니다. 200 인데도 붙습니다.
+       *
+       *   경우          상태  robots
+       *   60초 창       200   noindex
+       *   미들웨어 404  404   noindex
+       *   조회 실패     200   noindex, nofollow   <- 이 줄만 여기서 옵니다
+       *   정상 글       200   index, follow
+       *
+       * 같은 증상을 세 자리에서 찾았습니다 — not-found.tsx,
+       * global-not-found.tsx, 그리고 여기입니다. 네 번째를 만들지
+       * 않으려면 위 네 줄 표를 보세요.
        */
       robots:
         found.status === "error" ? { index: false, follow: false } : undefined,
